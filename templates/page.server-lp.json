@@ -105,6 +105,7 @@
             "tab_label": "ローカルLLM・AI推論サーバー",
             "tab_sub": "RTX PRO 6000 Blackwell 搭載",
             "icon": "brain",
+            "collection": "ai-inference",
             "panel_text": "社外にデータを出さずに生成AIを活用。推論から70B級モデルのファインチューニングまで対応します。",
             "limit": 3,
             "demo_products": "AIワークステーション MDL-AM5-9950X3D-S1 | RTX PRO 6000 Blackwell Max-Q 96GB ×1/AMD Ryzen 9 9950X3D/96GB DDR5/4TB NVMe SSD/1200W 80PLUS Platinum | 3983080 | 導入しやすい | /products/mdl-am5-9950x3d-s1 | 済\nAIワークステーション MDL-AM5-9950X3D | RTX PRO 6000 Blackwell Max-Q ×2（計192GB）/AMD Ryzen 9 9950X3D/192GB DDR5/8TB NVMe SSD | 7573060 | 70B級LLMをFP16で | /products/mdl-am5-9950x3d | 済\nPRサーバー シリーズ（6U） | RTX PRO 6000 Server Edition ×4／×8/Xeon Gold・Platinum／EPYC 9575F/最大1.5TB ECCメモリ/25GbE〜400Gネットワーク | ASK | 推論・学習を1台で | /products/mdl-pr-server | 予定"
@@ -127,6 +128,7 @@
             "tab_label": "CAE・3DCG・映像レンダリングWS",
             "tab_sub": "高クロック多コアCPU・大容量メモリ",
             "icon": "film",
+            "collection": "cg-video",
             "panel_text": "AI動画生成・3DCG・CAE解析を高速化する多コアCPUとプロ向けGPU。6Uラック／タワー両用モデルもご用意しています。",
             "limit": 3,
             "demo_products": "6Uラック AIワークステーション MDL-WRX90-9975WX-A | RTX PRO 6000 Blackwell ×1/Threadripper PRO 9975WX 32コア/256GB DDR5 ECC（64GB×4）/2TB + 4TB NVMe/Ubuntu 24.04 LTS | 6312903 | AI動画生成・研究開発 | /products/mdl-wrx90-9975wx-a | 済\n6Uラック AIワークステーション MDL-WRX90-9975WX-B | RTX PRO 6000 Blackwell ×2（計192GB）/Threadripper PRO 9975WX/512GB DDR5 ECC（64GB×8・8チャネル）/2TB + 8TB NVMe | 11061014 | 映像プロダクション | /products/mdl-wrx90-9975wx-b | 済\nAIワークステーション MDL-AM5-9950X3D-W1 | RTX PRO 6000 Blackwell Workstation Edition ×1/AMD Ryzen 9 9950X3D/96GB DDR5/4TB NVMe SSD | ASK | 画像・動画生成AI | /products/mdl-am5-9950x3d-w1 | 済"
