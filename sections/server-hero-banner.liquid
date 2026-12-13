@@ -1,0 +1,248 @@
+{%- comment -%}
+  法人向けファーストビュー＆導入メリット訴求
+  - メインビジュアル / 3つの強みバッジ / CTA（用途別モデル一覧へ・即時見積り）
+  - クラウドGPU vs 自社導入 2年運用コスト比較シミュレーション表
+{%- endcomment -%}
+{%- liquid
+  assign hours = section.settings.sim_hours
+  assign days = section.settings.sim_days
+  assign months = section.settings.sim_months
+  assign kwh_price = section.settings.sim_kwh_price
+  assign running_hours = hours | times: days | times: months
+  assign has_cost_rows = false
+  for block in section.blocks
+    if block.type == 'cost_row'
+      assign has_cost_rows = true
+      break
+    endif
+  endfor
+-%}
+<section class="server-hero" id="hero-{{ section.id }}">
+  <div class="server-hero__fv">
+    <div class="page-width server-hero__grid">
+      <div class="server-hero__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="server-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h1 class="server-hero__title">{{ section.settings.heading | newline_to_br }}</h1>
+        {%- if section.settings.subheading != blank -%}
+          <div class="server-hero__lead rte">{{ section.settings.subheading }}</div>
+        {%- endif -%}
+
+        <div class="server-hero__ctas">
+          <a class="btn btn--primary btn--lg" href="{{ section.settings.cta_primary_link | default: '#ranking' }}">
+            {{ section.settings.cta_primary_label }} {% render 'icon', name: 'arrow' %}
+          </a>
+          <a class="btn btn--outline-light btn--lg" href="{{ section.settings.cta_secondary_link | default: routes.all_products_collection_url }}">
+            {% render 'icon', name: 'document' %} {{ section.settings.cta_secondary_label }}
+          </a>
+        </div>
+
+        {%- if section.settings.stats != blank -%}
+          <ul class="server-hero__stats">
+            {%- assign stat_lines = section.settings.stats | newline_to_br | split: '<br />' -%}
+            {%- for line in stat_lines -%}
+              {%- assign parts = line | strip | split: '|' -%}
+              {%- if parts.size > 1 -%}
+                <li><strong>{{ parts[0] | strip }}</strong><span>{{ parts[1] | strip }}</span></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="server-hero__visual">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1200 | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            widths: '480, 720, 960, 1200',
+            alt: section.settings.image.alt | default: section.settings.heading
+          }}
+        {%- else -%}
+          {% render 'rack-illustration' %}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} 3つの強みバッジ {%- endcomment -%}
+  <div class="page-width">
+    <ul class="hero-badges">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'badge' -%}
+          <li class="hero-badge" {{ block.shopify_attributes }}>
+            <span class="hero-badge__icon">{% render 'icon', name: block.settings.icon %}</span>
+            <div class="hero-badge__body">
+              {%- if block.settings.label != blank -%}<span class="hero-badge__label">{{ block.settings.label }}</span>{%- endif -%}
+              <p class="hero-badge__title">{{ block.settings.title }}</p>
+              {%- if block.settings.text != blank -%}<p class="hero-badge__text">{{ block.settings.text }}</p>{%- endif -%}
+              {%- if block.settings.link != blank -%}
+                <a class="hero-badge__link" href="{{ block.settings.link }}">{{ block.settings.link_label | default: '詳しく見る' }} {% render 'icon', name: 'arrow' %}</a>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.badge_note != blank -%}
+      <p class="fine-print">{{ section.settings.badge_note }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} クラウドGPU vs 自社導入 2年運用コスト比較 {%- endcomment -%}
+  {%- if has_cost_rows -%}
+    <div class="page-width">
+      <div class="cost-sim" id="cost-sim" data-cost-sim data-kwh="{{ kwh_price }}" data-months="{{ months }}">
+        <div class="cost-sim__head">
+          <div>
+            <p class="section-eyebrow">COST SIMULATION</p>
+            <h2 class="cost-sim__title">{{ section.settings.sim_heading }}</h2>
+            <p class="cost-sim__desc">{{ section.settings.sim_description }}</p>
+          </div>
+          <div class="cost-sim__controls">
+            <label class="cost-sim__control">
+              <span>1日の稼働時間 <output data-sim-out="hours">{{ hours }}</output> 時間</span>
+              <input type="range" min="1" max="24" step="1" value="{{ hours }}" data-sim-input="hours">
+            </label>
+            <label class="cost-sim__control">
+              <span>月の稼働日数 <output data-sim-out="days">{{ days }}</output> 日</span>
+              <input type="range" min="1" max="31" step="1" value="{{ days }}" data-sim-input="days">
+            </label>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="cost-sim__table">
+            <thead>
+              <tr>
+                <th scope="col">GPU構成</th>
+                <th scope="col">自社導入（本体＋電気代 {{ months }}ヶ月）</th>
+                <th scope="col">クラウドGPU（{{ months }}ヶ月）</th>
+                <th scope="col">{{ months }}ヶ月の差額</th>
+                <th scope="col">損益分岐</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'cost_row' -%}
+                  {%- liquid
+                    assign power_cost = block.settings.watts | times: running_hours | times: kwh_price | divided_by: 1000
+                    assign onprem_total = block.settings.onprem_price | plus: power_cost
+                    assign cloud_total = block.settings.cloud_hourly | times: running_hours
+                    assign diff = cloud_total | minus: onprem_total
+                    assign cloud_monthly = block.settings.cloud_hourly | times: hours | times: days
+                    assign power_monthly = block.settings.watts | times: hours | times: days | times: kwh_price | divided_by: 1000
+                    assign monthly_gain = cloud_monthly | minus: power_monthly | floor
+                  -%}
+                  <tr data-sim-row
+                      data-price="{{ block.settings.onprem_price }}"
+                      data-watts="{{ block.settings.watts }}"
+                      data-cloud="{{ block.settings.cloud_hourly }}"
+                      {{ block.shopify_attributes }}>
+                    <th scope="row">
+                      <span class="cost-sim__model">{{ block.settings.model }}</span>
+                      <span class="cost-sim__sub">{{ block.settings.cloud_label }}：{% render 'yen', amount: block.settings.cloud_hourly %}/h 想定・消費電力 約{{ block.settings.watts }}W</span>
+                    </th>
+                    <td data-sim-cell="onprem">{% render 'yen', amount: onprem_total %}</td>
+                    <td data-sim-cell="cloud">{% render 'yen', amount: cloud_total %}</td>
+                    <td data-sim-cell="diff" class="{% if diff > 0 %}is-saving{% else %}is-loss{% endif %}">
+                      {%- if diff > 0 -%}約{% render 'yen', amount: diff %} 削減{%- else -%}クラウド有利{%- endif -%}
+                    </td>
+                    <td data-sim-cell="breakeven">
+                      {%- if monthly_gain > 0 -%}
+                        約{{ block.settings.onprem_price | plus: monthly_gain | minus: 1 | divided_by: monthly_gain | floor }}ヶ月
+                      {%- else -%}—{%- endif -%}
+                    </td>
+                  </tr>
+                {%- endif -%}
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+        <p class="fine-print">{{ section.settings.sim_note }}</p>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "法人向けヒーロー＆導入メリット",
+  "tag": "div",
+  "class": "section-server-hero",
+  "settings": [
+    { "type": "header", "content": "ファーストビュー" },
+    { "type": "text", "id": "eyebrow", "label": "アイキャッチ", "default": "法人・AI開発者・医療機関向け サーバー／ワークステーション" },
+    { "type": "textarea", "id": "heading", "label": "見出し", "default": "ローカルLLMも、基幹サーバーも。\n稟議が通る構成を、今すぐ。" },
+    { "type": "richtext", "id": "subheading", "label": "リード文", "default": "<p>RTX PRO 6000 Blackwell / RTX 5090 搭載AIサーバーから、Xeon・EPYC 冗長構成の社内基幹サーバーまで。BTOで構成を選ぶだけで、<strong>社内稟議用の御見積書をその場で発行</strong>できます。</p>" },
+    { "type": "image_picker", "id": "image", "label": "メインビジュアル（サーバー筐体・ラック画像）", "info": "未設定時はラックのイラストを表示します。推奨 1200×1000px" },
+    { "type": "text", "id": "cta_primary_label", "label": "CTA1 テキスト", "default": "用途別モデル一覧へ" },
+    { "type": "url", "id": "cta_primary_link", "label": "CTA1 リンク", "info": "未設定時はランキングへスクロールします" },
+    { "type": "text", "id": "cta_secondary_label", "label": "CTA2 テキスト", "default": "即時見積り・BTO構成を試す" },
+    { "type": "url", "id": "cta_secondary_link", "label": "CTA2 リンク", "info": "BTO対応の商品ページを指定してください" },
+    { "type": "textarea", "id": "stats", "label": "実績数値（1行に「数値|説明」）", "default": "最短5営業日|国内ラボ組立・出荷\n3年|センドバック保守標準\n72h|出荷前エージング検証" },
+    { "type": "text", "id": "badge_note", "label": "バッジ注記", "default": "※税制優遇・補助金の適用可否は、お客様の事業内容・申請要件・公募時期により異なります。最終判断は顧問税理士・認定経営革新等支援機関へご確認ください。" },
+    { "type": "header", "content": "2年運用コスト比較" },
+    { "type": "text", "id": "sim_heading", "label": "見出し", "default": "クラウドGPUと自社導入、2年間でいくら違う？" },
+    { "type": "textarea", "id": "sim_description", "label": "説明", "default": "推論・ファインチューニングを日常的に回すなら、自社導入がトータルコストで有利になるケースが多くあります。稼働時間を動かして比較してください。" },
+    { "type": "range", "id": "sim_hours", "label": "初期値：1日の稼働時間", "min": 1, "max": 24, "step": 1, "unit": "h", "default": 10 },
+    { "type": "range", "id": "sim_days", "label": "初期値：月の稼働日数", "min": 1, "max": 31, "step": 1, "unit": "日", "default": 22 },
+    { "type": "range", "id": "sim_months", "label": "比較期間", "min": 6, "max": 60, "step": 6, "unit": "ヶ月", "default": 24 },
+    { "type": "number", "id": "sim_kwh_price", "label": "電気料金単価（円/kWh）", "default": 31 },
+    { "type": "textarea", "id": "sim_note", "label": "注記", "default": "※本体価格は税抜・標準構成の参考値、クラウド単価は国内外主要クラウドのオンデマンド料金を円換算した参考値です。データ転送料・ストレージ料金・為替変動・保守延長費用は含みません。実際の費用はご利用条件により異なります。" }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "強みバッジ",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "アイコン", "default": "yen",
+          "options": [
+            { "value": "yen", "label": "税制・補助金" },
+            { "value": "truck", "label": "出荷・配送" },
+            { "value": "chart", "label": "グラフ" },
+            { "value": "lab", "label": "ラボ" },
+            { "value": "shield", "label": "保守・安心" },
+            { "value": "gpu", "label": "GPU" },
+            { "value": "server", "label": "サーバー" }
+          ]
+        },
+        { "type": "text", "id": "label", "label": "ラベル", "default": "POINT 01" },
+        { "type": "text", "id": "title", "label": "タイトル", "default": "強みのタイトル" },
+        { "type": "textarea", "id": "text", "label": "説明" },
+        { "type": "url", "id": "link", "label": "リンク" },
+        { "type": "text", "id": "link_label", "label": "リンクテキスト", "default": "詳しく見る" }
+      ]
+    },
+    {
+      "type": "cost_row",
+      "name": "コスト比較行",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "model", "label": "構成名", "default": "RTX PRO 6000 Blackwell ×1 推論サーバー" },
+        { "type": "number", "id": "onprem_price", "label": "自社導入 本体価格（税抜・円）", "default": 1980000 },
+        { "type": "number", "id": "watts", "label": "平均消費電力（W）", "default": 900 },
+        { "type": "text", "id": "cloud_label", "label": "比較クラウド", "default": "同等クラウドGPU" },
+        { "type": "number", "id": "cloud_hourly", "label": "クラウド時間単価（円/h）", "default": 450 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "法人向けヒーロー＆導入メリット",
+      "blocks": [
+        { "type": "badge", "settings": { "icon": "yen", "label": "POINT 01", "title": "中小企業経営強化税制（A類型）・省力化投資補助金 対象モデル対応", "text": "即時償却・税額控除の検討に必要な型番・仕様書・見積書を即日ご用意。" } },
+        { "type": "badge", "settings": { "icon": "truck", "label": "POINT 02", "title": "国内自社ラボ組立・最短5営業日出荷", "text": "在庫パーツ構成なら受注確定から最短5営業日で出荷。検証済みの状態でお届けします。" } },
+        { "type": "badge", "settings": { "icon": "chart", "label": "POINT 03", "title": "クラウドGPUとの2年運用コスト比較シミュレーション表", "text": "H100 / RTX PRO 6000 クラスのクラウド利用料と、自社導入の総額を比較できます。", "link": "#cost-sim", "link_label": "比較表を見る" } },
+        { "type": "cost_row", "settings": { "model": "RTX PRO 6000 Blackwell ×1 推論サーバー", "onprem_price": 1980000, "watts": 900, "cloud_label": "同等クラウドGPU", "cloud_hourly": 450 } },
+        { "type": "cost_row", "settings": { "model": "RTX PRO 6000 Blackwell ×4 学習サーバー", "onprem_price": 6800000, "watts": 2600, "cloud_label": "H100 ×4 相当", "cloud_hourly": 2400 } },
+        { "type": "cost_row", "settings": { "model": "RTX 5090 ×2 開発用ワークステーション", "onprem_price": 1280000, "watts": 1300, "cloud_label": "同等クラウドGPU ×2", "cloud_hourly": 380 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

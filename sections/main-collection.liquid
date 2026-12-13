@@ -1,0 +1,37 @@
+<section class="main-collection section-padding-sm">
+  <div class="page-width">
+    <div class="section-head section-head--left">
+      <p class="section-eyebrow">MODELS</p>
+      <h1 class="section-title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}<div class="section-desc rte">{{ collection.description }}</div>{%- endif -%}
+    </div>
+    {%- paginate collection.products by section.settings.per_page -%}
+      {%- if collection.products.size > 0 -%}
+        <div class="rank-grid rank-grid--list">
+          {%- for product in collection.products -%}
+            {%- assign rank = paginate.current_offset | plus: forloop.index -%}
+            {% render 'ranking-card', rank: rank, product: product, lead_time: section.settings.lead_time %}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <p class="empty-state">このカテゴリの商品は準備中です。構成のご相談は法人窓口までお問い合わせください。</p>
+      {%- endif -%}
+      {%- if paginate.pages > 1 -%}
+        {% render 'pagination', paginate: paginate %}
+      {%- endif -%}
+    {%- endpaginate -%}
+    {% render 'b2b-payment-notice', variant: 'full' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "コレクション",
+  "tag": "div",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "1ページの表示件数", "min": 6, "max": 24, "step": 3, "default": 12 },
+    { "type": "text", "id": "lead_time", "label": "納期目安", "default": "最短5営業日出荷" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,256 @@
+{
+  "sections": {
+    "hero": {
+      "type": "server-hero-banner",
+      "settings": {},
+      "blocks": {
+        "badge-1": {
+          "type": "badge",
+          "settings": {
+            "icon": "yen",
+            "label": "POINT 01",
+            "title": "中小企業経営強化税制（A類型）・省力化投資補助金 対象モデル対応",
+            "text": "即時償却・税額控除の検討に必要な型番・仕様書・見積書を即日ご用意します。"
+          }
+        },
+        "badge-2": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "label": "POINT 02",
+            "title": "国内自社ラボ組立・最短5営業日出荷",
+            "text": "在庫パーツ構成なら受注確定から最短5営業日で出荷。全台エージング検証済みでお届けします。"
+          }
+        },
+        "badge-3": {
+          "type": "badge",
+          "settings": {
+            "icon": "chart",
+            "label": "POINT 03",
+            "title": "クラウドGPU（H100/RTX PRO 6000等）との2年運用コスト比較シミュレーション表",
+            "text": "稼働時間を入力するだけで、クラウド利用料と自社導入の総額・損益分岐を比較できます。",
+            "link": "#cost-sim",
+            "link_label": "比較表を見る"
+          }
+        },
+        "cost_row-4": {
+          "type": "cost_row",
+          "settings": {
+            "model": "RTX PRO 6000 Blackwell ×1 推論サーバー",
+            "onprem_price": 2148000,
+            "watts": 800,
+            "cloud_label": "同等クラウドGPU ×1",
+            "cloud_hourly": 450
+          }
+        },
+        "cost_row-5": {
+          "type": "cost_row",
+          "settings": {
+            "model": "RTX PRO 6000 Blackwell ×4 学習サーバー",
+            "onprem_price": 6980000,
+            "watts": 2400,
+            "cloud_label": "H100 ×4 相当",
+            "cloud_hourly": 2400
+          }
+        },
+        "cost_row-6": {
+          "type": "cost_row",
+          "settings": {
+            "model": "RTX 5090 ×1 開発用AIワークステーション",
+            "onprem_price": 1198000,
+            "watts": 850,
+            "cloud_label": "同等クラウドGPU ×1",
+            "cloud_hourly": 220
+          }
+        }
+      },
+      "block_order": [
+        "badge-1",
+        "badge-2",
+        "badge-3",
+        "cost_row-4",
+        "cost_row-5",
+        "cost_row-6"
+      ]
+    },
+    "ranking": {
+      "type": "server-ranking",
+      "settings": {},
+      "blocks": {
+        "category-1": {
+          "type": "category",
+          "settings": {
+            "tab_label": "ローカルLLM・AI推論サーバー",
+            "tab_sub": "RTX PRO 6000 Blackwell / RTX 5090 搭載",
+            "icon": "brain",
+            "panel_text": "社外にデータを出さずに生成AIを活用。推論から70B級モデルのファインチューニングまで対応します。",
+            "limit": 3,
+            "demo_products": "LLM推論サーバー AIS-R6000Q | RTX PRO 6000 Blackwell Max-Q 96GB ×1/AMD EPYC 9355P 32コア/128GB DDR5 ECC/1TB NVMe RAID1/Ubuntu + CUDA プリインストール | 2148000 | 売れ筋No.1 |\nマルチGPU学習サーバー AIS-R6000X4 | RTX PRO 6000 Blackwell ×4（VRAM 384GB）/AMD EPYC 9555P 64コア/512GB DDR5 ECC/冗長電源 2000W×2 | 6980000 | 70B級LLM対応 |\n開発用AIワークステーション AIW-5090 | GeForce RTX 5090 32GB ×1/Ryzen Threadripper PRO 9965WX 24コア/128GB DDR5 ECC/2TB NVMe | 1198000 | 導入しやすい |"
+          }
+        },
+        "category-2": {
+          "type": "category",
+          "settings": {
+            "tab_label": "社内基幹・病院・ファイルサーバー",
+            "tab_sub": "Xeon / EPYC・RAID・冗長電源",
+            "icon": "hospital",
+            "panel_text": "止められない業務のために、ECCメモリ・RAID・冗長電源を標準化。電子カルテ・基幹DB・ファイル共有に。",
+            "limit": 3,
+            "demo_products": "病院・基幹向け 2Uラックサーバー BSV-X2U | Intel Xeon 6 6517P/64GB DDR5 ECC/SSD RAID1 + HDD RAID6/冗長電源 800W×2 | 980000 | 医療機関導入多数 |\nファイルサーバー FSV-48T | Intel Xeon/32GB DDR5 ECC/16TB HDD ×4 RAID5（実効48TB）/冗長電源/Windows Server 2025 | 768000 | NAS置き換えに |\n仮想化基盤サーバー VSV-E64 | AMD EPYC 9355P/256GB DDR5 ECC/NVMe RAID10 3.84TB/10GbE ×2・冗長電源 | 1680000 | Hyper-V / Proxmox |"
+          }
+        },
+        "category-3": {
+          "type": "category",
+          "settings": {
+            "tab_label": "CAE・3DCG・映像レンダリングWS",
+            "tab_sub": "高クロック多コアCPU・大容量メモリ",
+            "icon": "film",
+            "panel_text": "解析・レンダリング時間を短縮する多コアCPUとプロ向けGPU。ISV認定ドライバ対応構成もご相談ください。",
+            "limit": 3,
+            "demo_products": "CAE解析ワークステーション CWS-TR96 | Threadripper PRO 9995WX 96コア/512GB DDR5 ECC/RTX PRO 5000 Blackwell/4TB NVMe | 3280000 | 解析時間を短縮 |\n3DCG・映像レンダリングWS RWS-6000 | RTX PRO 6000 Blackwell 96GB/Threadripper PRO 9975WX 32コア/256GB DDR5 ECC/4TB NVMe + 16TB HDD | 2580000 | 8K編集対応 |\n設計・BIM向けWS DWS-4500 | RTX PRO 4500 Blackwell/Intel Xeon w5-3535X/128GB DDR5 ECC/2TB NVMe | 1080000 | CAD・BIMに最適 |"
+          }
+        }
+      },
+      "block_order": [
+        "category-1",
+        "category-2",
+        "category-3"
+      ]
+    },
+    "support": {
+      "type": "server-support-info",
+      "settings": {},
+      "blocks": {
+        "plan-1": {
+          "type": "plan",
+          "settings": {
+            "icon": "shield",
+            "badge": "標準付帯",
+            "title": "センドバック保守（3年）",
+            "price_label": "本体価格に含む",
+            "featured": true,
+            "terms": "保守期間|納品日より3年間（標準）\n送料|往復送料 当社負担\n受付時間|平日 9:00〜17:00\n代替機|貸出なし\nストレージ|故障SSDはお客様側で破棄可能（返送不要）",
+            "note": "保守期間の延長（最長5年）は商品ページのBTOで選択できます。"
+          }
+        },
+        "plan-2": {
+          "type": "plan",
+          "settings": {
+            "icon": "wrench",
+            "badge": "オプション",
+            "title": "オンサイト保守",
+            "price_label": "別途お見積り（出張作業費 要相談）",
+            "terms": "対応|技術者が設置先へ訪問し部品交換\n対象|ラック設置サーバー・医療機関・止められない基幹業務\n範囲|対応エリア・駆け付け時間は個別にご相談\n契約|導入時または保守期間中に追加可能"
+          }
+        },
+        "aging_test-3": {
+          "type": "aging_test",
+          "settings": {
+            "test": "OCCT（CPU / Power）",
+            "target": "CPU・電源・VRM",
+            "duration": "12時間"
+          }
+        },
+        "aging_test-4": {
+          "type": "aging_test",
+          "settings": {
+            "test": "MemTest86",
+            "target": "メモリ（ECC含む）全容量",
+            "duration": "4パス以上"
+          }
+        },
+        "aging_test-5": {
+          "type": "aging_test",
+          "settings": {
+            "test": "GPU 連続負荷（CUDA / OCCT 3D）",
+            "target": "GPU 全枚数",
+            "duration": "12時間"
+          }
+        },
+        "aging_test-6": {
+          "type": "aging_test",
+          "settings": {
+            "test": "ストレージ検査（S.M.A.R.T. / fio）",
+            "target": "SSD・HDD・RAID",
+            "duration": "全容量"
+          }
+        }
+      },
+      "block_order": [
+        "plan-1",
+        "plan-2",
+        "aging_test-3",
+        "aging_test-4",
+        "aging_test-5",
+        "aging_test-6"
+      ]
+    },
+    "faq": {
+      "type": "server-faq",
+      "settings": {},
+      "blocks": {
+        "faq-1": {
+          "type": "faq",
+          "settings": {
+            "question": "請求書払い（掛け払い）はできますか？",
+            "answer": "<p>はい。法人・個人事業主・医療機関・教育機関様は請求書払い（月末締め翌月末払い）をご利用いただけます。初回のみ簡易与信審査があります。銀行振込（前払い）も対応しています。</p>"
+          }
+        },
+        "faq-2": {
+          "type": "faq",
+          "settings": {
+            "question": "中小企業経営強化税制や補助金の対象になりますか？",
+            "answer": "<p>対象となり得るモデル・構成について、仕様書・見積書など申請・検討に必要な資料をご用意します。適用可否は事業内容・申請要件・公募時期により異なるため、顧問税理士・認定経営革新等支援機関へご確認ください。</p>"
+          }
+        },
+        "faq-3": {
+          "type": "faq",
+          "settings": {
+            "question": "見積書はどのように発行できますか？",
+            "answer": "<p>各商品ページでBTO構成を選び「見積書を発行」ボタンを押すと、宛名入りの御見積書（有効期限14日）をその場で印刷・PDF保存できます。正式見積書・相見積用の書式が必要な場合は法人窓口へご連絡ください。</p>"
+          }
+        },
+        "faq-4": {
+          "type": "faq",
+          "settings": {
+            "question": "納期はどれくらいですか？",
+            "answer": "<p>在庫パーツの構成であれば、受注確定後 最短5営業日で出荷します。GPU・大容量メモリなど需給が逼迫しているパーツを含む場合は、見積時に納期をご案内します。</p>"
+          }
+        },
+        "faq-5": {
+          "type": "faq",
+          "settings": {
+            "question": "故障時のデータ（SSD）はどうなりますか？",
+            "answer": "<p>センドバック保守では、故障したSSDはお客様側で破棄いただけます（当社への返送不要）。医療・個人情報を扱う環境でも安心してご利用いただけます。</p>"
+          }
+        },
+        "faq-6": {
+          "type": "faq",
+          "settings": {
+            "question": "ローカルLLMの環境構築も依頼できますか？",
+            "answer": "<p>Ubuntu Server に Docker / NVIDIA Container Toolkit / CUDA をプリインストールした状態で出荷できます。推論サーバー（vLLM・Ollama 等）の構築代行もご相談ください。</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq-1",
+        "faq-2",
+        "faq-3",
+        "faq-4",
+        "faq-5",
+        "faq-6"
+      ]
+    },
+    "cta": {
+      "type": "server-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "ranking",
+    "support",
+    "faq",
+    "cta"
+  ]
+}

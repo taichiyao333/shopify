@@ -1,0 +1,35 @@
+<section class="section-padding-sm">
+  <div class="page-width">
+    <h1 class="page-title">検索</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+      <label class="visually-hidden" for="SearchInput">{{ 'general.search.placeholder' | t }}</label>
+      <input id="SearchInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}">
+      <input type="hidden" name="type" value="product">
+      <button type="submit" class="btn btn--primary">{{ 'general.search.submit' | t }}</button>
+    </form>
+    {%- if search.performed -%}
+      {%- paginate search.results by 12 -%}
+        {%- if search.results_count > 0 -%}
+          <div class="rank-grid rank-grid--list">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                {% render 'ranking-card', rank: forloop.index, product: item, lead_time: '' %}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <p class="empty-state">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+        {%- endif -%}
+        {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "検索結果",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

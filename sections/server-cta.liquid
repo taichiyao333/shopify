@@ -1,0 +1,36 @@
+<section class="server-cta section-padding">
+  <div class="page-width">
+    <div class="server-cta__box">
+      <div class="server-cta__copy">
+        <h2 class="server-cta__title">{{ section.settings.heading }}</h2>
+        <p>{{ section.settings.text }}</p>
+      </div>
+      <div class="server-cta__actions">
+        <a class="btn btn--primary btn--lg" href="{{ section.settings.primary_link | default: '#ranking' }}">{% render 'icon', name: 'document' %}{{ section.settings.primary_label }}</a>
+        <a class="btn btn--outline-light btn--lg" href="{{ section.settings.secondary_link | default: settings.contact_url | default: routes.root_url }}">{{ section.settings.secondary_label }}</a>
+        {%- if settings.contact_tel != blank -%}
+          <p class="server-cta__tel">{% render 'icon', name: 'phone' %}<a href="tel:{{ settings.contact_tel | remove: '-' }}">{{ settings.contact_tel }}</a><small>{{ settings.contact_hours }}</small></p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "見積・相談CTA",
+  "tag": "div",
+  "class": "section-server-cta",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "見出し", "default": "稟議用の見積書、今すぐ作れます。" },
+    { "type": "textarea", "id": "text", "label": "本文", "default": "構成を選ぶだけで、宛名入りの御見積書をその場でPDF化。構成のご相談・相見積・ボリュームディスカウントは法人窓口が対応します。" },
+    { "type": "text", "id": "primary_label", "label": "ボタン1", "default": "モデルを選んで見積書を発行" },
+    { "type": "url", "id": "primary_link", "label": "ボタン1リンク" },
+    { "type": "text", "id": "secondary_label", "label": "ボタン2", "default": "法人窓口に相談する" },
+    { "type": "url", "id": "secondary_link", "label": "ボタン2リンク" }
+  ],
+  "presets": [
+    { "name": "見積・相談CTA" }
+  ]
+}
+{% endschema %}

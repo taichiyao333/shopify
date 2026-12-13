@@ -1,0 +1,57 @@
+<footer class="site-footer">
+  <div class="page-width site-footer__grid">
+    <div class="site-footer__brand">
+      <p class="site-footer__name">{{ settings.seller_name | default: shop.name }}</p>
+      {%- if section.settings.text != blank -%}<div class="site-footer__text rte">{{ section.settings.text }}</div>{%- endif -%}
+      <ul class="site-footer__trust">
+        <li>{% render 'icon', name: 'check' %}適格請求書（インボイス）発行対応</li>
+        <li>{% render 'icon', name: 'check' %}請求書払い・銀行振込対応</li>
+        <li>{% render 'icon', name: 'check' %}国内自社ラボ組立・エージング検証済み</li>
+      </ul>
+    </div>
+    {%- for block in section.blocks -%}
+      <div class="site-footer__col" {{ block.shopify_attributes }}>
+        <p class="site-footer__heading">{{ block.settings.heading }}</p>
+        {%- if block.settings.menu != blank -%}
+          <ul>
+            {%- for link in block.settings.menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+    <div class="site-footer__col">
+      <p class="site-footer__heading">法人窓口</p>
+      <p class="site-footer__contact">
+        {%- if settings.contact_tel != blank -%}TEL {{ settings.contact_tel }}<br>{%- endif -%}
+        {{ settings.contact_hours }}<br>
+        {%- if settings.seller_email != blank -%}{{ settings.seller_email }}{%- endif -%}
+      </p>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <div class="page-width">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}{% if settings.seller_invoice_number != blank %}　登録番号 {{ settings.seller_invoice_number }}{% endif %}</div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "フッター",
+  "class": "section-footer",
+  "settings": [
+    { "type": "richtext", "id": "text", "label": "会社紹介文", "default": "<p>AI推論サーバー、社内基幹・医療機関向けサーバー、CAE/3DCGワークステーションを国内自社ラボで組立・検証し、法人様へお届けしています。</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "メニュー列",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "見出し", "default": "ご案内" },
+        { "type": "link_list", "id": "menu", "label": "メニュー", "default": "footer" }
+      ]
+    }
+  ]
+}
+{% endschema %}

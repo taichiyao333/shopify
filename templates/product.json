@@ -1,0 +1,278 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-server-product",
+      "settings": {
+        "base_watts": 180,
+        "model_fallback": "AIS-BTO",
+        "lead_time": "最短5営業日出荷（受注確定後）",
+        "prices_include_tax": true,
+        "psu_warning_watts": 1500
+      },
+      "blocks": {
+        "option_group-1": {
+          "type": "option_group",
+          "settings": {
+            "key": "cpu",
+            "label": "CPU",
+            "icon": "cpu",
+            "display": "radio",
+            "badge": "",
+            "options": "*AMD EPYC 9355P（32コア/64スレッド・3.55GHz） | 0 | 280 | EP9355\nAMD EPYC 9555P（64コア/128スレッド・3.2GHz） | 420000 | 360 | EP9555\nAMD EPYC 9655P（96コア/192スレッド・2.6GHz） | 980000 | 400 | EP9655",
+            "note": ""
+          }
+        },
+        "option_group-2": {
+          "type": "option_group",
+          "settings": {
+            "key": "gpu",
+            "label": "GPU（1枚あたり）",
+            "icon": "gpu",
+            "display": "radio",
+            "badge": "AI推論・学習",
+            "options": "*NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB | 1380000 | 300 | RP6KQ\nNVIDIA RTX PRO 6000 Blackwell Server Edition 96GB | 1450000 | 600 | RP6KS\nNVIDIA GeForce RTX 5090 32GB | 520000 | 575 | G5090",
+            "note": "GPU価格は1枚あたりの価格です。下の「GPU枚数」で枚数分が自動計算されます。"
+          }
+        },
+        "quantity-3": {
+          "type": "quantity",
+          "settings": {
+            "key": "gpu_count",
+            "label": "GPU枚数",
+            "icon": "gpu",
+            "mode": "multiply",
+            "target": "gpu",
+            "unit_price": 0,
+            "unit_watts": 0,
+            "unit": "枚",
+            "min": 1,
+            "max": 4,
+            "default": 1,
+            "visible_if": "",
+            "note": "70B級LLMのフル精度推論・学習には2〜4枚構成を推奨します。3枚以上は200V電源を推奨。"
+          }
+        },
+        "option_group-4": {
+          "type": "option_group",
+          "settings": {
+            "key": "memory",
+            "label": "メモリ（ECC Registered）",
+            "icon": "server",
+            "display": "radio",
+            "badge": "ECC対応",
+            "options": "*128GB（32GB×4）DDR5-6400 ECC RDIMM | 0 | 30 | M128\n256GB（32GB×8）DDR5-6400 ECC RDIMM | 168000 | 50 | M256\n512GB（64GB×8）DDR5-6400 ECC RDIMM | 520000 | 70 | M512\n768GB（64GB×12）DDR5-6400 ECC RDIMM | 860000 | 100 | M768",
+            "note": ""
+          }
+        },
+        "option_group-5": {
+          "type": "option_group",
+          "settings": {
+            "key": "ssd",
+            "label": "システム用SSD",
+            "icon": "server",
+            "display": "radio",
+            "badge": "",
+            "options": "1TB NVMe SSD（単体） | -28000 | 8 | S1T\n*1TB NVMe SSD ×2 RAID1（ミラーリング） | 0 | 16 | S1TR1\n2TB NVMe SSD ×2 RAID1（ミラーリング） | 48000 | 16 | S2TR1",
+            "note": "RAID1構成でシステムドライブ故障時も業務を継続できます。"
+          }
+        },
+        "option_group-6": {
+          "type": "option_group",
+          "settings": {
+            "key": "storage",
+            "label": "データ用ストレージ",
+            "icon": "server",
+            "display": "radio",
+            "badge": "",
+            "options": "*なし | 0 | 0 |\n4TB NVMe SSD（Gen4） | 68000 | 10 | D4N\n15.36TB NVMe U.2 SSD（エンタープライズ） | 480000 | 25 | D15U\n16TB HDD ×4 RAID5（実効約48TB） | 280000 | 40 | D48H",
+            "note": ""
+          }
+        },
+        "option_group-7": {
+          "type": "option_group",
+          "settings": {
+            "key": "os",
+            "label": "OS",
+            "icon": "document",
+            "display": "radio",
+            "badge": "",
+            "options": "*Ubuntu Server 24.04 LTS + Docker / NVIDIA Container Toolkit / CUDA プリインストール | 0 | 0 | UBT\nWindows Server 2025 Standard（16コアライセンス） | 168000 | 0 | WS2025\nOSなし（お客様にてインストール） | -15000 | 0 | NOOS",
+            "note": ""
+          }
+        },
+        "quantity-8": {
+          "type": "quantity",
+          "settings": {
+            "key": "cal",
+            "label": "Windows Server CAL（ユーザー）",
+            "icon": "document",
+            "mode": "add",
+            "target": "",
+            "unit_price": 6800,
+            "unit_watts": 0,
+            "unit": "CAL",
+            "min": 0,
+            "max": 500,
+            "default": 5,
+            "visible_if": "WS2025",
+            "note": "サーバーへ接続するユーザー数分のCALが必要です。17コア以上のCPUは追加コアライセンスを別途お見積りします。"
+          }
+        },
+        "option_group-9": {
+          "type": "option_group",
+          "settings": {
+            "key": "support",
+            "label": "保守プラン",
+            "icon": "shield",
+            "display": "radio",
+            "badge": "",
+            "options": "*標準 3年センドバック保守（往復送料当社負担・平日9:00〜17:00受付） | 0 | 0 | SB3\n5年センドバック保守（延長） | 98000 | 0 | SB5\nオンサイト保守（出張作業費は別途ご相談） | 相談 | 0 | ONSITE",
+            "note": ""
+          }
+        }
+      },
+      "block_order": [
+        "option_group-1",
+        "option_group-2",
+        "quantity-3",
+        "option_group-4",
+        "option_group-5",
+        "option_group-6",
+        "option_group-7",
+        "quantity-8",
+        "option_group-9"
+      ]
+    },
+    "support": {
+      "type": "server-support-info",
+      "settings": {
+        "heading": "このモデルの保守・サポート"
+      },
+      "blocks": {
+        "plan-1": {
+          "type": "plan",
+          "settings": {
+            "icon": "shield",
+            "badge": "標準付帯",
+            "title": "センドバック保守（3年）",
+            "price_label": "本体価格に含む",
+            "featured": true,
+            "terms": "保守期間|納品日より3年間（標準）\n送料|往復送料 当社負担\n受付時間|平日 9:00〜17:00\n代替機|貸出なし\nストレージ|故障SSDはお客様側で破棄可能（返送不要）",
+            "note": "保守期間の延長（最長5年）は商品ページのBTOで選択できます。"
+          }
+        },
+        "plan-2": {
+          "type": "plan",
+          "settings": {
+            "icon": "wrench",
+            "badge": "オプション",
+            "title": "オンサイト保守",
+            "price_label": "別途お見積り（出張作業費 要相談）",
+            "terms": "対応|技術者が設置先へ訪問し部品交換\n対象|ラック設置サーバー・医療機関・止められない基幹業務\n範囲|対応エリア・駆け付け時間は個別にご相談\n契約|導入時または保守期間中に追加可能"
+          }
+        },
+        "aging_test-3": {
+          "type": "aging_test",
+          "settings": {
+            "test": "OCCT（CPU / Power）",
+            "target": "CPU・電源・VRM",
+            "duration": "12時間"
+          }
+        },
+        "aging_test-4": {
+          "type": "aging_test",
+          "settings": {
+            "test": "MemTest86",
+            "target": "メモリ（ECC含む）全容量",
+            "duration": "4パス以上"
+          }
+        },
+        "aging_test-5": {
+          "type": "aging_test",
+          "settings": {
+            "test": "GPU 連続負荷（CUDA / OCCT 3D）",
+            "target": "GPU 全枚数",
+            "duration": "12時間"
+          }
+        },
+        "aging_test-6": {
+          "type": "aging_test",
+          "settings": {
+            "test": "ストレージ検査（S.M.A.R.T. / fio）",
+            "target": "SSD・HDD・RAID",
+            "duration": "全容量"
+          }
+        }
+      },
+      "block_order": [
+        "plan-1",
+        "plan-2",
+        "aging_test-3",
+        "aging_test-4",
+        "aging_test-5",
+        "aging_test-6"
+      ]
+    },
+    "faq": {
+      "type": "server-faq",
+      "settings": {},
+      "blocks": {
+        "faq-1": {
+          "type": "faq",
+          "settings": {
+            "question": "請求書払い（掛け払い）はできますか？",
+            "answer": "<p>はい。法人・個人事業主・医療機関・教育機関様は請求書払い（月末締め翌月末払い）をご利用いただけます。初回のみ簡易与信審査があります。銀行振込（前払い）も対応しています。</p>"
+          }
+        },
+        "faq-2": {
+          "type": "faq",
+          "settings": {
+            "question": "中小企業経営強化税制や補助金の対象になりますか？",
+            "answer": "<p>対象となり得るモデル・構成について、仕様書・見積書など申請・検討に必要な資料をご用意します。適用可否は事業内容・申請要件・公募時期により異なるため、顧問税理士・認定経営革新等支援機関へご確認ください。</p>"
+          }
+        },
+        "faq-3": {
+          "type": "faq",
+          "settings": {
+            "question": "見積書はどのように発行できますか？",
+            "answer": "<p>各商品ページでBTO構成を選び「見積書を発行」ボタンを押すと、宛名入りの御見積書（有効期限14日）をその場で印刷・PDF保存できます。正式見積書・相見積用の書式が必要な場合は法人窓口へご連絡ください。</p>"
+          }
+        },
+        "faq-4": {
+          "type": "faq",
+          "settings": {
+            "question": "納期はどれくらいですか？",
+            "answer": "<p>在庫パーツの構成であれば、受注確定後 最短5営業日で出荷します。GPU・大容量メモリなど需給が逼迫しているパーツを含む場合は、見積時に納期をご案内します。</p>"
+          }
+        },
+        "faq-5": {
+          "type": "faq",
+          "settings": {
+            "question": "故障時のデータ（SSD）はどうなりますか？",
+            "answer": "<p>センドバック保守では、故障したSSDはお客様側で破棄いただけます（当社への返送不要）。医療・個人情報を扱う環境でも安心してご利用いただけます。</p>"
+          }
+        },
+        "faq-6": {
+          "type": "faq",
+          "settings": {
+            "question": "ローカルLLMの環境構築も依頼できますか？",
+            "answer": "<p>Ubuntu Server に Docker / NVIDIA Container Toolkit / CUDA をプリインストールした状態で出荷できます。推論サーバー（vLLM・Ollama 等）の構築代行もご相談ください。</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq-1",
+        "faq-2",
+        "faq-3",
+        "faq-4",
+        "faq-5",
+        "faq-6"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "support",
+    "faq"
+  ]
+}

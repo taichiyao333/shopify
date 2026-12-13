@@ -1,0 +1,128 @@
+{%- comment -%}
+  用途別売れ筋サーバーランキング（タブ切替）
+  各カテゴリ（ブロック）はコレクションに連動。コレクション未設定時はデモデータを表示。
+{%- endcomment -%}
+<section class="server-ranking section-padding" id="{{ section.settings.anchor | default: 'ranking' }}" data-tabs>
+  <div class="page-width">
+    <div class="section-head">
+      <p class="section-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.description != blank -%}<p class="section-desc">{{ section.settings.description }}</p>{%- endif -%}
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="用途カテゴリ">
+      {%- for block in section.blocks -%}
+        <button type="button"
+          class="tabs__tab"
+          role="tab"
+          id="tab-{{ block.id }}"
+          aria-controls="panel-{{ block.id }}"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          {% unless forloop.first %}tabindex="-1"{% endunless %}
+          data-tab
+          {{ block.shopify_attributes }}>
+          <span class="tabs__icon">{% render 'icon', name: block.settings.icon %}</span>
+          <span class="tabs__text">
+            <span class="tabs__no">{{ forloop.index }}</span>{{ block.settings.tab_label }}
+            {%- if block.settings.tab_sub != blank -%}<small>{{ block.settings.tab_sub }}</small>{%- endif -%}
+          </span>
+        </button>
+      {%- endfor -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      <div class="tabs__panel"
+        role="tabpanel"
+        id="panel-{{ block.id }}"
+        aria-labelledby="tab-{{ block.id }}"
+        {% unless forloop.first %}hidden{% endunless %}
+        data-tab-panel>
+        {%- if block.settings.panel_text != blank -%}
+          <p class="tabs__panel-text">{{ block.settings.panel_text }}</p>
+        {%- endif -%}
+        <div class="rank-grid">
+          {%- assign collection_ref = block.settings.collection -%}
+          {%- if collection_ref != blank and collection_ref.products_count > 0 -%}
+            {%- for product in collection_ref.products limit: block.settings.limit -%}
+              {% render 'ranking-card', rank: forloop.index, product: product, lead_time: section.settings.lead_time %}
+            {%- endfor -%}
+          {%- else -%}
+            {%- assign demo_lines = block.settings.demo_products | newline_to_br | split: '<br />' -%}
+            {%- assign rank_no = 0 -%}
+            {%- for line in demo_lines limit: block.settings.limit -%}
+              {%- assign p = line | strip | split: '|' -%}
+              {%- if p.size > 2 -%}
+                {%- assign rank_no = rank_no | plus: 1 -%}
+                {% render 'ranking-card',
+                  rank: rank_no,
+                  demo_title: p[0],
+                  demo_specs: p[1],
+                  demo_price: p[2],
+                  demo_badge: p[3],
+                  demo_url: p[4],
+                  lead_time: section.settings.lead_time
+                %}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+        {%- if collection_ref != blank -%}
+          <div class="tabs__more">
+            <a class="btn btn--outline" href="{{ collection_ref.url }}">{{ block.settings.tab_label }}をすべて見る {% render 'icon', name: 'arrow' %}</a>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "用途別売れ筋ランキング",
+  "tag": "div",
+  "class": "section-server-ranking",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "アンカーID", "default": "ranking" },
+    { "type": "text", "id": "eyebrow", "label": "アイキャッチ", "default": "RANKING" },
+    { "type": "text", "id": "heading", "label": "見出し", "default": "用途別 売れ筋サーバーランキング" },
+    { "type": "textarea", "id": "description", "label": "説明", "default": "導入実績の多い構成を用途別にランキング。各モデルはBTOで構成変更し、その場で見積書を発行できます。" },
+    { "type": "text", "id": "lead_time", "label": "納期目安（共通）", "default": "最短5営業日出荷" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "カテゴリタブ",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "tab_label", "label": "タブ名", "default": "カテゴリ" },
+        { "type": "text", "id": "tab_sub", "label": "タブ補足", "default": "" },
+        {
+          "type": "select", "id": "icon", "label": "アイコン", "default": "brain",
+          "options": [
+            { "value": "brain", "label": "AI・LLM" },
+            { "value": "hospital", "label": "病院・基幹" },
+            { "value": "film", "label": "映像・3DCG" },
+            { "value": "server", "label": "サーバー" },
+            { "value": "gpu", "label": "GPU" },
+            { "value": "cpu", "label": "CPU" }
+          ]
+        },
+        { "type": "textarea", "id": "panel_text", "label": "カテゴリ説明" },
+        { "type": "collection", "id": "collection", "label": "コレクション", "info": "並び順はコレクションの並び順（手動推奨）に従います" },
+        { "type": "range", "id": "limit", "label": "表示件数", "min": 1, "max": 6, "step": 1, "default": 3 },
+        { "type": "textarea", "id": "demo_products", "label": "デモ表示（コレクション未設定時）", "info": "1行1モデル：モデル名 | スペック1/スペック2/… | 税抜価格 | バッジ | リンクURL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "用途別売れ筋ランキング",
+      "blocks": [
+        { "type": "category", "settings": { "tab_label": "ローカルLLM・AI推論サーバー", "tab_sub": "RTX PRO 6000 Blackwell / RTX 5090", "icon": "brain" } },
+        { "type": "category", "settings": { "tab_label": "社内基幹・病院・ファイルサーバー", "tab_sub": "Xeon / EPYC・RAID・冗長電源", "icon": "hospital" } },
+        { "type": "category", "settings": { "tab_label": "CAE・3DCG・映像レンダリングWS", "tab_sub": "高クロックCPU・大容量メモリ", "icon": "film" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

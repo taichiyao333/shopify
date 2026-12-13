@@ -1,0 +1,19 @@
+<article class="section-padding-sm">
+  <div class="page-width page-width--narrow">
+    <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%Y.%m.%d' }}</time>
+    <h1 class="page-title">{{ article.title }}</h1>
+    {%- if article.image != blank -%}
+      {{ article.image | image_url: width: 1200 | image_tag: loading: 'eager', widths: '600, 900, 1200', sizes: '(min-width: 900px) 860px, 100vw', alt: article.title | escape }}
+    {%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+    <a class="btn btn--outline" href="{{ blog.url }}">{{ blog.title }}一覧へ</a>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "記事",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

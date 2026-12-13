@@ -1,0 +1,17 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_navy": "#0F172A",
+      "color_blue": "#2563EB",
+      "color_steel": "#64748B",
+      "color_steel_light": "#E2E8F0",
+      "color_background": "#F8FAFC",
+      "color_text": "#0F172A",
+      "color_accent": "#F59E0B",
+      "page_width": 1240,
+      "tax_rate": 10,
+      "quote_valid_days": 14
+    }
+  }
+}

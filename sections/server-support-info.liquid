@@ -1,0 +1,165 @@
+{%- comment -%}
+  導入の安心・国内保守体制
+  - 保守プラン（センドバック標準 / オンサイトオプション）
+  - 事前エージングテスト実施証明
+{%- endcomment -%}
+<section class="server-support section-padding" id="{{ section.settings.anchor | default: 'support' }}">
+  <div class="page-width">
+    <div class="section-head">
+      <p class="section-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.description != blank -%}<p class="section-desc">{{ section.settings.description }}</p>{%- endif -%}
+    </div>
+
+    <div class="support-plans">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'plan' -%}
+          <div class="support-plan{% if block.settings.featured %} support-plan--featured{% endif %}" {{ block.shopify_attributes }}>
+            <div class="support-plan__head">
+              <span class="support-plan__icon">{% render 'icon', name: block.settings.icon %}</span>
+              <div>
+                {%- if block.settings.badge != blank -%}<span class="tag {% if block.settings.featured %}tag--blue{% else %}tag--steel{% endif %}">{{ block.settings.badge }}</span>{%- endif -%}
+                <h3 class="support-plan__title">{{ block.settings.title }}</h3>
+              </div>
+            </div>
+            {%- if block.settings.price_label != blank -%}
+              <p class="support-plan__price">{{ block.settings.price_label }}</p>
+            {%- endif -%}
+            <dl class="support-plan__terms">
+              {%- assign term_lines = block.settings.terms | newline_to_br | split: '<br />' -%}
+              {%- for line in term_lines -%}
+                {%- assign t = line | strip | split: '|' -%}
+                {%- if t.size > 1 -%}
+                  <div class="support-plan__term"><dt>{{ t[0] | strip }}</dt><dd>{{ t[1] | strip }}</dd></div>
+                {%- elsif t.size == 1 -%}
+                  <div class="support-plan__term support-plan__term--full"><dd>{% render 'icon', name: 'check' %}{{ t[0] | strip }}</dd></div>
+                {%- endif -%}
+              {%- endfor -%}
+            </dl>
+            {%- if block.settings.note != blank -%}<p class="fine-print">{{ block.settings.note }}</p>{%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.flow != blank -%}
+      <ol class="support-flow" aria-label="センドバック保守の流れ">
+        {%- assign flow_steps = section.settings.flow | newline_to_br | split: '<br />' -%}
+        {%- for step in flow_steps -%}
+          {%- assign st = step | strip | split: '|' -%}
+          {%- if st[0] != blank -%}
+            <li class="support-flow__step">
+              <span class="support-flow__no">STEP {{ forloop.index }}</span>
+              <strong>{{ st[0] | strip }}</strong>
+              {%- if st[1] != blank -%}<span>{{ st[1] | strip }}</span>{%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+
+    <div class="aging">
+      <div class="aging__copy">
+        <p class="section-eyebrow">BURN-IN TEST</p>
+        <h3 class="aging__title">{{ section.settings.aging_heading }}</h3>
+        <p>{{ section.settings.aging_text }}</p>
+        <ul class="aging__points">
+          <li>{% render 'icon', name: 'check' %}全台・出荷前に実施（抜き取りではありません）</li>
+          <li>{% render 'icon', name: 'check' %}ログと実施証明書を納品物に同梱</li>
+          <li>{% render 'icon', name: 'check' %}稟議・検収資料としてそのままご利用いただけます</li>
+        </ul>
+      </div>
+      <div class="aging-cert" aria-label="エージングテスト実施証明書（サンプル）">
+        <div class="aging-cert__head">
+          <span class="aging-cert__seal">{% render 'icon', name: 'shield' %}</span>
+          <div>
+            <p class="aging-cert__title">エージングテスト実施証明書</p>
+            <p class="aging-cert__meta">Serial: {{ section.settings.cert_serial }}　/　検査担当: 自社ラボ</p>
+          </div>
+          <span class="aging-cert__sample">SAMPLE</span>
+        </div>
+        <table class="aging-cert__table">
+          <thead><tr><th scope="col">テスト項目</th><th scope="col">対象</th><th scope="col">実施時間</th><th scope="col">結果</th></tr></thead>
+          <tbody>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'aging_test' -%}
+                <tr {{ block.shopify_attributes }}>
+                  <td>{{ block.settings.test }}</td>
+                  <td>{{ block.settings.target }}</td>
+                  <td>{{ block.settings.duration }}</td>
+                  <td><span class="pass">PASS</span></td>
+                </tr>
+              {%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "国内保守体制・安心サポート",
+  "tag": "div",
+  "class": "section-server-support",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "アンカーID", "default": "support" },
+    { "type": "text", "id": "eyebrow", "label": "アイキャッチ", "default": "SUPPORT" },
+    { "type": "text", "id": "heading", "label": "見出し", "default": "導入後も安心の国内保守体制" },
+    { "type": "textarea", "id": "description", "label": "説明", "default": "全モデルに納品日から3年間のセンドバック保守が標準付帯。止められない業務サーバーにはオンサイト保守もご相談いただけます。" },
+    { "type": "textarea", "id": "flow", "label": "保守の流れ（1行に「タイトル|説明」）", "default": "お電話・メールで受付|平日 9:00〜17:00\n症状ヒアリング・切り分け|リモートで一次診断\n当社ラボへ発送|往復送料は当社負担\n修理・再検証|エージング再実施\n返送・復旧|検証ログを添付" },
+    { "type": "header", "content": "エージングテスト" },
+    { "type": "text", "id": "aging_heading", "label": "見出し", "default": "出荷前エージングテスト実施証明" },
+    { "type": "textarea", "id": "aging_text", "label": "説明", "default": "CPU・GPU・メモリ・ストレージに長時間の高負荷をかけ、初期不良や熱設計の問題を出荷前に洗い出します。実施結果は証明書として納品物に同梱します。" },
+    { "type": "text", "id": "cert_serial", "label": "証明書サンプル シリアル", "default": "SV-2026-000123" }
+  ],
+  "blocks": [
+    {
+      "type": "plan",
+      "name": "保守プラン",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "アイコン", "default": "shield",
+          "options": [
+            { "value": "shield", "label": "盾" },
+            { "value": "truck", "label": "配送" },
+            { "value": "wrench", "label": "工具" },
+            { "value": "clock", "label": "時計" }
+          ]
+        },
+        { "type": "text", "id": "badge", "label": "バッジ", "default": "標準付帯" },
+        { "type": "text", "id": "title", "label": "プラン名", "default": "保守プラン" },
+        { "type": "text", "id": "price_label", "label": "価格表記" },
+        { "type": "textarea", "id": "terms", "label": "条件（1行に「項目|内容」、項目なしはチェックリスト）" },
+        { "type": "text", "id": "note", "label": "注記" },
+        { "type": "checkbox", "id": "featured", "label": "強調表示", "default": false }
+      ]
+    },
+    {
+      "type": "aging_test",
+      "name": "エージングテスト項目",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "test", "label": "テスト名", "default": "OCCT" },
+        { "type": "text", "id": "target", "label": "対象", "default": "CPU / 電源" },
+        { "type": "text", "id": "duration", "label": "実施時間", "default": "24時間" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "国内保守体制・安心サポート",
+      "blocks": [
+        { "type": "plan", "settings": { "icon": "shield", "badge": "標準付帯", "title": "センドバック保守（3年）", "price_label": "本体価格に含む", "featured": true, "terms": "保守期間|納品日より3年間\n送料|往復送料 当社負担\n受付時間|平日 9:00〜17:00\n代替機|貸出なし\nストレージ|故障SSDはお客様側で破棄可能（データ持ち出し不要）" } },
+        { "type": "plan", "settings": { "icon": "wrench", "badge": "オプション", "title": "オンサイト保守", "price_label": "別途お見積り（出張作業費 要相談）", "terms": "対応|技術者が設置先へ訪問し部品交換\n対象|ラック設置サーバー・医療機関・止められない基幹業務\n範囲|対応エリア・駆け付け時間は個別にご相談\n契約|導入時または保守期間中に追加可能" } },
+        { "type": "aging_test", "settings": { "test": "OCCT（CPU / Power）", "target": "CPU・電源・VRM", "duration": "12時間" } },
+        { "type": "aging_test", "settings": { "test": "MemTest86", "target": "メモリ（ECC含む）", "duration": "4パス以上" } },
+        { "type": "aging_test", "settings": { "test": "GPU 連続負荷（CUDA / OCCT 3D）", "target": "GPU 全枚数", "duration": "12時間" } },
+        { "type": "aging_test", "settings": { "test": "ストレージ検査（S.M.A.R.T. / fio）", "target": "SSD・HDD・RAID", "duration": "全容量" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

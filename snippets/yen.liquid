@@ -1,0 +1,32 @@
+{%- comment -%}
+  Formats an integer yen amount with thousands separators, independent of shop currency settings.
+  Usage: {% render 'yen', amount: 1980000 %}  => ¥1,980,000
+  Params: amount (number, yen), symbol (boolean, default true)
+{%- endcomment -%}
+{%- liquid
+  assign n = amount | default: 0 | round
+  assign negative = false
+  if n < 0
+    assign negative = true
+    assign n = n | abs
+  endif
+  assign s = n | append: ''
+  assign len = s.size
+  assign out = ''
+  for i in (1..len)
+    assign idx = len | minus: i
+    assign ch = s | slice: idx
+    assign out = ch | append: out
+    assign m = i | modulo: 3
+    if m == 0 and i < len
+      assign out = ',' | append: out
+    endif
+  endfor
+  if symbol != false
+    assign out = '¥' | append: out
+  endif
+  if negative
+    assign out = '-' | append: out
+  endif
+-%}
+{{- out -}}

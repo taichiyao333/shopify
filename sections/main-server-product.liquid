@@ -1,0 +1,482 @@
+{%- comment -%}
+  サーバーBTOカスタマイズ＆自動見積り（商品詳細）
+  - option_group ブロック: 1行1選択肢「ラベル | 追加価格(税抜・円) | 追加消費電力(W) | 型番コード | アドオン商品バリアントID(任意)」
+    先頭に * を付けた行が初期選択。
+  - quantity ブロック: GPU枚数（対象グループの価格・電力を乗算）／CAL数（単価加算）など
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign tax_rate = settings.tax_rate | default: 10
+  assign tax_mul = tax_rate | plus: 100
+  assign variant_price = current_variant.price | divided_by: 100.0
+  if section.settings.prices_include_tax
+    assign base_excl = variant_price | times: 100 | divided_by: tax_mul | round
+  else
+    assign base_excl = variant_price | round
+  endif
+  assign model_code = current_variant.sku | default: section.settings.model_fallback
+  assign lead_time = product.metafields.custom.lead_time.value | default: section.settings.lead_time
+-%}
+
+<script src="{{ 'bto-configurator.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'quote-generator.js' | asset_url }}" defer="defer"></script>
+
+<section class="server-product section-padding-sm" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="{{ routes.root_url }}">ホーム</a>
+      {%- if product.collections.size > 0 -%}
+        <span aria-hidden="true">/</span><a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a>
+      {%- endif -%}
+      <span aria-hidden="true">/</span><span aria-current="page">{{ product.title }}</span>
+    </nav>
+
+    <div class="server-product__grid">
+      {%- comment -%} ===== 左カラム：画像・概要・BTO ===== {%- endcomment -%}
+      <div class="server-product__main">
+        <div class="product-gallery" data-gallery>
+          <div class="product-gallery__main">
+            {%- if product.featured_media != blank -%}
+              {{ product.featured_media.preview_image | image_url: width: 1100 | image_tag:
+                loading: 'eager', fetchpriority: 'high', widths: '550, 800, 1100',
+                sizes: '(min-width: 990px) 58vw, 100vw', alt: product.featured_media.alt | default: product.title,
+                data-gallery-main: ''
+              }}
+            {%- else -%}
+              <div class="product-gallery__placeholder">{% render 'rack-illustration' %}</div>
+            {%- endif -%}
+          </div>
+          {%- if product.media.size > 1 -%}
+            <ul class="product-gallery__thumbs">
+              {%- for media in product.media limit: 8 -%}
+                <li>
+                  <button type="button" class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+                    data-gallery-thumb="{{ media.preview_image | image_url: width: 1100 }}"
+                    aria-label="画像{{ forloop.index }}を表示">
+                    {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: media.alt | default: product.title }}
+                  </button>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+
+        <div class="product-head">
+          <div class="product-head__tags">
+            {%- if product.tags contains 'tax-incentive' or section.settings.show_tax_badge -%}
+              <span class="tag tag--blue">中小企業経営強化税制・補助金 検討可</span>
+            {%- endif -%}
+            <span class="tag tag--steel">{% render 'icon', name: 'truck' %}{{ lead_time }}</span>
+            <span class="tag tag--steel">{% render 'icon', name: 'shield' %}3年センドバック保守</span>
+          </div>
+          <h1 class="product-head__title">{{ product.title }}</h1>
+          {%- if model_code != blank -%}<p class="product-head__model">型番：<span data-bto-out="model">{{ model_code }}</span></p>{%- endif -%}
+        </div>
+
+        {%- comment -%} ===== BTOカスタマイズ ===== {%- endcomment -%}
+        <form class="bto" id="BTO-{{ section.id }}" data-bto
+          data-base-price="{{ base_excl }}"
+          data-base-watts="{{ section.settings.base_watts }}"
+          data-tax-rate="{{ tax_rate }}"
+          data-variant-id="{{ current_variant.id }}"
+          data-model="{{ model_code | escape }}"
+          data-psu-warning="{{ section.settings.psu_warning_watts }}"
+          novalidate>
+          <div class="bto__head">
+            <h2 class="bto__title">{% render 'icon', name: 'cpu' %}BTOカスタマイズ</h2>
+            <p class="bto__desc">構成を変更すると、合計金額（税抜・税込）と概算消費電力がリアルタイムで再計算されます。</p>
+          </div>
+
+          {%- if product.has_only_default_variant == false -%}
+            <div class="bto-group">
+              <label class="bto-group__legend" for="Variant-{{ section.id }}">ベースモデル</label>
+              <select id="Variant-{{ section.id }}" class="select" data-bto-variant>
+                {%- for variant in product.variants -%}
+                  {%- liquid
+                    assign v_price = variant.price | divided_by: 100.0
+                    if section.settings.prices_include_tax
+                      assign v_excl = v_price | times: 100 | divided_by: tax_mul | round
+                    else
+                      assign v_excl = v_price | round
+                    endif
+                  -%}
+                  <option value="{{ variant.id }}"
+                    data-price="{{ v_excl }}"
+                    data-sku="{{ variant.sku | escape }}"
+                    {% if variant == current_variant %}selected{% endif %}
+                    {% unless variant.available %}disabled{% endunless %}>
+                    {{ variant.title }}（{% render 'yen', amount: v_excl %} 税抜）{% unless variant.available %} - 受注停止中{% endunless %}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+
+          {%- for block in section.blocks -%}
+            {%- assign group_key = block.settings.key | strip | escape -%}
+            {%- case block.type -%}
+              {%- when 'option_group' -%}
+                {%- liquid
+                  assign lines = block.settings.options | newline_to_br | split: '<br />'
+                  assign default_idx = 0
+                  assign opt_count = 0
+                  for line in lines
+                    assign l = line | strip
+                    if l == blank
+                      continue
+                    endif
+                    assign first_char = l | slice: 0
+                    if first_char == '*'
+                      assign default_idx = opt_count
+                    endif
+                    assign opt_count = opt_count | plus: 1
+                  endfor
+                -%}
+                <fieldset class="bto-group" data-bto-group data-key="{{ group_key }}" data-label="{{ block.settings.label | escape }}" {{ block.shopify_attributes }}>
+                  <legend class="bto-group__legend">
+                    <span class="bto-group__icon">{% render 'icon', name: block.settings.icon %}</span>
+                    {{ block.settings.label }}
+                    {%- if block.settings.badge != blank -%}<span class="tag tag--blue">{{ block.settings.badge }}</span>{%- endif -%}
+                  </legend>
+                  {%- if block.settings.note != blank -%}<p class="bto-group__note">{{ block.settings.note }}</p>{%- endif -%}
+
+                  {%- if block.settings.display == 'select' -%}
+                    <select class="select" name="{{ group_key }}" data-bto-select aria-label="{{ block.settings.label | escape }}">
+                  {%- else -%}
+                    <div class="bto-options">
+                  {%- endif -%}
+
+                  {%- assign idx = 0 -%}
+                  {%- for line in lines -%}
+                    {%- liquid
+                      assign l = line | strip
+                      if l == blank
+                        continue
+                      endif
+                      assign first_char = l | slice: 0
+                      if first_char == '*'
+                        assign l = l | remove_first: '*' | strip
+                      endif
+                      assign p = l | split: '|'
+                      assign o_label = p[0] | strip
+                      assign o_price_raw = p[1] | strip
+                      assign o_ask = false
+                      if o_price_raw == '相談' or o_price_raw == 'ASK'
+                        assign o_ask = true
+                      endif
+                      assign o_price = o_price_raw | plus: 0
+                      assign o_watts = p[2] | strip | plus: 0
+                      assign o_code = p[3] | strip
+                      assign o_variant = p[4] | strip
+                      assign checked = false
+                      if idx == default_idx
+                        assign checked = true
+                      endif
+                    -%}
+                    {%- capture price_label -%}
+                      {%- if o_ask -%}別途ご相談{%- elsif o_price > 0 -%}+{% render 'yen', amount: o_price %}{%- elsif o_price < 0 -%}{% render 'yen', amount: o_price %}{%- else -%}標準構成{%- endif -%}
+                    {%- endcapture -%}
+                    {%- if block.settings.display == 'select' -%}
+                      <option value="{{ idx }}"
+                        data-price="{{ o_price }}" data-watts="{{ o_watts }}" data-code="{{ o_code | escape }}"
+                        data-variant="{{ o_variant | escape }}" data-label="{{ o_label | escape }}"{% if o_ask %} data-ask="true"{% endif %}
+                        {% if checked %}selected{% endif %}>{{ o_label }}（{{ price_label }}）</option>
+                    {%- else -%}
+                      <label class="bto-option">
+                        <input type="radio" name="{{ group_key }}" value="{{ idx }}"
+                          data-price="{{ o_price }}" data-watts="{{ o_watts }}" data-code="{{ o_code | escape }}"
+                          data-variant="{{ o_variant | escape }}" data-label="{{ o_label | escape }}"{% if o_ask %} data-ask="true"{% endif %}
+                          {% if checked %}checked{% endif %}>
+                        <span class="bto-option__body">
+                          <span class="bto-option__label">{{ o_label }}</span>
+                          <span class="bto-option__meta">
+                            <span class="bto-option__price{% if o_price == 0 and o_ask == false %} is-std{% endif %}{% if o_ask %} is-ask{% endif %}">{{ price_label }}</span>
+                            {%- if o_watts > 0 -%}<span class="bto-option__watts">{% render 'icon', name: 'bolt' %}{{ o_watts }}W</span>{%- endif -%}
+                          </span>
+                        </span>
+                      </label>
+                    {%- endif -%}
+                    {%- assign idx = idx | plus: 1 -%}
+                  {%- endfor -%}
+
+                  {%- if block.settings.display == 'select' -%}
+                    </select>
+                  {%- else -%}
+                    </div>
+                  {%- endif -%}
+                </fieldset>
+
+              {%- when 'quantity' -%}
+                <div class="bto-group bto-qty" data-bto-qty
+                  data-key="{{ group_key }}"
+                  data-label="{{ block.settings.label | escape }}"
+                  data-mode="{{ block.settings.mode }}"
+                  data-target="{{ block.settings.target | strip | escape }}"
+                  data-unit="{{ block.settings.unit | escape }}"
+                  data-unit-price="{{ block.settings.unit_price | default: 0 }}"
+                  data-unit-watts="{{ block.settings.unit_watts | default: 0 }}"
+                  data-unit-variant="{{ block.settings.unit_variant | escape }}"
+                  data-visible-if="{{ block.settings.visible_if | escape }}"
+                  {{ block.shopify_attributes }}>
+                  <div class="bto-qty__row">
+                    <label class="bto-group__legend" for="Qty-{{ block.id }}">
+                      <span class="bto-group__icon">{% render 'icon', name: block.settings.icon %}</span>{{ block.settings.label }}
+                    </label>
+                    <div class="stepper">
+                      <button type="button" class="stepper__btn" data-step="-1" aria-label="{{ block.settings.label | escape }}を減らす">−</button>
+                      <input id="Qty-{{ block.id }}" class="stepper__input" type="number" inputmode="numeric"
+                        min="{{ block.settings.min }}" max="{{ block.settings.max }}" value="{{ block.settings.default }}" data-bto-qty-input>
+                      <button type="button" class="stepper__btn" data-step="1" aria-label="{{ block.settings.label | escape }}を増やす">＋</button>
+                      <span class="stepper__unit">{{ block.settings.unit }}</span>
+                    </div>
+                  </div>
+                  {%- if block.settings.note != blank -%}<p class="bto-group__note">{{ block.settings.note }}</p>{%- endif -%}
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+
+          <div class="bto-group bto-qty bto-qty--units">
+            <div class="bto-qty__row">
+              <label class="bto-group__legend" for="Units-{{ section.id }}">
+                <span class="bto-group__icon">{% render 'icon', name: 'server' %}</span>導入台数
+              </label>
+              <div class="stepper">
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="台数を減らす">−</button>
+                <input id="Units-{{ section.id }}" class="stepper__input" type="number" inputmode="numeric" min="1" max="99" value="1" data-bto-units>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="台数を増やす">＋</button>
+                <span class="stepper__unit">台</span>
+              </div>
+            </div>
+            <p class="bto-group__note" data-bto-volume-hint hidden>3台以上のご導入はボリュームディスカウントの対象です。見積書発行後、法人窓口までご相談ください。</p>
+          </div>
+        </form>
+
+        {%- comment -%} ===== 商品説明・仕様 ===== {%- endcomment -%}
+        <div class="product-detail">
+          {%- if product.metafields.custom.spec_table != blank -%}
+            <h2 class="product-detail__title">主な仕様</h2>
+            <table class="spec-table">
+              <tbody>
+                {%- assign spec_rows = product.metafields.custom.spec_table.value | newline_to_br | split: '<br />' -%}
+                {%- for row in spec_rows -%}
+                  {%- assign c = row | strip | split: '|' -%}
+                  {%- if c.size > 1 -%}<tr><th scope="row">{{ c[0] | strip }}</th><td>{{ c[1] | strip }}</td></tr>{%- endif -%}
+                {%- endfor -%}
+              </tbody>
+            </table>
+          {%- endif -%}
+          {%- if product.description != blank -%}
+            <h2 class="product-detail__title">製品概要</h2>
+            <div class="rte">{{ product.description }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} ===== 右カラム：見積サマリー（スティッキー） ===== {%- endcomment -%}
+      <aside class="server-product__summary" aria-label="お見積り金額">
+        <div class="summary-card" data-bto-summary data-bto-for="BTO-{{ section.id }}">
+          <p class="summary-card__label">現在の構成のお見積り</p>
+          <dl class="summary-card__prices">
+            <div class="summary-card__row summary-card__row--main">
+              <dt>合計（税抜）</dt>
+              <dd data-bto-out="subtotal">{% render 'yen', amount: base_excl %}</dd>
+            </div>
+            <div class="summary-card__row">
+              <dt>消費税（{{ tax_rate }}%）</dt>
+              <dd data-bto-out="tax">—</dd>
+            </div>
+            <div class="summary-card__row summary-card__row--total">
+              <dt>合計（税込）</dt>
+              <dd data-bto-out="total">—</dd>
+            </div>
+            <div class="summary-card__row summary-card__row--sub">
+              <dt>1台あたり（税抜）</dt>
+              <dd data-bto-out="unit">{% render 'yen', amount: base_excl %}</dd>
+            </div>
+          </dl>
+
+          <div class="power-meter" data-bto-power>
+            <div class="power-meter__head">
+              <span>{% render 'icon', name: 'bolt' %}概算消費電力（1台・最大負荷時）</span>
+              <strong><span data-bto-out="watts">{{ section.settings.base_watts }}</span>W</strong>
+            </div>
+            <div class="power-meter__bar" aria-hidden="true"><span data-bto-out="watts-bar" style="width:10%"></span></div>
+            <p class="power-meter__note">推奨電源容量：<span data-bto-out="psu">—</span>W</p>
+            <p class="power-meter__warn" data-bto-out="power-warn" hidden>100V/15A コンセント1口の目安（約1,500W）を超えます。200V電源環境または電源分散をご検討ください。</p>
+          </div>
+
+          <ul class="summary-card__facts">
+            <li>{% render 'icon', name: 'truck' %}納期目安：{{ lead_time }}</li>
+            <li>{% render 'icon', name: 'shield' %}3年センドバック保守 標準付帯</li>
+            <li>{% render 'icon', name: 'lab' %}出荷前エージングテスト実施</li>
+          </ul>
+
+          <button type="button" class="btn btn--primary btn--lg btn--block" data-quote-open>
+            {% render 'icon', name: 'document' %}{{ 'products.quote' | t }}
+          </button>
+          <p class="summary-card__hint">ログイン不要・宛名入りPDFをその場で保存できます（有効期限{{ settings.quote_valid_days }}日間）</p>
+
+          <button type="button" class="btn btn--outline btn--block" data-bto-add {% unless current_variant.available %}disabled{% endunless %}>
+            {% render 'icon', name: 'cart' %}
+            {%- if current_variant.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+          </button>
+          <p class="summary-card__error" role="alert" data-bto-error hidden></p>
+
+          {% render 'b2b-payment-notice', variant: 'compact' %}
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  {%- comment -%} ===== ワンクリック見積書モーダル ===== {%- endcomment -%}
+  <div class="quote-modal" id="QuoteModal-{{ section.id }}" data-quote-modal hidden>
+    <div class="quote-modal__overlay" data-quote-close></div>
+    <div class="quote-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="QuoteModalTitle-{{ section.id }}">
+      <div class="quote-modal__head">
+        <h2 id="QuoteModalTitle-{{ section.id }}">{% render 'icon', name: 'document' %}御見積書（社内稟議用）の発行</h2>
+        <button type="button" class="quote-modal__close" data-quote-close aria-label="閉じる">{% render 'icon', name: 'close' %}</button>
+      </div>
+      <div class="quote-modal__body">
+        <form class="quote-form" data-quote-form>
+          <div class="quote-form__field">
+            <label for="QuoteCompany-{{ section.id }}">宛名（御社名）<span class="req">推奨</span></label>
+            <input id="QuoteCompany-{{ section.id }}" type="text" name="company" autocomplete="organization" placeholder="例）株式会社〇〇 / 医療法人〇〇会" data-quote-input="company">
+          </div>
+          <div class="quote-form__field">
+            <label for="QuoteDept-{{ section.id }}">部署名</label>
+            <input id="QuoteDept-{{ section.id }}" type="text" name="dept" placeholder="例）情報システム部" data-quote-input="dept">
+          </div>
+          <div class="quote-form__field">
+            <label for="QuotePerson-{{ section.id }}">ご担当者名</label>
+            <input id="QuotePerson-{{ section.id }}" type="text" name="person" autocomplete="name" placeholder="例）山田 太郎" data-quote-input="person">
+          </div>
+          <p class="quote-form__note">入力内容はお使いのブラウザ内でのみ利用され、当社に送信されません。</p>
+          <div class="quote-form__actions">
+            <button type="button" class="btn btn--primary btn--block" data-quote-print>{% render 'icon', name: 'print' %}印刷 / PDFで保存</button>
+            <button type="button" class="btn btn--outline btn--block" data-quote-cart>この構成でカートに入れる</button>
+          </div>
+          <p class="quote-form__note">PDF保存は印刷画面の送信先で「PDFに保存」を選択してください。</p>
+        </form>
+        <div class="quote-preview">
+          <div class="quote-preview__paper" data-quote-preview></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-quote-config>
+    {
+      "sellerName": {{ settings.seller_name | default: shop.name | json }},
+      "sellerPostal": {{ settings.seller_postal | json }},
+      "sellerAddress": {{ settings.seller_address | json }},
+      "sellerTel": {{ settings.seller_tel | json }},
+      "sellerEmail": {{ settings.seller_email | json }},
+      "invoiceNumber": {{ settings.seller_invoice_number | json }},
+      "stampUrl": {% if settings.seller_stamp != blank %}{{ settings.seller_stamp | image_url: width: 200 | json }}{% else %}""{% endif %},
+      "taxRate": {{ tax_rate }},
+      "validDays": {{ settings.quote_valid_days | default: 14 }},
+      "prefix": {{ settings.quote_prefix | default: 'QT' | json }},
+      "remarks": {{ settings.quote_remarks | json }},
+      "productTitle": {{ product.title | json }},
+      "productUrl": {{ shop.url | append: product.url | json }},
+      "leadTime": {{ lead_time | json }},
+      "maintenance": {{ section.settings.quote_maintenance | json }}
+    }
+  </script>
+</section>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "sku": {{ current_variant.sku | json }},
+    "description": {{ product.description | strip_html | truncate: 300 | json }},
+    {%- if product.featured_media != blank -%}
+      "image": {{ product.featured_media.preview_image | image_url: width: 1200 | prepend: 'https:' | json }},
+    {%- endif -%}
+    "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "price": {{ current_variant.price | divided_by: 100.0 | json }},
+      "availability": "https://schema.org/{% if current_variant.available %}InStock{% else %}OutOfStock{% endif %}",
+      "url": {{ request.origin | append: product.url | json }}
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "サーバーBTO商品詳細",
+  "tag": "div",
+  "class": "section-main-server-product",
+  "settings": [
+    { "type": "checkbox", "id": "prices_include_tax", "label": "Shopify の商品価格は税込で登録している", "default": true, "info": "ONの場合、税抜価格は税率から逆算します" },
+    { "type": "number", "id": "base_watts", "label": "ベース消費電力（W・マザーボード/ファン/筐体等）", "default": 180 },
+    { "type": "number", "id": "psu_warning_watts", "label": "電源注意表示のしきい値（W）", "default": 1500 },
+    { "type": "text", "id": "lead_time", "label": "納期目安（メタフィールド custom.lead_time 未設定時）", "default": "最短5営業日出荷（受注確定後）" },
+    { "type": "text", "id": "model_fallback", "label": "型番（SKU未設定時）", "default": "SV-BTO" },
+    { "type": "checkbox", "id": "show_tax_badge", "label": "税制優遇バッジを常に表示", "default": true, "info": "OFFの場合は商品タグ tax-incentive がある商品のみ表示" },
+    { "type": "text", "id": "quote_maintenance", "label": "見積書 保守条件", "default": "納品日より3年間センドバック保守（往復送料当社負担・代替機貸出なし・平日9:00〜17:00受付）" }
+  ],
+  "blocks": [
+    {
+      "type": "option_group",
+      "name": "BTO選択項目",
+      "settings": [
+        { "type": "text", "id": "key", "label": "項目キー（英数字・一意）", "default": "cpu", "info": "GPU枚数の乗算対象などに使用（例: cpu, gpu, memory, ssd, storage, os, support）" },
+        { "type": "text", "id": "label", "label": "項目名", "default": "CPU" },
+        {
+          "type": "select", "id": "icon", "label": "アイコン", "default": "cpu",
+          "options": [
+            { "value": "cpu", "label": "CPU" },
+            { "value": "gpu", "label": "GPU" },
+            { "value": "server", "label": "メモリ・ストレージ" },
+            { "value": "document", "label": "OS・ソフトウェア" },
+            { "value": "shield", "label": "保守" },
+            { "value": "bolt", "label": "電源" }
+          ]
+        },
+        { "type": "select", "id": "display", "label": "表示形式", "default": "radio", "options": [ { "value": "radio", "label": "カード（ラジオ）" }, { "value": "select", "label": "プルダウン" } ] },
+        { "type": "text", "id": "badge", "label": "バッジ" },
+        { "type": "textarea", "id": "options", "label": "選択肢", "info": "1行1選択肢：ラベル | 追加価格(税抜・価格要相談は「相談」) | 追加消費電力W | 型番コード | アドオン商品バリアントID(任意)。初期選択の行頭に * 。GPU等の乗算対象は1枚あたりの価格を入力" },
+        { "type": "text", "id": "note", "label": "補足" }
+      ]
+    },
+    {
+      "type": "quantity",
+      "name": "数量選択（GPU枚数・CAL数）",
+      "settings": [
+        { "type": "text", "id": "key", "label": "項目キー", "default": "gpu_count" },
+        { "type": "text", "id": "label", "label": "項目名", "default": "GPU枚数" },
+        {
+          "type": "select", "id": "icon", "label": "アイコン", "default": "gpu",
+          "options": [
+            { "value": "gpu", "label": "GPU" },
+            { "value": "document", "label": "ライセンス" },
+            { "value": "server", "label": "その他" }
+          ]
+        },
+        {
+          "type": "select", "id": "mode", "label": "計算方法", "default": "multiply",
+          "options": [
+            { "value": "multiply", "label": "対象項目の価格・電力を枚数分乗算" },
+            { "value": "add", "label": "単価 × 数量を加算" }
+          ]
+        },
+        { "type": "text", "id": "target", "label": "乗算対象の項目キー（乗算時）", "default": "gpu" },
+        { "type": "number", "id": "unit_price", "label": "単価（税抜・加算時）", "default": 0 },
+        { "type": "number", "id": "unit_watts", "label": "1単位あたり消費電力W（加算時）", "default": 0 },
+        { "type": "text", "id": "unit_variant", "label": "アドオン商品バリアントID（加算時・任意）" },
+        { "type": "text", "id": "unit", "label": "単位", "default": "枚" },
+        { "type": "number", "id": "min", "label": "最小", "default": 1 },
+        { "type": "number", "id": "max", "label": "最大", "default": 4 },
+        { "type": "number", "id": "default", "label": "初期値", "default": 1 },
+        { "type": "text", "id": "visible_if", "label": "表示条件（選択中の型番コードに含まれる文字列）", "info": "例: WS2025 と入力すると、型番コードに WS2025 を含む選択肢が選ばれている時だけ表示" },
+        { "type": "text", "id": "note", "label": "補足" }
+      ]
+    }
+  ]
+}
+{% endschema %}

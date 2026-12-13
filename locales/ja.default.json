@@ -1,0 +1,37 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "本文へスキップ",
+      "close": "閉じる"
+    },
+    "pagination": {
+      "previous": "前へ",
+      "next": "次へ"
+    },
+    "search": {
+      "placeholder": "型番・用途・パーツで検索",
+      "submit": "検索",
+      "no_results": "「{{ terms }}」に一致する結果はありません。"
+    },
+    "password_page": {
+      "title": "ただいま準備中です",
+      "login": "パスワードで入る"
+    }
+  },
+  "products": {
+    "add_to_cart": "この構成でカートに入れる",
+    "sold_out": "受注停止中",
+    "quote": "見積書を発行（社内稟議用）"
+  },
+  "cart": {
+    "title": "カート・お見積り内容",
+    "empty": "カートは空です。",
+    "checkout": "ご注文手続きへ",
+    "note": "ご注文メモ（請求書宛名・納品先・ご希望納期など）",
+    "remove": "削除",
+    "subtotal": "小計（税込）"
+  },
+  "customer": {
+    "login": "ログイン"
+  }
+}

@@ -1,0 +1,124 @@
+{%- liquid
+  assign tax_rate = settings.tax_rate | default: 10
+  assign tax_mul = tax_rate | plus: 100
+-%}
+<section class="main-cart section-padding-sm">
+  <div class="page-width">
+    <h1 class="page-title">{{ 'cart.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart-form" id="CartForm">
+        <div class="cart-grid">
+          <div class="cart-lines">
+            <table class="cart-table">
+              <thead>
+                <tr>
+                  <th scope="col">商品・構成</th>
+                  <th scope="col" class="cart-table__qty">数量</th>
+                  <th scope="col" class="cart-table__price">金額</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for item in cart.items -%}
+                  {%- assign is_addon = false -%}
+                  {%- if item.properties['BTO構成'] != blank -%}{%- assign is_addon = true -%}{%- endif -%}
+                  <tr class="cart-line{% if is_addon %} cart-line--addon{% endif %}">
+                    <td>
+                      <div class="cart-line__product">
+                        {%- if is_addon == false -%}
+                          <a class="cart-line__media" href="{{ item.url }}">
+                            {%- if item.image != blank -%}
+                              {{ item.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: item.title | escape }}
+                            {%- else -%}
+                              {% render 'icon', name: 'server' %}
+                            {%- endif -%}
+                          </a>
+                        {%- endif -%}
+                        <div>
+                          {%- if is_addon -%}<span class="tag tag--steel">BTOオプション</span>{%- endif -%}
+                          <a class="cart-line__title" href="{{ item.url }}">{{ item.product.title }}</a>
+                          {%- unless item.product.has_only_default_variant -%}<p class="cart-line__variant">{{ item.variant.title }}</p>{%- endunless -%}
+                          {%- if item.sku != blank and is_addon == false -%}<p class="cart-line__variant">SKU: {{ item.sku }}</p>{%- endif -%}
+                          {%- assign has_props = false -%}
+                          {%- for prop in item.properties -%}
+                            {%- assign first_char = prop.first | slice: 0 -%}
+                            {%- if prop.last != blank and first_char != '_' -%}{%- assign has_props = true -%}{%- endif -%}
+                          {%- endfor -%}
+                          {%- if has_props -%}
+                            <dl class="cart-line__props">
+                              {%- for prop in item.properties -%}
+                                {%- assign first_char = prop.first | slice: 0 -%}
+                                {%- if prop.last != blank and first_char != '_' -%}
+                                  <div><dt>{{ prop.first }}</dt><dd>{{ prop.last }}</dd></div>
+                                {%- endif -%}
+                              {%- endfor -%}
+                            </dl>
+                          {%- endif -%}
+                          <a class="cart-line__remove" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="cart-table__qty">
+                      <label class="visually-hidden" for="Qty-{{ item.key }}">数量</label>
+                      <input id="Qty-{{ item.key }}" class="cart-qty" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric">
+                    </td>
+                    <td class="cart-table__price">
+                      {%- assign line_incl = item.final_line_price | divided_by: 100.0 -%}
+                      {%- assign line_excl = line_incl | times: 100 | divided_by: tax_mul -%}
+                      <span class="cart-line__price">{{ item.final_line_price | money }}</span>
+                      <span class="cart-line__excl">税抜 {% render 'yen', amount: line_excl %}</span>
+                    </td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+
+            <div class="cart-note">
+              <label for="CartNote">{{ 'cart.note' | t }}</label>
+              <textarea id="CartNote" name="note" rows="4" placeholder="例）請求書宛名：株式会社〇〇　経理部 御中／納品先：〒…／希望納期：〇月〇日／見積番号：QT-…">{{ cart.note }}</textarea>
+            </div>
+          </div>
+
+          <aside class="cart-summary">
+            <div class="summary-card">
+              {%- assign total_incl = cart.total_price | divided_by: 100.0 -%}
+              {%- assign total_excl = total_incl | times: 100 | divided_by: tax_mul | round -%}
+              {%- assign total_tax = total_incl | round | minus: total_excl -%}
+              <dl class="summary-card__prices">
+                <div class="summary-card__row summary-card__row--main"><dt>合計（税抜）</dt><dd>{% render 'yen', amount: total_excl %}</dd></div>
+                <div class="summary-card__row"><dt>消費税（{{ tax_rate }}%）</dt><dd>{% render 'yen', amount: total_tax %}</dd></div>
+                <div class="summary-card__row summary-card__row--total"><dt>{{ 'cart.subtotal' | t }}</dt><dd>{{ cart.total_price | money }}</dd></div>
+              </dl>
+              {%- if cart.cart_level_discount_applications.size > 0 -%}
+                <ul class="cart-discounts">
+                  {%- for discount in cart.cart_level_discount_applications -%}
+                    <li>{{ discount.title }}：-{{ discount.total_allocated_amount | money }}</li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+              <button type="submit" name="checkout" class="btn btn--primary btn--lg btn--block">{{ 'cart.checkout' | t }}</button>
+              <button type="submit" name="update" class="btn btn--outline btn--block">数量を更新</button>
+              <p class="summary-card__hint">送料・お支払い方法はご注文手続き画面で選択できます。請求書払いをご希望の場合は、お支払い方法で「請求書払い（掛け払い）」をお選びください。</p>
+            </div>
+            {% render 'b2b-payment-notice', variant: 'full' %}
+          </aside>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="cart-empty">
+        <p>{{ 'cart.empty' | t }}</p>
+        <a class="btn btn--primary" href="{{ routes.collections_url }}">用途別モデルを見る</a>
+      </div>
+      {% render 'b2b-payment-notice', variant: 'full' %}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "カート",
+  "tag": "div",
+  "class": "section-main-cart",
+  "settings": []
+}
+{% endschema %}

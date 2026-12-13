@@ -1,0 +1,76 @@
+{%- comment -%}
+  Ranking card.
+  Params:
+    rank (number)
+    product (product object, optional)
+    demo_title / demo_specs / demo_price (yen excl. tax) / demo_badge / demo_url (used when product is blank)
+    lead_time (string)
+{%- endcomment -%}
+{%- liquid
+  assign tax_rate = settings.tax_rate | default: 10
+  assign tax_mul = tax_rate | plus: 100
+  if product != blank
+    assign title = product.title
+    assign url = product.url
+    assign price_incl = product.price | divided_by: 100.0
+    assign price_excl = price_incl | times: 100 | divided_by: tax_mul
+    if product.metafields.custom.spec_summary != blank
+      assign specs = product.metafields.custom.spec_summary.value | newline_to_br | split: '<br />'
+    else
+      assign specs = product.description | strip_html | truncate: 120 | split: '／'
+    endif
+    assign badge = ''
+    for tag in product.tags
+      if tag contains 'badge:'
+        assign badge = tag | remove: 'badge:'
+      endif
+    endfor
+    assign tax_incentive = false
+    if product.tags contains 'tax-incentive'
+      assign tax_incentive = true
+    endif
+    assign card_lead = product.metafields.custom.lead_time.value | default: lead_time
+  else
+    assign title = demo_title
+    assign url = demo_url | default: routes.all_products_collection_url
+    assign price_excl = demo_price | plus: 0
+    assign price_incl = price_excl | times: tax_mul | divided_by: 100
+    assign specs = demo_specs | split: '/'
+    assign badge = demo_badge
+    assign tax_incentive = true
+    assign card_lead = lead_time
+  endif
+-%}
+<article class="rank-card{% if rank == 1 %} rank-card--top{% endif %}">
+  <div class="rank-card__rank" aria-label="{{ rank }}位">
+    <span class="rank-card__no">{{ rank }}</span><span class="rank-card__unit">位</span>
+  </div>
+  <a class="rank-card__media" href="{{ url }}" tabindex="-1" aria-hidden="true">
+    {%- if product != blank and product.featured_image != blank -%}
+      {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 33vw, 90vw', alt: product.featured_image.alt | default: title }}
+    {%- else -%}
+      <span class="rank-card__placeholder">{% render 'icon', name: 'server' %}</span>
+    {%- endif -%}
+  </a>
+  <div class="rank-card__body">
+    <div class="rank-card__tags">
+      {%- if badge != blank -%}<span class="tag tag--accent">{{ badge }}</span>{%- endif -%}
+      {%- if tax_incentive -%}<span class="tag tag--blue">税制優遇 検討可</span>{%- endif -%}
+    </div>
+    <h3 class="rank-card__title"><a href="{{ url }}">{{ title }}</a></h3>
+    <ul class="rank-card__specs">
+      {%- for spec in specs limit: 5 -%}
+        {%- assign spec_s = spec | strip -%}
+        {%- if spec_s != blank -%}<li>{{ spec_s }}</li>{%- endif -%}
+      {%- endfor -%}
+    </ul>
+    <div class="rank-card__price">
+      <span class="price-excl">{% render 'yen', amount: price_excl %}<small>（税抜）</small></span>
+      <span class="price-incl">税込 {% render 'yen', amount: price_incl %}〜</span>
+    </div>
+    {%- if card_lead != blank -%}
+      <p class="rank-card__lead">{% render 'icon', name: 'truck' %}{{ card_lead }}</p>
+    {%- endif -%}
+    <a class="btn btn--primary btn--block" href="{{ url }}">構成カスタマイズ・見積り {% render 'icon', name: 'arrow' %}</a>
+  </div>
+</article>

@@ -1,0 +1,32 @@
+{%- comment -%}
+  法人決済・請求書払い／ボリュームディスカウント案内
+  Params: variant ('compact' | 'full')
+{%- endcomment -%}
+<aside class="b2b-notice{% if variant == 'compact' %} b2b-notice--compact{% endif %}" aria-label="法人向けお支払い・ご相談">
+  <div class="b2b-notice__item">
+    <span class="b2b-notice__icon">{% render 'icon', name: 'document' %}</span>
+    <div>
+      <p class="b2b-notice__title">{{ settings.b2b_payment_title | default: '法人様向けお支払い方法' }}</p>
+      <ul class="b2b-notice__chips">
+        <li>請求書払い（掛け払い）</li>
+        <li>銀行振込</li>
+        <li>クレジットカード</li>
+        <li>適格請求書発行</li>
+      </ul>
+      {%- if variant != 'compact' and settings.b2b_payment_text != blank -%}
+        <p class="b2b-notice__text">{{ settings.b2b_payment_text }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="b2b-notice__item">
+    <span class="b2b-notice__icon">{% render 'icon', name: 'building' %}</span>
+    <div>
+      <p class="b2b-notice__title">ボリュームディスカウント相談</p>
+      <p class="b2b-notice__text">{{ settings.b2b_volume_text }}</p>
+      <p class="b2b-notice__contact">
+        {%- if settings.contact_url != blank -%}<a href="{{ settings.contact_url }}">法人窓口に相談する</a>{%- endif -%}
+        {%- if settings.contact_tel != blank -%}<span>TEL {{ settings.contact_tel }}（{{ settings.contact_hours }}）</span>{%- endif -%}
+      </p>
+    </div>
+  </div>
+</aside>
