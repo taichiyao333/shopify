@@ -1,3 +1,5 @@
 *.md
 .git
 .gitignore
+Sever_shopify.*
+products_import/**

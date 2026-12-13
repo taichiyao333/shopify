@@ -15,7 +15,11 @@
 | JS | `assets/theme.js` | ナビ・タブ・コスト比較・ギャラリー |
 | カート | `sections/main-cart.liquid` + `snippets/b2b-payment-notice.liquid` | 税抜/税込表示・請求書払い／ボリュームディスカウント案内 |
 
-テンプレート：`index.json` / `page.server-lp.json` / `product.json`（AIサーバー）/ `product.server-business.json`（基幹・病院）/ `product.server-ws.json`（CAE/3DCG）ほか。
+| 節税 | `sections/tax-simulator.liquid` + `assets/tax-simulator.js` | 中小企業経営強化税制（A類型）節税シミュレーター |
+
+テンプレート：`index.json` / `page.server-lp.json` / `page.tax-simulator.json` / `product.json`（カタログ機種・固定構成）/ `product.server-ai.json`（AIサーバーBTO）/ `product.server-business.json`（基幹・病院BTO）/ `product.server-ws.json`（CAE/3DCG BTO）ほか。
+
+**カタログ商品の登録：`products_import/README.md` を参照してください（CSV・画像・メタフィールド定義の手順）。**
 
 ## セットアップ
 1. `shopify theme push --unpublished` でアップロード
@@ -25,8 +29,9 @@
 5. 商品に用途別テンプレートを割り当て、BTO ブロックの選択肢を編集
    - 書式：`ラベル | 追加価格(税抜) | 消費電力W | 型番コード | アドオンバリアントID`
    - **アドオンバリアントIDを設定すると、オプション価格が正しくチェックアウト金額に反映されます**（未設定時は差額を注文プロパティに記載）
-6. 任意のメタフィールド：`custom.spec_summary`（カードのスペック・複数行）、`custom.spec_table`（`項目|内容` 複数行）、`custom.lead_time`（納期）
-7. 商品タグ：`tax-incentive`（税制バッジ）、`badge:売れ筋No.1`（カードバッジ）
+6. 任意のメタフィールド：`custom.spec_summary`（カードのスペック・複数行）、`custom.spec_table`（`項目|内容` 複数行）、`custom.lead_time`（納期）、`custom.max_watts`（最大消費電力W）
+7. 商品タグ：`tax-incentive`（A類型 証明書取得済）、`tax-incentive-pending`（取得予定）、`quote-only`（価格お見積り・メール依頼）、`badge:売れ筋No.1`（カードバッジ）
+8. 節税シミュレーター：ページ（ハンドル `tax-simulator`）を作成し、テンプレート `page.tax-simulator` を割り当て
 
 ## 検証
 ```bash

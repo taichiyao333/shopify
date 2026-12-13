@@ -37,7 +37,7 @@
             {% render 'icon', name: 'phone' %}<span>{{ settings.contact_tel }}<small>{{ settings.contact_hours }}</small></span>
           </a>
         {%- endif -%}
-        <a class="btn btn--primary btn--sm" href="{{ section.settings.cta_link | default: settings.contact_url | default: routes.collections_url }}">{{ section.settings.cta_label }}</a>
+        <a class="btn btn--primary btn--sm" href="{%- if section.settings.cta_link != blank -%}{{ section.settings.cta_link }}{%- else -%}{%- render 'contact-url', subject: '導入相談・お見積り依頼' -%}{%- endif -%}">{{ section.settings.cta_label }}</a>
         <a class="header-cart" href="{{ routes.cart_url }}" aria-label="カート（{{ cart.item_count }}点）">
           {% render 'icon', name: 'cart' %}
           {%- if cart.item_count > 0 -%}<span class="header-cart__count">{{ cart.item_count }}</span>{%- endif -%}
@@ -52,12 +52,12 @@
   "name": "ヘッダー",
   "class": "section-header",
   "settings": [
-    { "type": "text", "id": "announcement", "label": "お知らせバー", "default": "法人様向け 請求書払い対応｜最短5営業日出荷｜全モデル3年センドバック保守標準" },
+    { "type": "text", "id": "announcement", "label": "お知らせバー", "default": "法人様向け 請求書払い対応｜国内自社ラボ組立・検証｜全モデル3年センドバック保守標準" },
     { "type": "image_picker", "id": "logo", "label": "ロゴ画像" },
     { "type": "range", "id": "logo_width", "label": "ロゴ幅", "min": 80, "max": 300, "step": 10, "unit": "px", "default": 160 },
     { "type": "text", "id": "tagline", "label": "ロゴ下キャッチ（ロゴ画像未設定時）", "default": "法人・AI開発向けサーバー/WS" },
     { "type": "link_list", "id": "menu", "label": "メニュー", "default": "main-menu" },
-    { "type": "text", "id": "cta_label", "label": "CTAボタン", "default": "無料見積り・導入相談" },
+    { "type": "text", "id": "cta_label", "label": "CTAボタン", "default": "メールで見積り・導入相談" },
     { "type": "url", "id": "cta_link", "label": "CTAリンク" }
   ]
 }

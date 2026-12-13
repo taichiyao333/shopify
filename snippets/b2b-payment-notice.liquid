@@ -24,7 +24,7 @@
       <p class="b2b-notice__title">ボリュームディスカウント相談</p>
       <p class="b2b-notice__text">{{ settings.b2b_volume_text }}</p>
       <p class="b2b-notice__contact">
-        {%- if settings.contact_url != blank -%}<a href="{{ settings.contact_url }}">法人窓口に相談する</a>{%- endif -%}
+        <a href="{%- render 'contact-url', subject: 'ボリュームディスカウントのご相談' -%}">メールで相談する（{{ settings.contact_email | default: 'info@metadatalab.net' }}）</a>
         {%- if settings.contact_tel != blank -%}<span>TEL {{ settings.contact_tel }}（{{ settings.contact_hours }}）</span>{%- endif -%}
       </p>
     </div>

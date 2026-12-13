@@ -244,7 +244,7 @@
           '<div class="qdoc__from">' +
             '<p class="qdoc__seller">' + esc(cfg.sellerName) + '</p>' +
             '<p>' + esc(cfg.sellerPostal) + '<br>' + nl2br(cfg.sellerAddress) + '</p>' +
-            '<p>TEL ' + esc(cfg.sellerTel) + (cfg.sellerEmail ? '<br>' + esc(cfg.sellerEmail) : '') + '</p>' +
+            '<p>' + [cfg.sellerTel ? 'TEL ' + esc(cfg.sellerTel) : '', cfg.sellerEmail ? esc(cfg.sellerEmail) : ''].filter(Boolean).join('<br>') + '</p>' +
             (cfg.invoiceNumber ? '<p>登録番号：' + esc(cfg.invoiceNumber) + '</p>' : '') +
             stamp +
           '</div>' +

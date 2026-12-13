@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "main": {
+      "type": "tax-simulator",
+      "settings": {}
+    },
+    "faq": {
+      "type": "server-faq",
+      "settings": {},
+      "blocks": {
+        "faq-1": {
+          "type": "faq",
+          "settings": {
+            "question": "中小企業経営強化税制（A類型）の対象になりますか？",
+            "answer": "<p>A類型の工業会証明書を取得済・取得予定の機種をご用意しています。証明書はメーカーとして当社が手配します。即時償却または税額控除（最大10%）の節税額は<a href=\"/pages/tax-simulator\">節税シミュレーター</a>で試算できます。経営力向上計画は原則として設備取得前の認定が必要です。適用可否は顧問税理士へご確認ください。</p>"
+          }
+        },
+        "faq-2": {
+          "type": "faq",
+          "settings": {
+            "question": "見積書はどのように発行できますか？",
+            "answer": "<p>各商品ページでBTO構成を選び「見積書を発行」ボタンを押すと、宛名入りの御見積書（有効期限14日）をその場で印刷・PDF保存できます。正式見積書・相見積用の書式が必要な場合は info@metadatalab.net までメールでご連絡ください。</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq-1",
+        "faq-2"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

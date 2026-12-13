@@ -10,48 +10,196 @@
   {
     "name": "カラー",
     "settings": [
-      { "type": "color", "id": "color_navy", "label": "ダークネイビー（ベース）", "default": "#0F172A" },
-      { "type": "color", "id": "color_blue", "label": "クリーンブルー（CTA・強調）", "default": "#2563EB" },
-      { "type": "color", "id": "color_steel", "label": "スチールグレー", "default": "#64748B" },
-      { "type": "color", "id": "color_steel_light", "label": "スチールグレー（ライト・罫線）", "default": "#E2E8F0" },
-      { "type": "color", "id": "color_background", "label": "背景", "default": "#F8FAFC" },
-      { "type": "color", "id": "color_text", "label": "本文テキスト", "default": "#0F172A" },
-      { "type": "color", "id": "color_accent", "label": "アクセント（バッジ・ランキング1位）", "default": "#F59E0B" }
+      {
+        "type": "color",
+        "id": "color_navy",
+        "label": "ダークネイビー（ベース）",
+        "default": "#0F172A"
+      },
+      {
+        "type": "color",
+        "id": "color_blue",
+        "label": "クリーンブルー（CTA・強調）",
+        "default": "#2563EB"
+      },
+      {
+        "type": "color",
+        "id": "color_steel",
+        "label": "スチールグレー",
+        "default": "#64748B"
+      },
+      {
+        "type": "color",
+        "id": "color_steel_light",
+        "label": "スチールグレー（ライト・罫線）",
+        "default": "#E2E8F0"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "背景",
+        "default": "#F8FAFC"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "本文テキスト",
+        "default": "#0F172A"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "アクセント（バッジ・ランキング1位）",
+        "default": "#F59E0B"
+      }
     ]
   },
   {
     "name": "レイアウト",
     "settings": [
-      { "type": "range", "id": "page_width", "label": "コンテンツ最大幅", "min": 1000, "max": 1600, "step": 20, "unit": "px", "default": 1240 },
-      { "type": "image_picker", "id": "favicon", "label": "ファビコン" }
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "コンテンツ最大幅",
+        "min": 1000,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1240
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "ファビコン"
+      }
     ]
   },
   {
     "name": "見積書・発行元情報",
     "settings": [
-      { "type": "paragraph", "content": "ワンクリック見積書（社内稟議用）に印字される発行元情報です。" },
-      { "type": "text", "id": "seller_name", "label": "発行元 会社名", "default": "株式会社サンプルサーバー" },
-      { "type": "text", "id": "seller_postal", "label": "郵便番号", "default": "〒000-0000" },
-      { "type": "textarea", "id": "seller_address", "label": "住所", "default": "東京都千代田区丸の内0-0-0 サンプルビル5F" },
-      { "type": "text", "id": "seller_tel", "label": "電話番号", "default": "03-0000-0000" },
-      { "type": "text", "id": "seller_email", "label": "メールアドレス", "default": "sales@example.com" },
-      { "type": "text", "id": "seller_invoice_number", "label": "適格請求書発行事業者 登録番号", "default": "T0000000000000" },
-      { "type": "image_picker", "id": "seller_stamp", "label": "社印画像（任意）" },
-      { "type": "range", "id": "tax_rate", "label": "消費税率", "min": 0, "max": 20, "step": 1, "unit": "%", "default": 10 },
-      { "type": "range", "id": "quote_valid_days", "label": "見積有効期限（日）", "min": 7, "max": 60, "step": 1, "default": 14 },
-      { "type": "text", "id": "quote_prefix", "label": "見積番号プレフィックス", "default": "QT" },
-      { "type": "textarea", "id": "quote_remarks", "label": "見積書 備考（共通）", "default": "・本見積は Web 自動発行の概算見積です。正式発注時に構成・在庫・納期を確認のうえ確定いたします。\n・お支払い条件：請求書払い（月末締め翌月末払い／与信審査あり）、銀行振込、クレジットカード。\n・保守：納品日より3年間センドバック保守（往復送料当社負担）。" }
+      {
+        "type": "paragraph",
+        "content": "ワンクリック見積書（社内稟議用）に印字される発行元情報です。"
+      },
+      {
+        "type": "text",
+        "id": "seller_name",
+        "label": "発行元 会社名",
+        "default": "メタデータラボ株式会社"
+      },
+      {
+        "type": "text",
+        "id": "seller_postal",
+        "label": "郵便番号",
+        "default": "〒541-0052"
+      },
+      {
+        "type": "textarea",
+        "id": "seller_address",
+        "label": "住所",
+        "default": "大阪府大阪市中央区安土町1丁目7番20号 新トヤマビル新館4F"
+      },
+      {
+        "type": "text",
+        "id": "seller_tel",
+        "label": "電話番号",
+        "info": "空欄の場合は見積書に電話番号を表示しません"
+      },
+      {
+        "type": "text",
+        "id": "seller_email",
+        "label": "メールアドレス",
+        "default": "info@metadatalab.net"
+      },
+      {
+        "type": "text",
+        "id": "seller_invoice_number",
+        "label": "適格請求書発行事業者 登録番号",
+        "info": "空欄の場合は表示しません（例: T1234567890123）"
+      },
+      {
+        "type": "image_picker",
+        "id": "seller_stamp",
+        "label": "社印画像（任意）"
+      },
+      {
+        "type": "range",
+        "id": "tax_rate",
+        "label": "消費税率",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "%",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "quote_valid_days",
+        "label": "見積有効期限（日）",
+        "min": 7,
+        "max": 60,
+        "step": 1,
+        "default": 14
+      },
+      {
+        "type": "text",
+        "id": "quote_prefix",
+        "label": "見積番号プレフィックス",
+        "default": "QT"
+      },
+      {
+        "type": "textarea",
+        "id": "quote_remarks",
+        "label": "見積書 備考（共通）",
+        "default": "・本見積は Web 自動発行の概算見積です。正式発注時に構成・在庫・納期を確認のうえ確定いたします。\n・お支払い条件：請求書払い（月末締め翌月末払い／与信審査あり）、銀行振込、クレジットカード。\n・保守：納品日より3年間センドバック保守（往復送料当社負担）。\n・お問い合わせ：info@metadatalab.net"
+      }
     ]
   },
   {
     "name": "法人取引・お支払い",
     "settings": [
-      { "type": "text", "id": "b2b_payment_title", "label": "見出し", "default": "法人様向けお支払い方法" },
-      { "type": "textarea", "id": "b2b_payment_text", "label": "本文", "default": "請求書払い（掛け払い・月末締め翌月末払い）／銀行振込（前払い）／クレジットカードに対応しています。請求書払いは初回のみ簡易与信審査があります。" },
-      { "type": "textarea", "id": "b2b_volume_text", "label": "ボリュームディスカウント案内", "default": "同一構成3台以上・年間導入計画のある法人様は、ボリュームディスカウントをご提案します。お気軽にご相談ください。" },
-      { "type": "url", "id": "contact_url", "label": "お問い合わせ・相談ページ" },
-      { "type": "text", "id": "contact_tel", "label": "法人窓口 電話番号", "default": "03-0000-0000" },
-      { "type": "text", "id": "contact_hours", "label": "受付時間", "default": "平日 9:00〜17:00" }
+      {
+        "type": "text",
+        "id": "b2b_payment_title",
+        "label": "見出し",
+        "default": "法人様向けお支払い方法"
+      },
+      {
+        "type": "textarea",
+        "id": "b2b_payment_text",
+        "label": "本文",
+        "default": "請求書払い（掛け払い・月末締め翌月末払い）／銀行振込（前払い）／クレジットカードに対応しています。請求書払いは初回のみ簡易与信審査があります。"
+      },
+      {
+        "type": "textarea",
+        "id": "b2b_volume_text",
+        "label": "ボリュームディスカウント案内",
+        "default": "同一構成3台以上・年間導入計画のある法人様は、ボリュームディスカウントをご提案します。お気軽にご相談ください。"
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "お問い合わせメールアドレス",
+        "default": "info@metadatalab.net",
+        "info": "お問い合わせページ未設定時は、このアドレス宛のメール作成リンクになります"
+      },
+      {
+        "type": "url",
+        "id": "contact_url",
+        "label": "お問い合わせ・相談ページ"
+      },
+      {
+        "type": "text",
+        "id": "contact_tel",
+        "label": "法人窓口 電話番号",
+        "info": "空欄の場合、電話番号・電話相談の表示をすべて非表示にします"
+      },
+      {
+        "type": "text",
+        "id": "contact_hours",
+        "label": "受付時間",
+        "default": "平日 9:00〜17:00"
+      }
     ]
   }
 ]

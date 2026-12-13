@@ -22,11 +22,11 @@
       </div>
     {%- endfor -%}
     <div class="site-footer__col">
-      <p class="site-footer__heading">法人窓口</p>
+      <p class="site-footer__heading">お問い合わせ</p>
       <p class="site-footer__contact">
         {%- if settings.contact_tel != blank -%}TEL {{ settings.contact_tel }}<br>{%- endif -%}
         {{ settings.contact_hours }}<br>
-        {%- if settings.seller_email != blank -%}{{ settings.seller_email }}{%- endif -%}
+        {%- if settings.contact_email != blank -%}<a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a>{%- endif -%}
       </p>
     </div>
   </div>

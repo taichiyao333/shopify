@@ -16,6 +16,30 @@
   endif
   assign model_code = current_variant.sku | default: section.settings.model_fallback
   assign lead_time = product.metafields.custom.lead_time.value | default: section.settings.lead_time
+  assign base_watts = product.metafields.custom.max_watts.value | default: section.settings.base_watts
+  assign quote_only = false
+  if product.tags contains 'quote-only' or current_variant.price == 0
+    assign quote_only = true
+  endif
+  assign tax_status = ''
+  if product.tags contains 'tax-incentive'
+    assign tax_status = 'done'
+  elsif product.tags contains 'tax-incentive-pending'
+    assign tax_status = 'pending'
+  elsif section.settings.show_tax_badge
+    assign tax_status = 'consider'
+  endif
+  capture tax_sim_href
+    echo section.settings.tax_sim_path | default: '/pages/tax-simulator'
+    unless quote_only
+      echo '?price='
+      echo base_excl
+    endunless
+  endcapture
+  capture mail_subject
+    echo 'お見積り依頼：'
+    echo product.title
+  endcapture
 -%}
 
 <script src="{{ 'bto-configurator.js' | asset_url }}" defer="defer"></script>
@@ -63,9 +87,14 @@
 
         <div class="product-head">
           <div class="product-head__tags">
-            {%- if product.tags contains 'tax-incentive' or section.settings.show_tax_badge -%}
-              <span class="tag tag--blue">中小企業経営強化税制・補助金 検討可</span>
-            {%- endif -%}
+            {%- case tax_status -%}
+              {%- when 'done' -%}
+                <a class="tag tag--blue" href="{{ tax_sim_href }}">中小企業経営強化税制 A類型 証明書取得済｜節税額を試算</a>
+              {%- when 'pending' -%}
+                <a class="tag tag--blue" href="{{ tax_sim_href }}">中小企業経営強化税制 A類型 証明書取得予定｜節税額を試算</a>
+              {%- when 'consider' -%}
+                <a class="tag tag--blue" href="{{ tax_sim_href }}">中小企業経営強化税制 A類型｜節税額を試算</a>
+            {%- endcase -%}
             <span class="tag tag--steel">{% render 'icon', name: 'truck' %}{{ lead_time }}</span>
             <span class="tag tag--steel">{% render 'icon', name: 'shield' %}3年センドバック保守</span>
           </div>
@@ -76,7 +105,7 @@
         {%- comment -%} ===== BTOカスタマイズ ===== {%- endcomment -%}
         <form class="bto" id="BTO-{{ section.id }}" data-bto
           data-base-price="{{ base_excl }}"
-          data-base-watts="{{ section.settings.base_watts }}"
+          data-base-watts="{{ base_watts }}"
           data-tax-rate="{{ tax_rate }}"
           data-variant-id="{{ current_variant.id }}"
           data-model="{{ model_code | escape }}"
@@ -105,7 +134,7 @@
                     data-sku="{{ variant.sku | escape }}"
                     {% if variant == current_variant %}selected{% endif %}
                     {% unless variant.available %}disabled{% endunless %}>
-                    {{ variant.title }}（{% render 'yen', amount: v_excl %} 税抜）{% unless variant.available %} - 受注停止中{% endunless %}
+                    {{ variant.title }}{% if variant.price > 0 %}（{% render 'yen', amount: v_excl %} 税抜）{% else %}（お見積り）{% endif %}{% unless variant.available %} - 受注停止中{% endunless %}
                   </option>
                 {%- endfor -%}
               </select>
@@ -247,7 +276,7 @@
                 <span class="stepper__unit">台</span>
               </div>
             </div>
-            <p class="bto-group__note" data-bto-volume-hint hidden>3台以上のご導入はボリュームディスカウントの対象です。見積書発行後、法人窓口までご相談ください。</p>
+            <p class="bto-group__note" data-bto-volume-hint hidden>3台以上のご導入はボリュームディスカウントの対象です。見積書発行後、メールでご相談ください。</p>
           </div>
         </form>
 
@@ -276,6 +305,9 @@
       <aside class="server-product__summary" aria-label="お見積り金額">
         <div class="summary-card" data-bto-summary data-bto-for="BTO-{{ section.id }}">
           <p class="summary-card__label">現在の構成のお見積り</p>
+          {%- if quote_only -%}
+            <p class="summary-card__ask">価格：お見積り<small>GPU等の部材価格・為替に連動するため、ご希望の構成・台数に合わせて都度お見積りします。</small></p>
+          {%- else -%}
           <dl class="summary-card__prices">
             <div class="summary-card__row summary-card__row--main">
               <dt>合計（税抜）</dt>
@@ -294,11 +326,12 @@
               <dd data-bto-out="unit">{% render 'yen', amount: base_excl %}</dd>
             </div>
           </dl>
+          {%- endif -%}
 
           <div class="power-meter" data-bto-power>
             <div class="power-meter__head">
               <span>{% render 'icon', name: 'bolt' %}概算消費電力（1台・最大負荷時）</span>
-              <strong><span data-bto-out="watts">{{ section.settings.base_watts }}</span>W</strong>
+              <strong><span data-bto-out="watts">{{ base_watts }}</span>W</strong>
             </div>
             <div class="power-meter__bar" aria-hidden="true"><span data-bto-out="watts-bar" style="width:10%"></span></div>
             <p class="power-meter__note">推奨電源容量：<span data-bto-out="psu">—</span>W</p>
@@ -309,7 +342,20 @@
             <li>{% render 'icon', name: 'truck' %}納期目安：{{ lead_time }}</li>
             <li>{% render 'icon', name: 'shield' %}3年センドバック保守 標準付帯</li>
             <li>{% render 'icon', name: 'lab' %}出荷前エージングテスト実施</li>
+            {%- if tax_status != blank -%}
+              <li>{% render 'icon', name: 'yen' %}<a href="{{ tax_sim_href }}">A類型の節税額をシミュレーション</a></li>
+            {%- endif -%}
           </ul>
+
+          {%- if quote_only -%}
+            <a class="btn btn--primary btn--lg btn--block" data-quote-mail
+              data-mail-to="{{ settings.contact_email | default: 'info@metadatalab.net' | escape }}"
+              data-mail-subject="{{ mail_subject | escape }}"
+              href="mailto:{{ settings.contact_email | default: 'info@metadatalab.net' }}?subject={{ mail_subject | url_encode }}">
+              {% render 'icon', name: 'document' %}メールで見積りを依頼
+            </a>
+            <p class="summary-card__hint">{{ settings.contact_email | default: 'info@metadatalab.net' }} 宛てに、選択中の型番・構成・台数を記載したメールを作成します。</p>
+          {%- else -%}
 
           <button type="button" class="btn btn--primary btn--lg btn--block" data-quote-open>
             {% render 'icon', name: 'document' %}{{ 'products.quote' | t }}
@@ -321,6 +367,7 @@
             {%- if current_variant.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
           </button>
           <p class="summary-card__error" role="alert" data-bto-error hidden></p>
+          {%- endif -%}
 
           {% render 'b2b-payment-notice', variant: 'compact' %}
         </div>
@@ -415,9 +462,10 @@
     { "type": "checkbox", "id": "prices_include_tax", "label": "Shopify の商品価格は税込で登録している", "default": true, "info": "ONの場合、税抜価格は税率から逆算します" },
     { "type": "number", "id": "base_watts", "label": "ベース消費電力（W・マザーボード/ファン/筐体等）", "default": 180 },
     { "type": "number", "id": "psu_warning_watts", "label": "電源注意表示のしきい値（W）", "default": 1500 },
-    { "type": "text", "id": "lead_time", "label": "納期目安（メタフィールド custom.lead_time 未設定時）", "default": "最短5営業日出荷（受注確定後）" },
+    { "type": "text", "id": "lead_time", "label": "納期目安（メタフィールド custom.lead_time 未設定時）", "default": "納期はお見積り時にご案内します" },
     { "type": "text", "id": "model_fallback", "label": "型番（SKU未設定時）", "default": "SV-BTO" },
-    { "type": "checkbox", "id": "show_tax_badge", "label": "税制優遇バッジを常に表示", "default": true, "info": "OFFの場合は商品タグ tax-incentive がある商品のみ表示" },
+    { "type": "checkbox", "id": "show_tax_badge", "label": "税制バッジをタグのない商品にも表示", "default": false, "info": "商品タグ tax-incentive（A類型証明書取得済）/ tax-incentive-pending（取得予定）で表示が切り替わります" },
+    { "type": "text", "id": "tax_sim_path", "label": "節税シミュレーターのURL", "default": "/pages/tax-simulator" },
     { "type": "text", "id": "quote_maintenance", "label": "見積書 保守条件", "default": "納品日より3年間センドバック保守（往復送料当社負担・代替機貸出なし・平日9:00〜17:00受付）" }
   ],
   "blocks": [

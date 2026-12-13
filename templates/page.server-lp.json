@@ -3,6 +3,12 @@
     "hero": {
       "type": "server-hero-banner",
       "settings": {
+        "sim_hours": 24,
+        "sim_days": 30,
+        "sim_description": "24時間稼働の推論サーバーを想定した比較です。推論・ファインチューニングを日常的に回すなら、自社導入がトータルコストで有利になるケースが多くあります。稼働時間を動かして比較してください。",
+        "badge_note": "※節税額は概算です。即時償却は課税の繰延べであり、翌年度以降の償却費は発生しません。適用には工業会証明書の取得・設備取得前の経営力向上計画の認定などの要件があります。適用可否は顧問税理士へご確認ください。",
+        "stats": "国内組立|自社ラボで一台ずつ検証\n3年|センドバック保守標準\n連続負荷|出荷前エージング検証",
+        "subheading": "<p>RTX PRO 6000 Blackwell搭載のAIワークステーションから、NVIDIA HGX B300搭載のGPUサーバーまで。国内自社ラボで組立・検証し、<strong>社内稟議用の御見積書をその場で発行</strong>できます。</p>",
         "eyebrow": "期間限定キャンペーン｜法人・AI開発者・医療機関向け",
         "heading": "生成AIを、社内で。\nクラウド費用を、資産に。"
       },
@@ -12,17 +18,19 @@
           "settings": {
             "icon": "yen",
             "label": "POINT 01",
-            "title": "中小企業経営強化税制（A類型）・省力化投資補助金 対象モデル対応",
-            "text": "即時償却・税額控除の検討に必要な型番・仕様書・見積書を即日ご用意します。"
+            "title": "中小企業経営強化税制（A類型）対象モデル対応",
+            "text": "取得価額の全額を初年度に即時償却、または最大10%を法人税から直接控除。約400万円の機種なら初年度 約120万円の節税効果（実効税率30%・即時償却の場合）。工業会証明書は当社が手配します。",
+            "link": "/pages/tax-simulator",
+            "link_label": "節税シミュレーターで試算する"
           }
         },
         "badge-2": {
           "type": "badge",
           "settings": {
-            "icon": "truck",
+            "icon": "lab",
             "label": "POINT 02",
-            "title": "国内自社ラボ組立・最短5営業日出荷",
-            "text": "在庫パーツ構成なら受注確定から最短5営業日で出荷。全台エージング検証済みでお届けします。"
+            "title": "国内自社ラボで組立・検証。日本品質の安心",
+            "text": "国内のプロフェッショナルが一台ずつ組立。OS・ドライバ・CUDAの導入から連続負荷エージングまで実施し、検証済みの状態でお届けします。導入後のご相談も国内で対応します。"
           }
         },
         "badge-3": {
@@ -39,9 +47,9 @@
         "cost_row-4": {
           "type": "cost_row",
           "settings": {
-            "model": "RTX PRO 6000 Blackwell ×1 推論サーバー",
-            "onprem_price": 2148000,
-            "watts": 800,
+            "model": "MDL-AM5-9950X3D-S1（RTX PRO 6000 Max-Q ×1）",
+            "onprem_price": 3983080,
+            "watts": 570,
             "cloud_label": "同等クラウドGPU ×1",
             "cloud_hourly": 450
           }
@@ -49,21 +57,31 @@
         "cost_row-5": {
           "type": "cost_row",
           "settings": {
-            "model": "RTX PRO 6000 Blackwell ×4 学習サーバー",
-            "onprem_price": 6980000,
-            "watts": 2400,
-            "cloud_label": "H100 ×4 相当",
-            "cloud_hourly": 2400
+            "model": "MDL-WRX90-9975WX-A（RTX PRO 6000 ×1）",
+            "onprem_price": 6312903,
+            "watts": 1100,
+            "cloud_label": "同等クラウドGPU ×1",
+            "cloud_hourly": 450
           }
         },
         "cost_row-6": {
           "type": "cost_row",
           "settings": {
-            "model": "RTX 5090 ×1 開発用AIワークステーション",
-            "onprem_price": 1198000,
-            "watts": 850,
-            "cloud_label": "同等クラウドGPU ×1",
-            "cloud_hourly": 220
+            "model": "MDL-AM5-9950X3D（RTX PRO 6000 Max-Q ×2）",
+            "onprem_price": 7573060,
+            "watts": 870,
+            "cloud_label": "同等クラウドGPU ×2",
+            "cloud_hourly": 900
+          }
+        },
+        "cost_row-7": {
+          "type": "cost_row",
+          "settings": {
+            "model": "MDL-WRX90-9975WX-B（RTX PRO 6000 ×2）",
+            "onprem_price": 11061014,
+            "watts": 1700,
+            "cloud_label": "同等クラウドGPU ×2",
+            "cloud_hourly": 900
           }
         }
       },
@@ -73,7 +91,8 @@
         "badge-3",
         "cost_row-4",
         "cost_row-5",
-        "cost_row-6"
+        "cost_row-6",
+        "cost_row-7"
       ]
     },
     "ranking": {
@@ -84,11 +103,11 @@
           "type": "category",
           "settings": {
             "tab_label": "ローカルLLM・AI推論サーバー",
-            "tab_sub": "RTX PRO 6000 Blackwell / RTX 5090 搭載",
+            "tab_sub": "RTX PRO 6000 Blackwell 搭載",
             "icon": "brain",
             "panel_text": "社外にデータを出さずに生成AIを活用。推論から70B級モデルのファインチューニングまで対応します。",
             "limit": 3,
-            "demo_products": "LLM推論サーバー AIS-R6000Q | RTX PRO 6000 Blackwell Max-Q 96GB ×1/AMD EPYC 9355P 32コア/128GB DDR5 ECC/1TB NVMe RAID1/Ubuntu + CUDA プリインストール | 2148000 | 売れ筋No.1 |\nマルチGPU学習サーバー AIS-R6000X4 | RTX PRO 6000 Blackwell ×4（VRAM 384GB）/AMD EPYC 9555P 64コア/512GB DDR5 ECC/冗長電源 2000W×2 | 6980000 | 70B級LLM対応 |\n開発用AIワークステーション AIW-5090 | GeForce RTX 5090 32GB ×1/Ryzen Threadripper PRO 9965WX 24コア/128GB DDR5 ECC/2TB NVMe | 1198000 | 導入しやすい |"
+            "demo_products": "AIワークステーション MDL-AM5-9950X3D-S1 | RTX PRO 6000 Blackwell Max-Q 96GB ×1/AMD Ryzen 9 9950X3D/96GB DDR5/4TB NVMe SSD/1200W 80PLUS Platinum | 3983080 | 導入しやすい | /products/mdl-am5-9950x3d-s1 | 済\nAIワークステーション MDL-AM5-9950X3D | RTX PRO 6000 Blackwell Max-Q ×2（計192GB）/AMD Ryzen 9 9950X3D/192GB DDR5/8TB NVMe SSD | 7573060 | 70B級LLMをFP16で | /products/mdl-am5-9950x3d | 済\nPRサーバー シリーズ（6U） | RTX PRO 6000 Server Edition ×4／×8/Xeon Gold・Platinum／EPYC 9575F/最大1.5TB ECCメモリ/25GbE〜400Gネットワーク | ASK | 推論・学習を1台で | /products/mdl-pr-server | 予定"
           }
         },
         "category-2": {
@@ -97,9 +116,9 @@
             "tab_label": "社内基幹・病院・ファイルサーバー",
             "tab_sub": "Xeon / EPYC・RAID・冗長電源",
             "icon": "hospital",
-            "panel_text": "止められない業務のために、ECCメモリ・RAID・冗長電源を標準化。電子カルテ・基幹DB・ファイル共有に。",
+            "panel_text": "止められない業務のために、ECCメモリ・RAID・冗長電源を標準化。電子カルテ・基幹DB・ファイル共有向けに個別構成でお見積りします。",
             "limit": 3,
-            "demo_products": "病院・基幹向け 2Uラックサーバー BSV-X2U | Intel Xeon 6 6517P/64GB DDR5 ECC/SSD RAID1 + HDD RAID6/冗長電源 800W×2 | 980000 | 医療機関導入多数 |\nファイルサーバー FSV-48T | Intel Xeon/32GB DDR5 ECC/16TB HDD ×4 RAID5（実効48TB）/冗長電源/Windows Server 2025 | 768000 | NAS置き換えに |\n仮想化基盤サーバー VSV-E64 | AMD EPYC 9355P/256GB DDR5 ECC/NVMe RAID10 3.84TB/10GbE ×2・冗長電源 | 1680000 | Hyper-V / Proxmox |"
+            "demo_products": "病院・基幹向け ラックサーバー（個別構成） | Intel Xeon / AMD EPYC/DDR5 ECC メモリ/SSD RAID1 + HDD RAID6/冗長電源 | ASK | 医療機関・基幹DB向け | |\nファイルサーバー（個別構成） | Intel Xeon/DDR5 ECC メモリ/HDD RAID5・RAID6/冗長電源/Windows Server 2025 | ASK | NAS置き換えに | |\n仮想化基盤サーバー（個別構成） | AMD EPYC/大容量 DDR5 ECC/NVMe RAID10/10GbE ×2・冗長電源 | ASK | Hyper-V / Proxmox | |"
           }
         },
         "category-3": {
@@ -108,9 +127,9 @@
             "tab_label": "CAE・3DCG・映像レンダリングWS",
             "tab_sub": "高クロック多コアCPU・大容量メモリ",
             "icon": "film",
-            "panel_text": "解析・レンダリング時間を短縮する多コアCPUとプロ向けGPU。ISV認定ドライバ対応構成もご相談ください。",
+            "panel_text": "AI動画生成・3DCG・CAE解析を高速化する多コアCPUとプロ向けGPU。6Uラック／タワー両用モデルもご用意しています。",
             "limit": 3,
-            "demo_products": "CAE解析ワークステーション CWS-TR96 | Threadripper PRO 9995WX 96コア/512GB DDR5 ECC/RTX PRO 5000 Blackwell/4TB NVMe | 3280000 | 解析時間を短縮 |\n3DCG・映像レンダリングWS RWS-6000 | RTX PRO 6000 Blackwell 96GB/Threadripper PRO 9975WX 32コア/256GB DDR5 ECC/4TB NVMe + 16TB HDD | 2580000 | 8K編集対応 |\n設計・BIM向けWS DWS-4500 | RTX PRO 4500 Blackwell/Intel Xeon w5-3535X/128GB DDR5 ECC/2TB NVMe | 1080000 | CAD・BIMに最適 |"
+            "demo_products": "6Uラック AIワークステーション MDL-WRX90-9975WX-A | RTX PRO 6000 Blackwell ×1/Threadripper PRO 9975WX 32コア/256GB DDR5 ECC（64GB×4）/2TB + 4TB NVMe/Ubuntu 24.04 LTS | 6312903 | AI動画生成・研究開発 | /products/mdl-wrx90-9975wx-a | 済\n6Uラック AIワークステーション MDL-WRX90-9975WX-B | RTX PRO 6000 Blackwell ×2（計192GB）/Threadripper PRO 9975WX/512GB DDR5 ECC（64GB×8・8チャネル）/2TB + 8TB NVMe | 11061014 | 映像プロダクション | /products/mdl-wrx90-9975wx-b | 済\nAIワークステーション MDL-AM5-9950X3D-W1 | RTX PRO 6000 Blackwell Workstation Edition ×1/AMD Ryzen 9 9950X3D/96GB DDR5/4TB NVMe SSD | ASK | 画像・動画生成AI | /products/mdl-am5-9950x3d-w1 | 済"
           }
         }
       },
@@ -202,22 +221,22 @@
         "faq-2": {
           "type": "faq",
           "settings": {
-            "question": "中小企業経営強化税制や補助金の対象になりますか？",
-            "answer": "<p>対象となり得るモデル・構成について、仕様書・見積書など申請・検討に必要な資料をご用意します。適用可否は事業内容・申請要件・公募時期により異なるため、顧問税理士・認定経営革新等支援機関へご確認ください。</p>"
+            "question": "中小企業経営強化税制（A類型）の対象になりますか？",
+            "answer": "<p>A類型の工業会証明書を取得済・取得予定の機種をご用意しています。証明書はメーカーとして当社が手配します。即時償却または税額控除（最大10%）の節税額は<a href=\"/pages/tax-simulator\">節税シミュレーター</a>で試算できます。経営力向上計画は原則として設備取得前の認定が必要です。適用可否は顧問税理士へご確認ください。</p>"
           }
         },
         "faq-3": {
           "type": "faq",
           "settings": {
             "question": "見積書はどのように発行できますか？",
-            "answer": "<p>各商品ページでBTO構成を選び「見積書を発行」ボタンを押すと、宛名入りの御見積書（有効期限14日）をその場で印刷・PDF保存できます。正式見積書・相見積用の書式が必要な場合は法人窓口へご連絡ください。</p>"
+            "answer": "<p>各商品ページでBTO構成を選び「見積書を発行」ボタンを押すと、宛名入りの御見積書（有効期限14日）をその場で印刷・PDF保存できます。正式見積書・相見積用の書式が必要な場合は info@metadatalab.net までメールでご連絡ください。</p>"
           }
         },
         "faq-4": {
           "type": "faq",
           "settings": {
             "question": "納期はどれくらいですか？",
-            "answer": "<p>在庫パーツの構成であれば、受注確定後 最短5営業日で出荷します。GPU・大容量メモリなど需給が逼迫しているパーツを含む場合は、見積時に納期をご案内します。</p>"
+            "answer": "<p>納期は構成と部材（GPU・大容量メモリ等）の調達状況により異なるため、お見積り時にご案内します。国内自社ラボで組立・エージング検証を行ったうえで出荷します。</p>"
           }
         },
         "faq-5": {

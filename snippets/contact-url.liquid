@@ -1,0 +1,10 @@
+{%- comment -%}
+  Outputs the contact URL: settings.contact_url, or a mailto: link to settings.contact_email.
+  Params: subject (optional, mail subject)
+{%- endcomment -%}
+{%- if settings.contact_url != blank -%}
+  {{- settings.contact_url -}}
+{%- else -%}
+  {%- assign mail_subject = subject | default: 'お問い合わせ' -%}
+  mailto:{{ settings.contact_email | default: 'info@metadatalab.net' }}?subject={{ mail_subject | url_encode }}
+{%- endif -%}

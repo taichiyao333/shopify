@@ -3,9 +3,9 @@
     "main": {
       "type": "main-server-product",
       "settings": {
-        "base_watts": 180,
-        "model_fallback": "AIS-BTO",
-        "lead_time": "最短5営業日出荷（受注確定後）",
+        "base_watts": 300,
+        "model_fallback": "MDL",
+        "lead_time": "納期はお見積り時にご案内します",
         "prices_include_tax": true,
         "psu_warning_watts": 1500
       },
@@ -13,134 +13,18 @@
         "option_group-1": {
           "type": "option_group",
           "settings": {
-            "key": "cpu",
-            "label": "CPU",
-            "icon": "cpu",
-            "display": "radio",
-            "badge": "",
-            "options": "*AMD EPYC 9355P（32コア/64スレッド・3.55GHz） | 0 | 280 | EP9355\nAMD EPYC 9555P（64コア/128スレッド・3.2GHz） | 420000 | 360 | EP9555\nAMD EPYC 9655P（96コア/192スレッド・2.6GHz） | 980000 | 400 | EP9655",
-            "note": ""
-          }
-        },
-        "option_group-2": {
-          "type": "option_group",
-          "settings": {
-            "key": "gpu",
-            "label": "GPU（1枚あたり）",
-            "icon": "gpu",
-            "display": "radio",
-            "badge": "AI推論・学習",
-            "options": "*NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB | 1380000 | 300 | RP6KQ\nNVIDIA RTX PRO 6000 Blackwell Server Edition 96GB | 1450000 | 600 | RP6KS\nNVIDIA GeForce RTX 5090 32GB | 520000 | 575 | G5090",
-            "note": "GPU価格は1枚あたりの価格です。下の「GPU枚数」で枚数分が自動計算されます。"
-          }
-        },
-        "quantity-3": {
-          "type": "quantity",
-          "settings": {
-            "key": "gpu_count",
-            "label": "GPU枚数",
-            "icon": "gpu",
-            "mode": "multiply",
-            "target": "gpu",
-            "unit_price": 0,
-            "unit_watts": 0,
-            "unit": "枚",
-            "min": 1,
-            "max": 4,
-            "default": 1,
-            "visible_if": "",
-            "note": "70B級LLMのフル精度推論・学習には2〜4枚構成を推奨します。3枚以上は200V電源を推奨。"
-          }
-        },
-        "option_group-4": {
-          "type": "option_group",
-          "settings": {
-            "key": "memory",
-            "label": "メモリ（ECC Registered）",
-            "icon": "server",
-            "display": "radio",
-            "badge": "ECC対応",
-            "options": "*128GB（32GB×4）DDR5-6400 ECC RDIMM | 0 | 30 | M128\n256GB（32GB×8）DDR5-6400 ECC RDIMM | 168000 | 50 | M256\n512GB（64GB×8）DDR5-6400 ECC RDIMM | 520000 | 70 | M512\n768GB（64GB×12）DDR5-6400 ECC RDIMM | 860000 | 100 | M768",
-            "note": ""
-          }
-        },
-        "option_group-5": {
-          "type": "option_group",
-          "settings": {
-            "key": "ssd",
-            "label": "システム用SSD",
-            "icon": "server",
-            "display": "radio",
-            "badge": "",
-            "options": "1TB NVMe SSD（単体） | -28000 | 8 | S1T\n*1TB NVMe SSD ×2 RAID1（ミラーリング） | 0 | 16 | S1TR1\n2TB NVMe SSD ×2 RAID1（ミラーリング） | 48000 | 16 | S2TR1",
-            "note": "RAID1構成でシステムドライブ故障時も業務を継続できます。"
-          }
-        },
-        "option_group-6": {
-          "type": "option_group",
-          "settings": {
-            "key": "storage",
-            "label": "データ用ストレージ",
-            "icon": "server",
-            "display": "radio",
-            "badge": "",
-            "options": "*なし | 0 | 0 |\n4TB NVMe SSD（Gen4） | 68000 | 10 | D4N\n15.36TB NVMe U.2 SSD（エンタープライズ） | 480000 | 25 | D15U\n16TB HDD ×4 RAID5（実効約48TB） | 280000 | 40 | D48H",
-            "note": ""
-          }
-        },
-        "option_group-7": {
-          "type": "option_group",
-          "settings": {
-            "key": "os",
-            "label": "OS",
-            "icon": "document",
-            "display": "radio",
-            "badge": "",
-            "options": "*Ubuntu Server 24.04 LTS + Docker / NVIDIA Container Toolkit / CUDA プリインストール | 0 | 0 | UBT\nWindows Server 2025 Standard（16コアライセンス） | 168000 | 0 | WS2025\nOSなし（お客様にてインストール） | -15000 | 0 | NOOS",
-            "note": ""
-          }
-        },
-        "quantity-8": {
-          "type": "quantity",
-          "settings": {
-            "key": "cal",
-            "label": "Windows Server CAL（ユーザー）",
-            "icon": "document",
-            "mode": "add",
-            "target": "",
-            "unit_price": 6800,
-            "unit_watts": 0,
-            "unit": "CAL",
-            "min": 0,
-            "max": 500,
-            "default": 5,
-            "visible_if": "WS2025",
-            "note": "サーバーへ接続するユーザー数分のCALが必要です。17コア以上のCPUは追加コアライセンスを別途お見積りします。"
-          }
-        },
-        "option_group-9": {
-          "type": "option_group",
-          "settings": {
             "key": "support",
             "label": "保守プラン",
             "icon": "shield",
             "display": "radio",
             "badge": "",
-            "options": "*標準 3年センドバック保守（往復送料当社負担・平日9:00〜17:00受付） | 0 | 0 | SB3\n5年センドバック保守（延長） | 98000 | 0 | SB5\nオンサイト保守（出張作業費は別途ご相談） | 相談 | 0 | ONSITE",
+            "options": "*標準 3年センドバック保守（往復送料当社負担・平日9:00〜17:00受付） | 0 | 0 |\nオンサイト保守（出張作業費は別途ご相談） | 相談 | 0 | ONSITE",
             "note": ""
           }
         }
       },
       "block_order": [
-        "option_group-1",
-        "option_group-2",
-        "quantity-3",
-        "option_group-4",
-        "option_group-5",
-        "option_group-6",
-        "option_group-7",
-        "quantity-8",
-        "option_group-9"
+        "option_group-1"
       ]
     },
     "support": {
@@ -227,22 +111,22 @@
         "faq-2": {
           "type": "faq",
           "settings": {
-            "question": "中小企業経営強化税制や補助金の対象になりますか？",
-            "answer": "<p>対象となり得るモデル・構成について、仕様書・見積書など申請・検討に必要な資料をご用意します。適用可否は事業内容・申請要件・公募時期により異なるため、顧問税理士・認定経営革新等支援機関へご確認ください。</p>"
+            "question": "中小企業経営強化税制（A類型）の対象になりますか？",
+            "answer": "<p>A類型の工業会証明書を取得済・取得予定の機種をご用意しています。証明書はメーカーとして当社が手配します。即時償却または税額控除（最大10%）の節税額は<a href=\"/pages/tax-simulator\">節税シミュレーター</a>で試算できます。経営力向上計画は原則として設備取得前の認定が必要です。適用可否は顧問税理士へご確認ください。</p>"
           }
         },
         "faq-3": {
           "type": "faq",
           "settings": {
             "question": "見積書はどのように発行できますか？",
-            "answer": "<p>各商品ページでBTO構成を選び「見積書を発行」ボタンを押すと、宛名入りの御見積書（有効期限14日）をその場で印刷・PDF保存できます。正式見積書・相見積用の書式が必要な場合は法人窓口へご連絡ください。</p>"
+            "answer": "<p>各商品ページでBTO構成を選び「見積書を発行」ボタンを押すと、宛名入りの御見積書（有効期限14日）をその場で印刷・PDF保存できます。正式見積書・相見積用の書式が必要な場合は info@metadatalab.net までメールでご連絡ください。</p>"
           }
         },
         "faq-4": {
           "type": "faq",
           "settings": {
             "question": "納期はどれくらいですか？",
-            "answer": "<p>在庫パーツの構成であれば、受注確定後 最短5営業日で出荷します。GPU・大容量メモリなど需給が逼迫しているパーツを含む場合は、見積時に納期をご案内します。</p>"
+            "answer": "<p>納期は構成と部材（GPU・大容量メモリ等）の調達状況により異なるため、お見積り時にご案内します。国内自社ラボで組立・エージング検証を行ったうえで出荷します。</p>"
           }
         },
         "faq-5": {

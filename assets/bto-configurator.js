@@ -69,6 +69,13 @@
       self.update();
     });
 
+    this.root.querySelectorAll('[data-quote-mail]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.location.href = self.buildMailto(link.dataset.mailTo, link.dataset.mailSubject);
+      });
+    });
+
     this.root.querySelectorAll('[data-bto-add]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         self.addToCart(btn);
@@ -232,6 +239,23 @@
     if (hint) hint.hidden = s.units < 3;
   };
 
+  BTOConfigurator.prototype.buildMailto = function (to, subject) {
+    var s = this.state;
+    var lines = [
+      'お見積りを依頼します。',
+      '',
+      '■ 型番：' + s.model,
+      '■ 台数：' + s.units + '台'
+    ];
+    s.lines.slice(1).forEach(function (l) {
+      lines.push('■ ' + l.group + '：' + l.label);
+    });
+    lines.push('■ 概算消費電力：約' + s.watts + 'W／台');
+    lines.push('■ 商品ページ：' + window.location.href.split('?')[0]);
+    lines.push('', '御社名：', 'ご担当者名：', 'ご希望納期：', '税制（A類型）の利用予定：有／無', 'その他ご要望：');
+    return 'mailto:' + to + '?subject=' + encodeURIComponent(subject || 'お見積り依頼') + '&body=' + encodeURIComponent(lines.join('\n'));
+  };
+
   BTOConfigurator.prototype.getState = function () {
     return this.state;
   };
@@ -289,7 +313,7 @@
       })
       .catch(function (err) {
         if (errorEl) {
-          errorEl.textContent = err.message + '。時間をおいて再度お試しいただくか、法人窓口へお問い合わせください。';
+          errorEl.textContent = err.message + '。時間をおいて再度お試しいただくか、メールでお問い合わせください。';
           errorEl.hidden = false;
         }
         if (btn) {

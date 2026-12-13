@@ -421,7 +421,8 @@ fieldset.bto-group > .bto-group__legend + * { clear: both; }
 .power-meter__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: #475569; }
 .power-meter__head span { display: flex; align-items: center; gap: 4px; }
 .power-meter__head .icon { color: var(--c-accent); width: 16px; height: 16px; }
-.power-meter__head strong { font-size: 20px; color: var(--c-navy); white-space: nowrap; }
+.power-meter__head strong { flex-shrink: 0; display: inline-flex; align-items: baseline; gap: 1px; font-size: 20px; color: var(--c-navy); white-space: nowrap; }
+.power-meter__head > span { min-width: 0; }
 .power-meter__bar { height: 8px; margin-top: 8px; border-radius: 4px; background: var(--c-steel-light); overflow: hidden; }
 .power-meter__bar span { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #22C55E, var(--c-blue)); transition: width .3s; }
 .power-meter__bar span.is-high { background: linear-gradient(90deg, var(--c-accent), #DC2626); }
@@ -570,6 +571,64 @@ fieldset.bto-group > .bto-group__legend + * { clear: both; }
 .site-footer__col li { padding: 3px 0; }
 .site-footer__col a { color: #CBD5E1; }
 .site-footer__bottom { padding: 16px 0; border-top: 1px solid rgba(148,163,184,.2); font-size: 11px; color: #64748B; }
+
+
+/* ---------- Tax simulator ---------- */
+.tax-sim__grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 32px; align-items: start; }
+.tax-sim__grid > * { min-width: 0; }
+.tax-sim__form .select { max-width: 100%; text-overflow: ellipsis; }
+.tax-sim__form { padding: 24px; background: #fff; border: 1px solid var(--c-steel-light); border-radius: 16px; }
+.tax-sim__field { margin: 0 0 20px; padding: 0; border: 0; min-width: 0; }
+.tax-sim__field > label, .tax-sim__field > legend { display: block; margin-bottom: 8px; padding: 0; font-weight: 800; font-size: 14px; }
+.tax-sim__field output { color: var(--c-blue); font-size: 18px; }
+.tax-sim__field input[type="range"] { width: 100%; accent-color: var(--c-blue); }
+.tax-sim__input-wrap { display: flex; align-items: center; border: 2px solid var(--c-steel-light); border-radius: 10px; background: #fff; }
+.tax-sim__input-wrap:focus-within { border-color: var(--c-blue); }
+.tax-sim__input-wrap span { padding: 0 4px 0 14px; font-weight: 800; color: var(--c-steel); }
+.tax-sim__input-wrap input { flex: 1; min-width: 0; min-height: 48px; padding: 8px 12px 8px 4px; border: 0; background: transparent; font-size: 18px; font-weight: 800; outline: none; }
+.tax-sim__presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tax-sim__preset { display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; border: 1px solid var(--c-steel-light); border-radius: 8px; background: var(--c-bg); font-size: 11px; font-weight: 700; cursor: pointer; line-height: 1.4; }
+.tax-sim__preset small { color: var(--c-steel); font-weight: 500; }
+.tax-sim__preset:hover { border-color: var(--c-blue); }
+.tax-sim__radio { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 14px; cursor: pointer; }
+.tax-sim__radio input { accent-color: var(--c-blue); width: 18px; height: 18px; }
+.tax-sim__help { margin-top: 6px; font-size: 11px; color: var(--c-steel); }
+.tax-sim__result { display: grid; gap: 16px; }
+.tax-card { padding: 24px; background: #fff; border: 1px solid var(--c-steel-light); border-radius: 16px; }
+.tax-card--primary { background: var(--c-navy); border-color: var(--c-navy); color: #fff; }
+.tax-card__label { font-size: 13px; font-weight: 700; color: var(--c-steel); }
+.tax-card--primary .tax-card__label { color: #93C5FD; }
+.tax-card__value { margin-top: 4px; font-size: clamp(32px, 5vw, 48px); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.tax-card__sub { margin-top: 6px; font-size: 12px; color: var(--c-steel); }
+.tax-card--primary .tax-card__sub { color: #CBD5E1; }
+.tax-sim__table { background: #fff; border: 1px solid var(--c-steel-light); border-radius: 12px; overflow: hidden; font-size: 13px; }
+.tax-sim__table th, .tax-sim__table td { padding: 10px 12px; border-bottom: 1px solid var(--c-steel-light); text-align: right; }
+.tax-sim__table thead th { background: var(--c-bg); font-size: 12px; }
+.tax-sim__table tbody th, .tax-sim__table thead th:first-child { text-align: left; }
+.tax-sim__table small { color: var(--c-steel); }
+.tax-sim__reco { padding: 14px 16px; border-left: 4px solid var(--c-blue); background: color-mix(in srgb, var(--c-blue) 6%, #fff); border-radius: 0 10px 10px 0; font-size: 14px; font-weight: 600; }
+.tax-sim__reco:empty { display: none; }
+.tax-sim__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.tax-sim__flow { margin-top: 40px; padding: 24px; background: #fff; border: 1px solid var(--c-steel-light); border-radius: 16px; }
+.tax-sim__flow-title { font-weight: 800; margin-bottom: 12px; }
+.tax-sim__flow ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: flow; }
+.tax-sim__flow li { counter-increment: flow; padding: 12px; background: var(--c-bg); border-radius: 10px; font-size: 13px; font-weight: 700; }
+.tax-sim__flow li::before { content: "STEP " counter(flow); display: block; font-size: 11px; color: var(--c-blue); letter-spacing: .08em; }
+.hero-badge__link + .hero-badge__link { margin-left: 12px; }
+.product-head__tags a.tag { text-decoration: none; }
+.summary-card__ask { margin: 12px 0; font-size: 26px; font-weight: 800; color: var(--c-navy); }
+.summary-card__ask small { display: block; font-size: 12px; font-weight: 500; color: var(--c-steel); }
+.price-ask { font-size: 22px; font-weight: 800; color: var(--c-navy); }
+@media (max-width: 989px) {
+  .tax-sim__grid { grid-template-columns: 1fr; }
+  .tax-sim__flow ol { grid-template-columns: 1fr; }
+}
+@media (max-width: 749px) {
+  .tax-sim__table { font-size: 11px; }
+  .tax-sim__table th, .tax-sim__table td { padding: 8px 6px; }
+  .tax-sim__ctas .btn { width: 100%; }
+  .tax-sim__form, .tax-card, .tax-sim__flow { padding: 18px 16px; }
+}
 
 /* =========================================================
    Responsive

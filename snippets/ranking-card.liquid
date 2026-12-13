@@ -3,7 +3,7 @@
   Params:
     rank (number)
     product (product object, optional)
-    demo_title / demo_specs / demo_price (yen excl. tax) / demo_badge / demo_url (used when product is blank)
+    demo_title / demo_specs / demo_price (yen excl. tax, or ASK) / demo_badge / demo_url / demo_tax (済 or 予定) (used when product is blank)
     lead_time (string)
 {%- endcomment -%}
 {%- liquid
@@ -25,19 +25,36 @@
         assign badge = tag | remove: 'badge:'
       endif
     endfor
-    assign tax_incentive = false
+    assign quote_only = false
+    if product.tags contains 'quote-only' or product.price == 0
+      assign quote_only = true
+    endif
+    assign tax_label = ''
     if product.tags contains 'tax-incentive'
-      assign tax_incentive = true
+      assign tax_label = 'A類型 証明書取得済'
+    elsif product.tags contains 'tax-incentive-pending'
+      assign tax_label = 'A類型 証明書取得予定'
     endif
     assign card_lead = product.metafields.custom.lead_time.value | default: lead_time
   else
     assign title = demo_title
     assign url = demo_url | default: routes.all_products_collection_url
-    assign price_excl = demo_price | plus: 0
+    assign demo_price_s = demo_price | strip
+    assign quote_only = false
+    if demo_price_s == 'ASK' or demo_price_s == '相談' or demo_price_s == blank
+      assign quote_only = true
+    endif
+    assign price_excl = demo_price_s | plus: 0
     assign price_incl = price_excl | times: tax_mul | divided_by: 100
     assign specs = demo_specs | split: '/'
-    assign badge = demo_badge
-    assign tax_incentive = true
+    assign badge = demo_badge | strip
+    assign demo_tax_s = demo_tax | strip
+    assign tax_label = ''
+    if demo_tax_s == '済'
+      assign tax_label = 'A類型 証明書取得済'
+    elsif demo_tax_s == '予定'
+      assign tax_label = 'A類型 証明書取得予定'
+    endif
     assign card_lead = lead_time
   endif
 -%}
@@ -55,7 +72,7 @@
   <div class="rank-card__body">
     <div class="rank-card__tags">
       {%- if badge != blank -%}<span class="tag tag--accent">{{ badge }}</span>{%- endif -%}
-      {%- if tax_incentive -%}<span class="tag tag--blue">税制優遇 検討可</span>{%- endif -%}
+      {%- if tax_label != blank -%}<span class="tag tag--blue">{{ tax_label }}</span>{%- endif -%}
     </div>
     <h3 class="rank-card__title"><a href="{{ url }}">{{ title }}</a></h3>
     <ul class="rank-card__specs">
@@ -65,12 +82,17 @@
       {%- endfor -%}
     </ul>
     <div class="rank-card__price">
-      <span class="price-excl">{% render 'yen', amount: price_excl %}<small>（税抜）</small></span>
-      <span class="price-incl">税込 {% render 'yen', amount: price_incl %}〜</span>
+      {%- if quote_only -%}
+        <span class="price-ask">価格：お見積り</span>
+        <span class="price-incl">構成・台数に合わせて都度お見積り</span>
+      {%- else -%}
+        <span class="price-excl">{% render 'yen', amount: price_excl %}<small>（税抜）</small></span>
+        <span class="price-incl">税込 {% render 'yen', amount: price_incl %}</span>
+      {%- endif -%}
     </div>
     {%- if card_lead != blank -%}
       <p class="rank-card__lead">{% render 'icon', name: 'truck' %}{{ card_lead }}</p>
     {%- endif -%}
-    <a class="btn btn--primary btn--block" href="{{ url }}">構成カスタマイズ・見積り {% render 'icon', name: 'arrow' %}</a>
+    <a class="btn btn--primary btn--block" href="{{ url }}">{% if quote_only %}詳細・見積り依頼{% else %}詳細・見積書を発行{% endif %} {% render 'icon', name: 'arrow' %}</a>
   </div>
 </article>

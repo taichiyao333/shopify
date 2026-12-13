@@ -60,6 +60,7 @@
                   demo_price: p[2],
                   demo_badge: p[3],
                   demo_url: p[4],
+                  demo_tax: p[5],
                   lead_time: section.settings.lead_time
                 %}
               {%- endif -%}
@@ -86,7 +87,7 @@
     { "type": "text", "id": "eyebrow", "label": "アイキャッチ", "default": "RANKING" },
     { "type": "text", "id": "heading", "label": "見出し", "default": "用途別 売れ筋サーバーランキング" },
     { "type": "textarea", "id": "description", "label": "説明", "default": "導入実績の多い構成を用途別にランキング。各モデルはBTOで構成変更し、その場で見積書を発行できます。" },
-    { "type": "text", "id": "lead_time", "label": "納期目安（共通）", "default": "最短5営業日出荷" }
+    { "type": "text", "id": "lead_time", "label": "カード下部の表示（共通）", "default": "国内組立・エージング検証済みで出荷" }
   ],
   "blocks": [
     {
@@ -110,7 +111,7 @@
         { "type": "textarea", "id": "panel_text", "label": "カテゴリ説明" },
         { "type": "collection", "id": "collection", "label": "コレクション", "info": "並び順はコレクションの並び順（手動推奨）に従います" },
         { "type": "range", "id": "limit", "label": "表示件数", "min": 1, "max": 6, "step": 1, "default": 3 },
-        { "type": "textarea", "id": "demo_products", "label": "デモ表示（コレクション未設定時）", "info": "1行1モデル：モデル名 | スペック1/スペック2/… | 税抜価格 | バッジ | リンクURL" }
+        { "type": "textarea", "id": "demo_products", "label": "デモ表示（コレクション未設定時）", "info": "1行1モデル：モデル名 | スペック1/スペック2/… | 税抜価格（ASKでお見積り） | バッジ | リンクURL | A類型（済 / 予定）" }
       ]
     }
   ],
