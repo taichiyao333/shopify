@@ -247,8 +247,8 @@ table { border-collapse: collapse; width: 100%; }
 .rank-card:nth-child(3) .rank-card__rank { background: #B45309; }
 .rank-card__no { font-size: 22px; line-height: 1; }
 .rank-card__unit { font-size: 11px; }
-.rank-card__media { display: block; aspect-ratio: 4 / 3; background: #fff; border-bottom: 1px solid var(--c-steel-light); padding: 12px; box-sizing: border-box; }
-.rank-card__media img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+.rank-card__media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; border-bottom: 1px solid var(--c-steel-light); }
+.rank-card__media img { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); max-width: none; object-fit: contain; object-position: center; display: block; }
 .rank-card__placeholder { display: grid; place-items: center; height: 100%; color: #475569; }
 .rank-card__placeholder .icon { width: 72px; height: 72px; color: #64748B; }
 .rank-card__body { display: flex; flex-direction: column; flex: 1; padding: 20px; }
