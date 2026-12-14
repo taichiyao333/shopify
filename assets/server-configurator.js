@@ -1,6 +1,6 @@
 /**
- * BTO Configurator
- * - 選択中のBTO構成から 税抜/税込 合計・概算消費電力・型番 をリアルタイム再計算
+ * Server Configurator
+ * - 選択中の構成から 税抜/税込 合計・概算消費電力・型番 をリアルタイム再計算
  * - アドオン商品バリアント連動でカート投入
  * Vanilla JS / no dependencies
  */
@@ -23,7 +23,7 @@
     return Math.min(Math.max(v, min), max);
   }
 
-  function BTOConfigurator(form) {
+  function ServerConfigurator(form) {
     this.form = form;
     this.root = form.closest('[data-section-id]') || document;
     this.basePrice = num(form.dataset.basePrice);
@@ -37,11 +37,11 @@
     this.update();
   }
 
-  BTOConfigurator.prototype.bind = function () {
+  ServerConfigurator.prototype.bind = function () {
     var self = this;
 
     this.form.addEventListener('change', function (e) {
-      if (e.target.matches('[data-bto-variant]')) {
+      if (e.target.matches('[data-cfg-variant]')) {
         var opt = e.target.options[e.target.selectedIndex];
         self.variantId = opt.value;
         self.basePrice = num(opt.dataset.price);
@@ -51,7 +51,7 @@
     });
 
     this.form.addEventListener('input', function (e) {
-      if (e.target.matches('[data-bto-qty-input], [data-bto-units]')) self.update();
+      if (e.target.matches('[data-cfg-qty-input], [data-cfg-units]')) self.update();
     });
 
     this.form.addEventListener('submit', function (e) {
@@ -76,19 +76,19 @@
       });
     });
 
-    this.root.querySelectorAll('[data-bto-add]').forEach(function (btn) {
+    this.root.querySelectorAll('[data-cfg-add]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         self.addToCart(btn);
       });
     });
   };
 
-  BTOConfigurator.prototype.readGroups = function () {
+  ServerConfigurator.prototype.readGroups = function () {
     var groups = [];
-    this.form.querySelectorAll('[data-bto-group]').forEach(function (fs) {
+    this.form.querySelectorAll('[data-cfg-group]').forEach(function (fs) {
       var opt = fs.querySelector('input[type="radio"]:checked');
       if (!opt) {
-        var select = fs.querySelector('[data-bto-select]');
+        var select = fs.querySelector('[data-cfg-select]');
         if (select) opt = select.options[select.selectedIndex];
       }
       if (!opt) return;
@@ -106,15 +106,15 @@
     return groups;
   };
 
-  BTOConfigurator.prototype.update = function () {
+  ServerConfigurator.prototype.update = function () {
     var self = this;
     var groups = this.readGroups();
     var selectedCodes = groups.map(function (g) { return g.code; }).join(' ');
     var multipliers = {};
     var qtyLines = [];
 
-    this.form.querySelectorAll('[data-bto-qty]').forEach(function (el) {
-      var input = el.querySelector('[data-bto-qty-input]');
+    this.form.querySelectorAll('[data-cfg-qty]').forEach(function (el) {
+      var input = el.querySelector('[data-cfg-qty-input]');
       var cond = el.dataset.visibleIf;
       var visible = !cond || selectedCodes.indexOf(cond) !== -1;
       el.hidden = !visible;
@@ -170,7 +170,7 @@
 
     lines = lines.concat(qtyLines);
 
-    var unitsInput = this.form.querySelector('[data-bto-units]');
+    var unitsInput = this.form.querySelector('[data-cfg-units]');
     var units = unitsInput ? clamp(Math.round(num(unitsInput.value, 1)), 1, 99) : 1;
 
     var unitPrice = 0;
@@ -207,16 +207,16 @@
     };
 
     this.render();
-    this.form.dispatchEvent(new CustomEvent('bto:change', { bubbles: true, detail: self.state }));
+    this.form.dispatchEvent(new CustomEvent('cfg:change', { bubbles: true, detail: self.state }));
   };
 
-  BTOConfigurator.prototype.setOut = function (name, value) {
-    this.root.querySelectorAll('[data-bto-out="' + name + '"]').forEach(function (el) {
+  ServerConfigurator.prototype.setOut = function (name, value) {
+    this.root.querySelectorAll('[data-cfg-out="' + name + '"]').forEach(function (el) {
       el.textContent = value;
     });
   };
 
-  BTOConfigurator.prototype.render = function () {
+  ServerConfigurator.prototype.render = function () {
     var s = this.state;
     this.setOut('subtotal', yen(s.subtotal));
     this.setOut('tax', yen(s.tax));
@@ -226,20 +226,20 @@
     this.setOut('psu', yenFormatter.format(s.psu));
     this.setOut('model', s.model);
 
-    var bar = this.root.querySelector('[data-bto-out="watts-bar"]');
+    var bar = this.root.querySelector('[data-cfg-out="watts-bar"]');
     if (bar) {
       var pct = clamp((s.watts / 3000) * 100, 3, 100);
       bar.style.width = pct + '%';
       bar.classList.toggle('is-high', s.watts > this.psuWarning);
     }
-    var warn = this.root.querySelector('[data-bto-out="power-warn"]');
+    var warn = this.root.querySelector('[data-cfg-out="power-warn"]');
     if (warn) warn.hidden = s.watts <= this.psuWarning;
 
-    var hint = this.root.querySelector('[data-bto-volume-hint]');
+    var hint = this.root.querySelector('[data-cfg-volume-hint]');
     if (hint) hint.hidden = s.units < 3;
   };
 
-  BTOConfigurator.prototype.buildMailto = function (to, subject) {
+  ServerConfigurator.prototype.buildMailto = function (to, subject) {
     var s = this.state;
     var lines = [
       'お見積りを依頼します。',
@@ -256,13 +256,13 @@
     return 'mailto:' + to + '?subject=' + encodeURIComponent(subject || 'お見積り依頼') + '&body=' + encodeURIComponent(lines.join('\n'));
   };
 
-  BTOConfigurator.prototype.getState = function () {
+  ServerConfigurator.prototype.getState = function () {
     return this.state;
   };
 
-  BTOConfigurator.prototype.buildCartItems = function () {
+  ServerConfigurator.prototype.buildCartItems = function () {
     var s = this.state;
-    var ref = 'BTO-' + Date.now().toString(36).toUpperCase();
+    var ref = 'CFG-' + Date.now().toString(36).toUpperCase();
     var props = { '型番': s.model };
     s.lines.slice(1).forEach(function (l) {
       var key = l.group;
@@ -273,7 +273,7 @@
     if (s.unpricedDiff !== 0) {
       props['構成差額（税抜・1台）'] = yen(s.unpricedDiff) + '（ご注文確認時に確定・ご請求）';
     }
-    props._bto_ref = ref;
+    props._cfg_ref = ref;
 
     var items = [{ id: Number(s.variantId), quantity: s.units, properties: props }];
     s.lines.slice(1).forEach(function (l) {
@@ -281,15 +281,15 @@
       items.push({
         id: Number(l.variantId),
         quantity: Math.max(1, l.qty) * s.units,
-        properties: { _bto_ref: ref, 'BTO構成': s.model }
+        properties: { _cfg_ref: ref, '構成型番': s.model }
       });
     });
     return items;
   };
 
-  BTOConfigurator.prototype.addToCart = function (btn) {
+  ServerConfigurator.prototype.addToCart = function (btn) {
     var self = this;
-    var errorEl = this.root.querySelector('[data-bto-error]');
+    var errorEl = this.root.querySelector('[data-cfg-error]');
     if (errorEl) errorEl.hidden = true;
     if (btn) {
       btn.disabled = true;
@@ -324,13 +324,13 @@
   };
 
   function init(scope) {
-    (scope || document).querySelectorAll('form[data-bto]').forEach(function (form) {
-      if (!form.btoConfigurator) form.btoConfigurator = new BTOConfigurator(form);
+    (scope || document).querySelectorAll('form[data-cfg]').forEach(function (form) {
+      if (!form.serverConfigurator) form.serverConfigurator = new ServerConfigurator(form);
     });
   }
 
-  window.BTOConfigurator = BTOConfigurator;
-  window.BTOFormat = { yen: yen };
+  window.ServerConfigurator = ServerConfigurator;
+  window.ServerFormat = { yen: yen };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { init(); });

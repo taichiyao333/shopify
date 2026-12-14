@@ -1,5 +1,5 @@
 ﻿Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Option2 Name,Option2 Value,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Requires Shipping,Variant Taxable,Status,スペック表 (product.metafields.custom.spec_table),スペック要約 (product.metafields.custom.spec_summary),納期 (product.metafields.custom.lead_time),最大消費電力W (product.metafields.custom.max_watts)
-mdl-am5-9950x3d-s1,AIワークステーション MDL-AM5-9950X3D-S1（RTX PRO 6000 Blackwell Max-Q ×1）,<p><strong>最新世代Ryzen 9 9950X3DとRTX PRO 6000 Blackwell Max-Qを搭載。</strong>省スペース・省電力ながら圧倒的なAI演算・3D処理性能を発揮するハイエンドモデル。</p><p>中規模LLM推論（7B〜32B）、PoC・導入初期に最適です。一般の100Vコンセントで使用できます。</p><p>国内プロフェッショナル組立・動作検証済み。OS・ドライバ・CUDAの導入、配線、連続負荷エージングまで実施して出荷します。</p>,メタデータラボ,AIワークステーション,"AIワークステーション, AI推論, tax-incentive, badge:導入しやすい",TRUE,Title,Default Title,,,MDL-AM5-9950X3D-S1,0,,continue,manual,4381388,TRUE,TRUE,active,"OS|Windows 11 Home
+mdl-am5-9950x3d-s1,AIワークステーション MDL-AM5-9950X3D-S1（RTX PRO 6000 Blackwell Max-Q ×1）,"<p><strong>最新世代Ryzen 9 9950X3DとRTX PRO 6000 Blackwell Max-Qを搭載。</strong>省スペース・省電力ながら圧倒的なAI演算・3D処理性能を発揮するハイエンドモデル。</p><p>中規模LLM推論（7B〜32B）、PoC・導入初期に最適です。一般の100Vコンセントで使用できます。</p><p>国内プロフェッショナル組立・動作検証済み。OS・ドライバ・CUDAの導入、配線、連続負荷エージングまで実施して出荷します。</p><h3>MDL-AM5-9950X3D-S1 と MDL-WRX90-9975WX-A の違い</h3><p>どちらも RTX PRO 6000 Blackwell（GPUメモリ96GB）を1基搭載していますが、<strong>S1 は「導入しやすさ」</strong>、<strong>WRX90-A は「性能の上限と拡張性」</strong>を重視したモデルです。</p><div class=""rte-scroll""><table class=""compare-table""><thead><tr><th></th><th>MDL-AM5-9950X3D-S1</th><th>MDL-WRX90-9975WX-A</th></tr></thead><tbody><tr><th>GPU</th><td>RTX PRO 6000 Max-Q（電力300W・省電力版）</td><td>RTX PRO 6000 Workstation Edition（電力600W・高性能版）。長時間の高負荷でも高いクロックを維持</td></tr><tr><th>CPU</th><td>Ryzen 9 9950X3D（16コア／32スレッド）</td><td>Threadripper PRO 9975WX（32コア／64スレッド）。データ前処理・エンコード・CPU解析も高速</td></tr><tr><th>メモリ</th><td>96GB DDR5（デスクトップ向け規格）</td><td>256GB DDR5 ECC Registered（8チャネル）。エラー訂正付きで長時間稼働に強い</td></tr><tr><th>拡張性</th><td>GPU 1基構成。PCIeレーンが少なく、追加できるカードは限られます</td><td>PCIe 5.0 を128レーン、x16スロット7本。2基目のGPU、高速ネットワーク（25〜100GbE）、RAIDカードなどを後から追加可能。メモリも空きスロット4本で最大512GB以上へ増設可能</td></tr><tr><th>ストレージ</th><td>4TB NVMe SSD</td><td>OS用 2TB＋データ用 4TB（分離構成）。M.2スロットにも空きあり</td></tr><tr><th>形状・設置</th><td>タワー型。オフィスのデスク周りに設置</td><td>6Uラックマウント。サーバーラック・サーバールームに設置</td></tr><tr><th>管理機能</th><td>一般的なPCと同じ管理</td><td>BMC（リモート管理機能）搭載マザーボード。離れた場所から電源操作・監視が可能</td></tr><tr><th>消費電力（目安）</th><td>約570W</td><td>約1,100W</td></tr><tr><th>価格（税抜）</th><td>3,983,080円</td><td>6,312,903円</td></tr></tbody></table></div><p><strong>S1 がおすすめ：</strong>GPU 1基で足りる／まずはPoC・少人数で使いたい／オフィスに置きたい／初期費用を抑えたい。<br><strong>WRX90-A がおすすめ：</strong>将来GPU・メモリを増やしたい／学習やレンダリングを長時間回す／ECCメモリで安定稼働させたい／ラックに収めてリモート管理したい。</p><p>※ WRX90-A に2基目のGPUを追加する場合は電源の追加が必要です（2基搭載の完成モデルは MDL-WRX90-9975WX-B）。</p>",メタデータラボ,AIワークステーション,"AIワークステーション, AI推論, tax-incentive, badge:導入しやすい",TRUE,Title,Default Title,,,MDL-AM5-9950X3D-S1,0,,continue,manual,4381388,TRUE,TRUE,active,"OS|Windows 11 Home
 CPU|AMD Ryzen 9 9950X3D
 CPUクーラー|360mm 水冷クーラー（ブラック / ARGB対応）
 メモリ|96GB DDR5（96GB ×1）
@@ -13,7 +13,7 @@ PCケース / ファン|E9801 / 120mm ケースファン（AS120 BK）×4
 AMD Ryzen 9 9950X3D
 96GB DDR5
 4TB NVMe M.2 SSD
-1200W 80PLUS Platinum",納期はお見積り時にご案内します,570
+1200W 80PLUS Platinum",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,570
 mdl-am5-9950x3d,AIワークステーション MDL-AM5-9950X3D（RTX PRO 6000 Blackwell Max-Q ×2）,<p><strong>RTX PRO 6000 Blackwell Max-Qを2基（デュアルGPU・計192GB）搭載。</strong>ローカルLLM学習や大規模シミュレーションに最適なウルトラハイエンドマシン。</p><p>2基（計192GB）なら70BクラスのモデルをFP16のまま展開できます。大規模LLM推論（70B超）、画像・動画生成AI、多拠点同時推論に。</p><p>国内プロフェッショナル組立・動作検証済み。OS・ドライバ・CUDAの導入、配線、連続負荷エージングまで実施して出荷します。</p>,メタデータラボ,AIワークステーション,"AIワークステーション, AI推論, tax-incentive, badge:70B級LLMをFP16で",TRUE,Title,Default Title,,,MDL-AM5-9950X3D,0,,continue,manual,8330366,TRUE,TRUE,active,"OS|Windows 11 Home
 CPU|AMD Ryzen 9 9950X3D
 CPUクーラー|360mm 水冷クーラー（ブラック / ARGB対応）
@@ -28,7 +28,7 @@ PCケース / ファン|E9801 / 120mm ケースファン（AS120 BK）×4
 AMD Ryzen 9 9950X3D
 192GB DDR5
 8TB NVMe M.2 SSD（4TB ×2）
-1200W 80PLUS Platinum",納期はお見積り時にご案内します,870
+1200W 80PLUS Platinum",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,870
 mdl-am5-9950x3d-w1,AIワークステーション MDL-AM5-9950X3D-W1（RTX PRO 6000 Blackwell Workstation Edition ×1）,<p><strong>RTX PRO 6000 Blackwell Workstation Edition（600W）×1とRyzen 9 9950X3Dを搭載。</strong>1基あたりの性能を重視する推論、画像・動画生成AIに。</p><p>価格はGPU等の部材価格・為替に連動するため、ご希望の構成・台数に合わせて都度お見積りします。</p><p>国内プロフェッショナル組立・動作検証済み。OS・ドライバ・CUDAの導入、配線、連続負荷エージングまで実施して出荷します。</p>,メタデータラボ,AIワークステーション,"AIワークステーション, CG・映像, tax-incentive, quote-only",TRUE,Title,Default Title,,,MDL-AM5-9950X3D-W1,0,,continue,manual,0,TRUE,TRUE,active,"GPU|NVIDIA RTX PRO 6000 Blackwell Workstation Edition ×1（600W）
 GPUメモリ|96GB GDDR7
 CPU|AMD Ryzen 9 9950X3D（16コア／32スレッド、3D V-Cache）・360mm オールインワン水冷
@@ -45,8 +45,8 @@ CPU|AMD Ryzen 9 9950X3D（16コア／32スレッド、3D V-Cache）・360mm オ�
 AMD Ryzen 9 9950X3D
 96GB DDR5
 4TB NVMe M.2
-10GbE LAN",納期はお見積り時にご案内します,870
-mdl-wrx90-9975wx-a,6UラックAIワークステーション MDL-WRX90-9975WX-A（RTX PRO 6000 Blackwell ×1）,<p><strong>Ryzen Threadripper PRO 9975WX＋ECCメモリ256GB＋Ubuntu 24.04標準搭載。</strong>研究機関・データセンター向けの本格6UラックマウントAIサーバー。</p><p>AI動画生成モデル（Wan2.1 14B、HunyuanVideo など）やDiffusion Transformer、大規模マルチモーダル推論をオンプレミスで処理します。</p><p>国内プロフェッショナル組立・動作検証済み。OS・ドライバ・CUDAの導入、配線、連続負荷エージングまで実施して出荷します。</p>,メタデータラボ,AIワークステーション（6Uラック）,"AIワークステーション, CG・映像, AI推論, tax-incentive, badge:AI動画生成・研究開発",TRUE,Title,Default Title,,,MDL-WRX90-9975WX-A,0,,continue,manual,6944193,TRUE,TRUE,active,"OS|Ubuntu 24.04 LTS
+10GbE LAN",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,870
+mdl-wrx90-9975wx-a,6UラックAIワークステーション MDL-WRX90-9975WX-A（RTX PRO 6000 Blackwell ×1）,"<p><strong>Ryzen Threadripper PRO 9975WX＋ECCメモリ256GB＋Ubuntu 24.04標準搭載。</strong>研究機関・データセンター向けの本格6UラックマウントAIサーバー。</p><p>AI動画生成モデル（Wan2.1 14B、HunyuanVideo など）やDiffusion Transformer、大規模マルチモーダル推論をオンプレミスで処理します。</p><p>国内プロフェッショナル組立・動作検証済み。OS・ドライバ・CUDAの導入、配線、連続負荷エージングまで実施して出荷します。</p><h3>MDL-AM5-9950X3D-S1 と MDL-WRX90-9975WX-A の違い</h3><p>どちらも RTX PRO 6000 Blackwell（GPUメモリ96GB）を1基搭載していますが、<strong>S1 は「導入しやすさ」</strong>、<strong>WRX90-A は「性能の上限と拡張性」</strong>を重視したモデルです。</p><div class=""rte-scroll""><table class=""compare-table""><thead><tr><th></th><th>MDL-AM5-9950X3D-S1</th><th>MDL-WRX90-9975WX-A</th></tr></thead><tbody><tr><th>GPU</th><td>RTX PRO 6000 Max-Q（電力300W・省電力版）</td><td>RTX PRO 6000 Workstation Edition（電力600W・高性能版）。長時間の高負荷でも高いクロックを維持</td></tr><tr><th>CPU</th><td>Ryzen 9 9950X3D（16コア／32スレッド）</td><td>Threadripper PRO 9975WX（32コア／64スレッド）。データ前処理・エンコード・CPU解析も高速</td></tr><tr><th>メモリ</th><td>96GB DDR5（デスクトップ向け規格）</td><td>256GB DDR5 ECC Registered（8チャネル）。エラー訂正付きで長時間稼働に強い</td></tr><tr><th>拡張性</th><td>GPU 1基構成。PCIeレーンが少なく、追加できるカードは限られます</td><td>PCIe 5.0 を128レーン、x16スロット7本。2基目のGPU、高速ネットワーク（25〜100GbE）、RAIDカードなどを後から追加可能。メモリも空きスロット4本で最大512GB以上へ増設可能</td></tr><tr><th>ストレージ</th><td>4TB NVMe SSD</td><td>OS用 2TB＋データ用 4TB（分離構成）。M.2スロットにも空きあり</td></tr><tr><th>形状・設置</th><td>タワー型。オフィスのデスク周りに設置</td><td>6Uラックマウント。サーバーラック・サーバールームに設置</td></tr><tr><th>管理機能</th><td>一般的なPCと同じ管理</td><td>BMC（リモート管理機能）搭載マザーボード。離れた場所から電源操作・監視が可能</td></tr><tr><th>消費電力（目安）</th><td>約570W</td><td>約1,100W</td></tr><tr><th>価格（税抜）</th><td>3,983,080円</td><td>6,312,903円</td></tr></tbody></table></div><p><strong>S1 がおすすめ：</strong>GPU 1基で足りる／まずはPoC・少人数で使いたい／オフィスに置きたい／初期費用を抑えたい。<br><strong>WRX90-A がおすすめ：</strong>将来GPU・メモリを増やしたい／学習やレンダリングを長時間回す／ECCメモリで安定稼働させたい／ラックに収めてリモート管理したい。</p><p>※ WRX90-A に2基目のGPUを追加する場合は電源の追加が必要です（2基搭載の完成モデルは MDL-WRX90-9975WX-B）。</p>",メタデータラボ,AIワークステーション（6Uラック）,"AIワークステーション, CG・映像, AI推論, tax-incentive, badge:AI動画生成・研究開発",TRUE,Title,Default Title,,,MDL-WRX90-9975WX-A,0,,continue,manual,6944193,TRUE,TRUE,active,"OS|Ubuntu 24.04 LTS
 CPU|AMD Ryzen Threadripper PRO 9975WX（32コア／64スレッド）
 CPUクーラー|Noctua NH-D9 TR5-SP6 4U（空冷）
 メモリ|256GB DDR5 ECC Registered（64GB ×4）
@@ -61,7 +61,7 @@ CPUクーラー|Noctua NH-D9 TR5-SP6 4U（空冷）
 Threadripper PRO 9975WX 32コア
 256GB DDR5 ECC Registered（64GB ×4）
 2TB + 4TB NVMe SSD
-Ubuntu 24.04 LTS",納期はお見積り時にご案内します,1100
+Ubuntu 24.04 LTS",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,1100
 mdl-wrx90-9975wx-b,6UラックAIワークステーション MDL-WRX90-9975WX-B（RTX PRO 6000 Blackwell ×2）,<p><strong>デュアルGPU＆512GB 8チャネルECCメモリ＆2400W電源構成。</strong>大規模AI開発・CAE解析を極限まで高速化するフラッグシップ・ラックマウントサーバー。</p><p>商用AI動画の大量バッチ生成、マルチモーダルAI、映像プロダクションに。100Vコンセント2系統からの分散受電に対応します（別々の回路の100Vコンセント2口・各15Aから受電）。</p><p>国内プロフェッショナル組立・動作検証済み。OS・ドライバ・CUDAの導入、配線、連続負荷エージングまで実施して出荷します。</p>,メタデータラボ,AIワークステーション（6Uラック）,"AIワークステーション, CG・映像, AI推論, tax-incentive, badge:フラッグシップ",TRUE,Title,Default Title,,,MDL-WRX90-9975WX-B,0,,continue,manual,12167115,TRUE,TRUE,active,"OS|Ubuntu 24.04 LTS
 CPU|AMD Ryzen Threadripper PRO 9975WX（32コア／64スレッド）
 CPUクーラー|Noctua NH-D9 TR5-SP6 4U（空冷）
@@ -77,7 +77,7 @@ CPUクーラー|Noctua NH-D9 TR5-SP6 4U（空冷）
 Threadripper PRO 9975WX 32コア
 512GB DDR5 ECC Registered（64GB ×8）
 2TB + 8TB NVMe SSD
-1200W ×2（計2400W）",納期はお見積り時にご案内します,1700
+1200W ×2（計2400W）",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,1700
 kr9288-e3-md1,B300 GPUサーバー KR9288-E3-MD1（NVIDIA HGX B300 8GPU・10U）,"<p><strong>NVIDIA Blackwell Ultra GPU 8基をNVLinkで相互接続したHGX B300プラットフォームを搭載。</strong>8基合計2,304GBのHBM3eメモリにより、大規模言語モデル（LLM）の学習・推論、生成AI、HPCを1台で処理します。</p><p>GPUメモリ 2,304GB／FP4 Tensor 144PF／FP8 Tensor 72PF／GPU間 NVLink 1.8TB/s（8GPU合計のNVIDIA公表値、Tensorはスパース時）。CPU・メモリ・SSD・ネットワークはご用途に合わせて調整できます。設置にはAC 200V系の電源設備が必要です。</p><p>価格は部材価格・為替に連動するため、都度お見積りします。</p>",メタデータラボ,GPUサーバー,"GPUサーバー, AI推論, tax-incentive, quote-only, badge:大規模AI学習",TRUE,Title,Default Title,,,KR9288-E3-MD1,0,,continue,manual,0,TRUE,TRUE,active,"形態|10U ラックマウント
 CPU|AMD EPYC 9555 ×2（64コア／128スレッド ×2）
 メモリ|DDR5-6400 ECC RDIMM ×24スロット／標準2.3TB（96GB×24）、最大6TB
@@ -95,7 +95,7 @@ GPU間接続|第5世代 NVLink（GPU間 1.8TB/s）
 AMD EPYC 9555 ×2
 DDR5 ECC 標準2.3TB
 10U ラックマウント
-AC 200V 電源設備が必要",納期はお見積り時にご案内します,14000
+AC 200V 電源設備が必要",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,14000
 sys-822gs-nb3rt-md1,B300 GPUサーバー SYS-822GS-NB3RT-MD1（NVIDIA HGX B300 8GPU・8U）,"<p><strong>NVIDIA Blackwell Ultra GPU 8基をNVLinkで相互接続したHGX B300プラットフォームを搭載。</strong>8基合計2,304GBのHBM3eメモリにより、大規模言語モデル（LLM）の学習・推論、生成AI、HPCを1台で処理します。</p><p>GPUメモリ 2,304GB／FP4 Tensor 144PF／FP8 Tensor 72PF／GPU間 NVLink 1.8TB/s（8GPU合計のNVIDIA公表値、Tensorはスパース時）。CPU・メモリ・SSD・ネットワークはご用途に合わせて調整できます。設置にはAC 200V系の電源設備が必要です。</p><p>価格は部材価格・為替に連動するため、都度お見積りします。</p>",メタデータラボ,GPUサーバー,"GPUサーバー, AI推論, tax-incentive, quote-only",TRUE,Title,Default Title,,,SYS-822GS-NB3RT-MD1,0,,continue,manual,0,TRUE,TRUE,active,"形態|8U ラックマウント
 CPU|Intel Xeon 6700シリーズ（Pコア）×2（1CPUあたり最大86コア）
 メモリ|DDR5 ECC RDIMM ×32スロット／最大4TB（6400MT/s）・8TB（6000MT/s）
@@ -113,7 +113,7 @@ GPU間接続|第5世代 NVLink・NVSwitch（GPU間 1.8TB/s）
 Intel Xeon 6700シリーズ ×2
 DDR5 ECC 最大8TB
 8U ラックマウント
-AC 200V 電源設備が必要",納期はお見積り時にご案内します,14000
+AC 200V 電源設備が必要",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,14000
 mdl-pr-server,PRサーバー シリーズ（RTX PRO 6000 Blackwell Server Edition ×4／×8・6U）,<p><strong>1枚あたり96GBのGPUメモリを持つRTX PRO 6000 Blackwell Server Editionを、4枚（384GB）または8枚（768GB）搭載。</strong>LLMの推論・ファインチューニング、画像生成、データ分析を1台で処理します。Intel系・AMD系それぞれ3グレードからお選びいただけます。</p><ul><li>Intel・スタンダード：Xeon Gold 6530 ×2／512GB／25GbE</li><li>Intel・ミドル：Xeon Platinum 8562Y+ ×2／1TB／25GbE＋100G IB</li><li>Intel・ハイエンド：Xeon Platinum 8558P ×2／1TB／400G ×8＋200G IB</li><li>AMD・スタンダード：EPYC 9575F ×2／1.5TB／25GbE</li><li>AMD・ミドル：EPYC 9575F ×2／1.5TB／400G IB ×4＋200G IB＋25GbE</li><li>AMD・ハイエンド：EPYC 9575F ×2／1.5TB／400G ×8＋200G IB＋25GbE</li></ul><p>1台で推論・予算重視ならIntel・スタンダード。複数台をつなぐ学習・クラウドならハイエンド（8枚構成でGPUと400Gネットワークが1対1）。構成ラインアップの仕様は予定です。電源構成・発売時期などはメーカー確認後に確定します。価格は都度お見積りします。</p>,メタデータラボ,GPUサーバー,"GPUサーバー, AI推論, tax-incentive-pending, quote-only, badge:推論・学習を1台で",TRUE,系統・グレード,Intel・スタンダード,GPU枚数,GPU 4枚（384GB）,PR6910E3-MD1-G4,0,,continue,manual,0,TRUE,TRUE,active,"標準モデル|PR6910E3-MD1-G4
 CPU|Intel Xeon Gold 6530（32コア／2.1GHz）×2
 GPU|NVIDIA RTX PRO 6000 Blackwell Server Edition（96GB GDDR7 ECC）×4　GPUメモリ計384GB
@@ -128,7 +128,7 @@ GPU|NVIDIA RTX PRO 6000 Blackwell Server Edition（96GB GDDR7 ECC）×4　GPUメ
 Intel Xeon／AMD EPYC 9575F ×2
 512GB〜1.5TB DDR5 ECC
 25GbE〜400G ネットワーク
-6U ラックマウント",納期はお見積り時にご案内します,3300
+6U ラックマウント",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,3300
 mdl-pr-server,,,,,,,,Intel・スタンダード,,GPU 8枚（768GB）,PR6910E3-MD1-G8,0,,continue,manual,0,TRUE,TRUE,,,,,
 mdl-pr-server,,,,,,,,Intel・ミドル,,GPU 4枚（384GB）,PR6908E2-MD1-G4,0,,continue,manual,0,TRUE,TRUE,,,,,
 mdl-pr-server,,,,,,,,Intel・ミドル,,GPU 8枚（768GB）,PR6908E2-MD1-G8,0,,continue,manual,0,TRUE,TRUE,,,,,
@@ -152,7 +152,7 @@ OS|NVIDIA DGX OS（Ubuntuベース）等、ベース機に準拠
 統合メモリ 128GB／64GB
 FP4 最大1 PFLOP
 ConnectX-7 200Gbps
-卓上型・240W",納期はお見積り時にご案内します,240
+卓上型・240W",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,240
 mdl-gb10,,,,,,,,ASUS Ascent GX10,,64GB,MDL-GB10-AS-64,0,,continue,manual,0,TRUE,TRUE,,,,,
 mdl-gb10,,,,,,,,GIGABYTE AI TOP ATOM,,128GB,MDL-GB10-GB-128,0,,continue,manual,0,TRUE,TRUE,,,,,
 mdl-gb10,,,,,,,,GIGABYTE AI TOP ATOM,,64GB,MDL-GB10-GB-64,0,,continue,manual,0,TRUE,TRUE,,,,,

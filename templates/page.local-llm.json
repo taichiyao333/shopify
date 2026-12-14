@@ -1,0 +1,210 @@
+{
+  "sections": {
+    "main": {
+      "type": "local-llm-guide",
+      "settings": {
+        "eyebrow": "LOCAL LLM GUIDE",
+        "heading": "RTX PRO 6000 Blackwell で、社内専用のAIを。",
+        "lead": "ローカルLLMとは、ChatGPTのような文章AIを、インターネットの向こうではなく自社のコンピューターの中で動かす仕組みです。データを社外に出さず、使うたびに料金がかかる心配もありません。専門知識がなくてもわかるように、できることと選び方をまとめました。",
+        "hero_points": "データを社外に出さない\n使い放題（購入後は電気代のみ）\nネットがなくても動く\n社内の資料・システムと連携できる",
+        "what_heading": "ローカルLLMってなに？",
+        "what_text": "ChatGPTなどのクラウドAIは、入力した文章をインターネット経由で外部のサーバーに送って処理します。ローカルLLMは、同じような仕組みのAIを自社のワークステーションの中で動かします。AIの中身（モデル）は Llama・Qwen・gpt-oss など、無償で公開されているものを使えます。",
+        "compare_rows": "　|クラウドAI（ChatGPTなど）|ローカルLLM\nデータの行き先|外部のサーバーへ送信|社内のマシンの中だけ\n料金|月額・従量課金（使うほど増える）|購入後は電気代のみ。何度使っても追加料金なし\nインターネット|必須|なくても動作（AIの初回ダウンロード後）\nカスタマイズ|提供会社が用意した範囲内|自社データでの調整、社内システムとの連携が自由\nAIの種類|各社の最新モデル|公開されているモデル（Llama・Qwen・gpt-oss など）",
+        "gpu_heading": "なぜ RTX PRO 6000 Blackwell なのか",
+        "gpu_text": "AIがどれだけ大きく賢いモデルを動かせるかは、GPUに載っている「メモリ（VRAM）」の容量で決まります。メモリはAIの“作業机”の広さのようなもの。RTX PRO 6000 Blackwell は 96GB と、ゲーミング最上位のGPUの3倍の広さがあります。",
+        "size_rows": "AIの大きさ|代表的なモデル|必要なメモリの目安|RTX PRO 6000 ×1（96GB）\n小型（7〜8B）|Llama 3.1 8B、Qwen3 8B|約5〜16GB|◎ 余裕あり。複数のAIを同時に動かせる\n中型（30B前後）|Qwen3 32B、Gemma 3 27B|約20〜64GB|◎ 圧縮なし（FP16）でも動作\n大型（70B）|Llama 3.3 70B|約40GB（4bit圧縮）〜約140GB（圧縮なし）|○ 圧縮版で動作。圧縮なしはGPU 2基（192GB）構成で\n超大型（120B級）|gpt-oss-120b|約65GB|○ 1基で動作",
+        "size_note": "※ B（ビリオン）はAIの大きさを表す「パラメータ数」で、大きいほど賢い傾向があります。必要なメモリは目安で、一度に読み込ませる文章の長さや同時に使う人数によって増えます。「圧縮（量子化）」はAIを少し軽くする技術で、多くの用途では性能の差は小さくなります。",
+        "usecase_heading": "ローカルLLMでできること",
+        "usecase_text": "「AIで何ができるの？」という方のために、業務でよく使われる例を紹介します。",
+        "case_heading": "RTX PRO 6000 Blackwell の検証事例",
+        "case_text": "GPUレンタルサービス gpurental.jp が X（旧Twitter）で公開している、RTX PRO 6000 Blackwell の実際の検証結果を紹介します。",
+        "model_heading": "やりたいことに合わせて選べます",
+        "model_text": "すべて RTX PRO 6000 Blackwell を搭載。国内の自社ラボで組立・動作検証し、OS・ドライバ・CUDAを導入した状態でお届けします。",
+        "flow": "メールでご相談|やりたいこと・使う人数・ご予算をお知らせください\n機種・構成のご提案|最適な機種と構成、お見積りをご案内\nご発注|請求書払い（銀行振込・前払い）またはクレジットカード\n国内ラボで組立・検証|OS・ドライバ・CUDAの導入と連続負荷テスト\n納品・保守|ご発注から3〜4週間が目安。3年センドバック保守付き"
+      },
+      "blocks": {
+        "usecase-1": {
+          "type": "usecase",
+          "settings": {
+            "icon": "document",
+            "title": "社内の資料に答えるAIチャット",
+            "text": "就業規則・マニュアル・過去の提案書などを読み込ませると、社内の質問に資料の該当箇所を示しながら答えてくれます（RAGと呼ばれる仕組み）。",
+            "example": "「出張旅費の精算方法は？」と聞くと、規程のページを示して手順を回答。新人教育や問い合わせ対応の負担を減らせます。",
+            "models": "Qwen3、gpt-oss、Llama など"
+          }
+        },
+        "usecase-2": {
+          "type": "usecase",
+          "settings": {
+            "icon": "clock",
+            "title": "会議の文字起こし・議事録づくり",
+            "text": "録音した音声を音声認識AIで文字にし、文章AIが要点・決定事項・ToDoにまとめます。音声データを社外に出さずに済みます。",
+            "example": "1時間の会議録音から、数分で議事録のたたき台を作成。",
+            "models": "Whisper（音声認識）＋文章AI"
+          }
+        },
+        "usecase-3": {
+          "type": "usecase",
+          "settings": {
+            "icon": "shield",
+            "title": "社外に出せない文書の要約・チェック",
+            "text": "契約書・診療記録・設計書・顧客リストなど、クラウドに送りにくい情報もそのまま扱えます。",
+            "example": "契約書の要点とリスク条項の洗い出し、長い報告書の1枚要約など。",
+            "models": "Qwen3、gpt-oss など"
+          }
+        },
+        "usecase-4": {
+          "type": "usecase",
+          "settings": {
+            "icon": "film",
+            "title": "画像・動画の生成",
+            "text": "文章で指示するだけで画像や短い動画を作れます。96GBのメモリがあるので、高画質な設定や大きなモデルも扱いやすくなります。",
+            "example": "商品イメージ・広告ラフの作成、テキストや1枚の画像から数秒の動画を生成。",
+            "models": "FLUX、Stable Diffusion、Wan2.1 など"
+          }
+        },
+        "usecase-5": {
+          "type": "usecase",
+          "settings": {
+            "icon": "wrench",
+            "title": "プログラミングの支援",
+            "text": "コードの自動補完・レビュー・不具合の原因調査を、ソースコードを外部に送らずに行えます。",
+            "example": "社内システムの改修で、既存コードの説明や修正案を提案。",
+            "models": "Qwen3-Coder、gpt-oss など"
+          }
+        },
+        "usecase-6": {
+          "type": "usecase",
+          "settings": {
+            "icon": "building",
+            "title": "翻訳・問い合わせ対応の下書き",
+            "text": "社内文書の翻訳、メールや問い合わせへの返信文の下書きを、何度使っても追加料金なしで行えます。",
+            "example": "海外取引先とのメール翻訳、FAQ回答の下書き作成。",
+            "models": "Qwen3、Gemma 3 など"
+          }
+        },
+        "model-1": {
+          "type": "model",
+          "settings": {
+            "badge": "まずはここから",
+            "name": "MDL-AM5-9950X3D-S1",
+            "for_whom": "まずは1部署で試したい方に。中型のAIなら余裕を持って動かせます。オフィスに置けるタワー型。",
+            "spec": "RTX PRO 6000 Blackwell Max-Q ×1（96GB）\nRyzen 9 9950X3D／96GB メモリ\n4TB SSD・消費電力 約570W",
+            "price_label": "3,983,080円（税抜）",
+            "url": "/products/mdl-am5-9950x3d-s1"
+          }
+        },
+        "model-2": {
+          "type": "model",
+          "settings": {
+            "badge": "大型AIを圧縮なしで",
+            "name": "MDL-AM5-9950X3D",
+            "for_whom": "GPU 2基・計192GB。70Bクラスの大型AIを圧縮せず（FP16）動かしたい方、複数部署で同時に使う方に。",
+            "spec": "RTX PRO 6000 Blackwell Max-Q ×2（計192GB）\nRyzen 9 9950X3D／192GB メモリ\n8TB SSD・消費電力 約870W",
+            "price_label": "7,573,060円（税抜）",
+            "url": "/products/mdl-am5-9950x3d"
+          }
+        },
+        "model-3": {
+          "type": "model",
+          "settings": {
+            "badge": "拡張性・動画生成",
+            "name": "MDL-WRX90-9975WX-A",
+            "for_whom": "動画生成や学習を長時間回したい方、将来GPU・メモリを増やしたい方に。6Uラック型。",
+            "spec": "RTX PRO 6000 Blackwell Workstation Edition ×1\nThreadripper PRO 9975WX／256GB ECC メモリ\n2TB＋4TB SSD・消費電力 約1,100W",
+            "price_label": "6,312,903円（税抜）",
+            "url": "/products/mdl-wrx90-9975wx-a"
+          }
+        },
+        "model-4": {
+          "type": "model",
+          "settings": {
+            "badge": "最上位",
+            "name": "MDL-WRX90-9975WX-B",
+            "for_whom": "大型AIの本格運用、研究開発、映像制作に。GPU 2基と512GBメモリの最上位構成。",
+            "spec": "RTX PRO 6000 Blackwell Workstation Edition ×2\nThreadripper PRO 9975WX／512GB ECC メモリ\n2TB＋8TB SSD・電源 1200W×2",
+            "price_label": "11,061,014円（税抜）",
+            "url": "/products/mdl-wrx90-9975wx-b"
+          }
+        }
+      },
+      "block_order": [
+        "usecase-1",
+        "usecase-2",
+        "usecase-3",
+        "usecase-4",
+        "usecase-5",
+        "usecase-6",
+        "model-1",
+        "model-2",
+        "model-3",
+        "model-4"
+      ]
+    },
+    "faq": {
+      "type": "server-faq",
+      "settings": {
+        "heading": "よくある質問"
+      },
+      "blocks": {
+        "faq-1": {
+          "type": "faq",
+          "settings": {
+            "question": "専門知識がなくても使えますか？",
+            "answer": "<p>チャット画面（Open WebUI など）を導入すれば、ChatGPTと同じように文章を入力するだけで使えます。どのAIを使うか、どう導入するかは、ご購入前にメールでご相談ください。</p>"
+          }
+        },
+        "faq-2": {
+          "type": "faq",
+          "settings": {
+            "question": "ChatGPTと同じくらい賢いですか？",
+            "answer": "<p>最新のクラウドAIの最上位モデルには及ばない場面もあります。ただ、要約・社内文書の検索・翻訳・下書き作成などの業務では、公開モデルでも十分に実用的な場面が増えています。社外に出せないデータを扱えるのがローカルLLMの一番の強みです。</p>"
+          }
+        },
+        "faq-3": {
+          "type": "faq",
+          "settings": {
+            "question": "電気代はどれくらいかかりますか？",
+            "answer": "<p>MDL-AM5-9950X3D-S1 の場合、最大負荷時の消費電力は約570Wです。電気料金を1kWhあたり31円とすると、フル稼働でも1時間あたり約18円が目安です。待機中はさらに小さくなります。</p>"
+          }
+        },
+        "faq-4": {
+          "type": "faq",
+          "settings": {
+            "question": "インターネットにつながなくても使えますか？",
+            "answer": "<p>はい。AIのモデルを一度ダウンロードしてしまえば、オフラインの環境でも動作します。機密性の高い部署や医療機関などでもご利用いただけます。</p>"
+          }
+        },
+        "faq-5": {
+          "type": "faq",
+          "settings": {
+            "question": "納期とお支払い方法は？",
+            "answer": "<p>ご発注から3〜4週間が目安です（パーツの入手状況により変動する場合があります）。お支払いは請求書払い（銀行振込・前払い）またはクレジットカードです。掛け払い（後払い）には対応しておりません。</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq-1",
+        "faq-2",
+        "faq-3",
+        "faq-4",
+        "faq-5"
+      ]
+    },
+    "cta": {
+      "type": "server-cta",
+      "settings": {
+        "heading": "どの機種が合うか、まずはご相談ください。",
+        "text": "やりたいことをお知らせいただければ、最適な構成とお見積りをご案内します。ご相談はメール（info@metadatalab.net）で承ります。",
+        "primary_label": "機種を見る・見積書を発行",
+        "primary_link": "#llm-model",
+        "secondary_label": "メールで相談する"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq",
+    "cta"
+  ]
+}

@@ -1,0 +1,278 @@
+{%- comment -%}
+  特設ページ：RTX PRO 6000 Blackwell × ローカルLLM でできること（一般向け解説）
+  - ヒーロー / ローカルLLMとは（クラウドAIとの比較表）/ 96GBの意味（モデル規模表）
+  - できること（usecase ブロック）/ 検証事例（case ブロック・1件以上で表示）
+  - おすすめ機種（model ブロック）/ 導入の流れ
+{%- endcomment -%}
+<section class="llm-hero">
+  <div class="page-width">
+    <p class="llm-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1 class="llm-hero__title">{{ section.settings.heading }}</h1>
+    <p class="llm-hero__lead">{{ section.settings.lead }}</p>
+    {%- if section.settings.hero_points != blank -%}
+      <ul class="llm-hero__points">
+        {%- assign pts = section.settings.hero_points | newline_to_br | split: '<br />' -%}
+        {%- for pt in pts -%}{%- assign p = pt | strip -%}{%- if p != blank -%}<li>{% render 'icon', name: 'check' %}{{ p }}</li>{%- endif -%}{%- endfor -%}
+      </ul>
+    {%- endif -%}
+    <nav class="llm-hero__toc" aria-label="ページ内リンク">
+      <a href="#llm-what">ローカルLLMとは</a><a href="#llm-gpu">96GBの意味</a><a href="#llm-usecase">できること</a>{%- assign case_count = 0 -%}{%- for block in section.blocks -%}{%- if block.type == 'case' and block.settings.title != blank -%}{%- assign case_count = case_count | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- if case_count > 0 -%}<a href="#llm-case">検証事例</a>{%- endif -%}<a href="#llm-model">おすすめ機種</a>
+    </nav>
+  </div>
+</section>
+
+{%- comment -%} ===== ローカルLLMとは ===== {%- endcomment -%}
+<section class="section-padding" id="llm-what">
+  <div class="page-width page-width--narrow">
+    <div class="section-head">
+      <p class="section-eyebrow">WHAT IS LOCAL LLM</p>
+      <h2 class="section-title">{{ section.settings.what_heading }}</h2>
+      <p class="section-desc">{{ section.settings.what_text }}</p>
+    </div>
+    <div class="llm-figure" aria-hidden="true">
+      <div class="llm-figure__col">
+        <p class="llm-figure__label">クラウドAI</p>
+        <div class="llm-figure__flow"><span>社内のPC</span><i>→ インターネット →</i><span class="is-out">外部のAIサーバー</span></div>
+      </div>
+      <div class="llm-figure__col llm-figure__col--local">
+        <p class="llm-figure__label">ローカルLLM</p>
+        <div class="llm-figure__flow"><span>社内のPC</span><i>→ 社内LAN →</i><span class="is-in">自社のAIワークステーション</span></div>
+      </div>
+    </div>
+    {%- if section.settings.compare_rows != blank -%}
+      <div class="llm-table-wrap">
+        <table class="llm-table">
+          {%- assign rows = section.settings.compare_rows | strip | newline_to_br | split: '<br />' -%}
+          {%- assign h = rows.first | strip | split: '|' -%}
+          <thead><tr><th scope="col">{{ h[0] | strip }}</th><th scope="col">{{ h[1] | strip }}</th><th scope="col" class="is-local">{{ h[2] | strip }}</th></tr></thead>
+          <tbody>
+            {%- for row in rows offset: 1 -%}
+              {%- assign c = row | strip | split: '|' -%}
+              {%- if c.size > 2 -%}<tr><th scope="row">{{ c[0] | strip }}</th><td>{{ c[1] | strip }}</td><td class="is-local">{{ c[2] | strip }}</td></tr>{%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- comment -%} ===== 96GBの意味 ===== {%- endcomment -%}
+<section class="section-padding llm-gpu" id="llm-gpu">
+  <div class="page-width">
+    <div class="section-head">
+      <p class="section-eyebrow">WHY RTX PRO 6000 BLACKWELL</p>
+      <h2 class="section-title">{{ section.settings.gpu_heading }}</h2>
+      <p class="section-desc">{{ section.settings.gpu_text }}</p>
+    </div>
+    <div class="llm-vram" aria-label="GPUメモリ容量の比較">
+      <div class="llm-vram__row"><span class="llm-vram__name">一般的なPC向けGPU</span><span class="llm-vram__bar" style="--w: 12.5%"></span><strong>8〜16GB</strong></div>
+      <div class="llm-vram__row"><span class="llm-vram__name">ゲーミング最上位（RTX 5090）</span><span class="llm-vram__bar" style="--w: 33.3%"></span><strong>32GB</strong></div>
+      <div class="llm-vram__row llm-vram__row--pro"><span class="llm-vram__name">RTX PRO 6000 Blackwell</span><span class="llm-vram__bar" style="--w: 100%"></span><strong>96GB</strong></div>
+    </div>
+    {%- if section.settings.size_rows != blank -%}
+      <p class="llm-scroll-hint">表は横にスクロールできます →</p>
+      <div class="llm-table-wrap">
+        <table class="llm-table llm-table--size">
+          {%- assign rows = section.settings.size_rows | strip | newline_to_br | split: '<br />' -%}
+          {%- assign h = rows.first | strip | split: '|' -%}
+          <thead><tr>{%- for x in h -%}<th scope="col">{{ x | strip }}</th>{%- endfor -%}</tr></thead>
+          <tbody>
+            {%- for row in rows offset: 1 -%}
+              {%- assign c = row | strip | split: '|' -%}
+              {%- if c.size > 3 -%}<tr><th scope="row">{{ c[0] | strip }}</th>{%- for x in c offset: 1 -%}<td>{{ x | strip }}</td>{%- endfor -%}</tr>{%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+      {%- if section.settings.size_note != blank -%}<p class="fine-print">{{ section.settings.size_note }}</p>{%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{%- comment -%} ===== できること ===== {%- endcomment -%}
+<section class="section-padding" id="llm-usecase">
+  <div class="page-width">
+    <div class="section-head">
+      <p class="section-eyebrow">USE CASES</p>
+      <h2 class="section-title">{{ section.settings.usecase_heading }}</h2>
+      {%- if section.settings.usecase_text != blank -%}<p class="section-desc">{{ section.settings.usecase_text }}</p>{%- endif -%}
+    </div>
+    <div class="llm-usecases">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'usecase' -%}
+          <article class="llm-usecase" {{ block.shopify_attributes }}>
+            <span class="llm-usecase__icon">{% render 'icon', name: block.settings.icon %}</span>
+            <h3 class="llm-usecase__title">{{ block.settings.title }}</h3>
+            <p>{{ block.settings.text }}</p>
+            {%- if block.settings.example != blank -%}<p class="llm-usecase__example"><span>たとえば</span>{{ block.settings.example }}</p>{%- endif -%}
+            {%- if block.settings.models != blank -%}<p class="llm-usecase__models">使用するAIの例：{{ block.settings.models }}</p>{%- endif -%}
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== 検証事例（1件以上あるときだけ表示） ===== {%- endcomment -%}
+{%- if case_count > 0 -%}
+<section class="section-padding llm-cases" id="llm-case">
+  <div class="page-width">
+    <div class="section-head">
+      <p class="section-eyebrow">CASE STUDIES</p>
+      <h2 class="section-title">{{ section.settings.case_heading }}</h2>
+      {%- if section.settings.case_text != blank -%}<p class="section-desc">{{ section.settings.case_text }}</p>{%- endif -%}
+    </div>
+    <div class="llm-case-list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'case' and block.settings.title != blank -%}
+          <article class="llm-case" {{ block.shopify_attributes }}>
+            <div class="llm-case__head">
+              {%- if block.settings.category != blank -%}<span class="tag tag--blue">{{ block.settings.category }}</span>{%- endif -%}
+              {%- if block.settings.date != blank -%}<time class="llm-case__date">{{ block.settings.date }}</time>{%- endif -%}
+            </div>
+            <h3 class="llm-case__title">{{ block.settings.title }}</h3>
+            {%- if block.settings.model != blank -%}<p class="llm-case__model">{% render 'icon', name: 'gpu' %}{{ block.settings.model }}</p>{%- endif -%}
+            {%- if block.settings.result != blank -%}
+              <ul class="llm-case__results">
+                {%- assign res = block.settings.result | newline_to_br | split: '<br />' -%}
+                {%- for r in res -%}{%- assign rr = r | strip | split: '|' -%}{%- if rr[0] != blank -%}<li><strong>{{ rr[1] | strip | default: '' }}</strong><span>{{ rr[0] | strip }}</span></li>{%- endif -%}{%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}<div class="llm-case__text">{{ block.settings.text }}</div>{%- endif -%}
+            {%- if block.settings.url != blank -%}
+              <a class="llm-case__source" href="{{ block.settings.url }}" target="_blank" rel="noopener">出典：{{ block.settings.source | default: '元の投稿を見る' }}{% render 'icon', name: 'arrow' %}</a>
+            {%- elsif block.settings.source != blank -%}
+              <p class="llm-case__source">出典：{{ block.settings.source }}</p>
+            {%- endif -%}
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{%- comment -%} ===== おすすめ機種 ===== {%- endcomment -%}
+<section class="section-padding llm-models" id="llm-model">
+  <div class="page-width">
+    <div class="section-head">
+      <p class="section-eyebrow">RECOMMENDED</p>
+      <h2 class="section-title">{{ section.settings.model_heading }}</h2>
+      {%- if section.settings.model_text != blank -%}<p class="section-desc">{{ section.settings.model_text }}</p>{%- endif -%}
+    </div>
+    <div class="llm-model-list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'model' -%}
+          <article class="llm-model" {{ block.shopify_attributes }}>
+            {%- if block.settings.badge != blank -%}<span class="tag tag--steel">{{ block.settings.badge }}</span>{%- endif -%}
+            <h3 class="llm-model__name">{{ block.settings.name }}</h3>
+            <p class="llm-model__for">{{ block.settings.for_whom }}</p>
+            {%- if block.settings.spec != blank -%}
+              <ul class="llm-model__spec">
+                {%- assign sp = block.settings.spec | newline_to_br | split: '<br />' -%}
+                {%- for s in sp -%}{%- assign ss = s | strip -%}{%- if ss != blank -%}<li>{{ ss }}</li>{%- endif -%}{%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if block.settings.price_label != blank -%}<p class="llm-model__price">{{ block.settings.price_label }}</p>{%- endif -%}
+            {%- if block.settings.url != blank -%}<a class="btn btn--outline btn--block" href="{{ block.settings.url }}">詳しく見る・見積書を発行</a>{%- endif -%}
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.flow != blank -%}
+      <h3 class="llm-flow__heading">導入までの流れ</h3>
+      <ol class="support-flow" aria-label="導入までの流れ">
+        {%- assign flow_steps = section.settings.flow | newline_to_br | split: '<br />' -%}
+        {%- for step in flow_steps -%}
+          {%- assign st = step | strip | split: '|' -%}
+          {%- if st[0] != blank -%}
+            <li class="support-flow__step"><span class="support-flow__no">STEP {{ forloop.index }}</span><strong>{{ st[0] | strip }}</strong>{%- if st[1] != blank -%}<span>{{ st[1] | strip }}</span>{%- endif -%}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ローカルLLM特設ページ",
+  "tag": "div",
+  "class": "section-local-llm",
+  "settings": [
+    { "type": "header", "content": "ヒーロー" },
+    { "type": "text", "id": "eyebrow", "label": "小見出し", "default": "LOCAL LLM GUIDE" },
+    { "type": "text", "id": "heading", "label": "見出し", "default": "RTX PRO 6000 Blackwell で、社内専用のAIを。" },
+    { "type": "textarea", "id": "lead", "label": "リード文", "default": "ローカルLLMとは、ChatGPTのような文章AIを自社のコンピューターの中で動かす仕組みです。" },
+    { "type": "textarea", "id": "hero_points", "label": "ポイント（1行1項目）" },
+    { "type": "header", "content": "ローカルLLMとは" },
+    { "type": "text", "id": "what_heading", "label": "見出し", "default": "ローカルLLMってなに？" },
+    { "type": "textarea", "id": "what_text", "label": "説明" },
+    { "type": "textarea", "id": "compare_rows", "label": "比較表（1行目が見出し。項目|クラウドAI|ローカルLLM）" },
+    { "type": "header", "content": "96GBの意味" },
+    { "type": "text", "id": "gpu_heading", "label": "見出し", "default": "なぜ RTX PRO 6000 Blackwell なのか" },
+    { "type": "textarea", "id": "gpu_text", "label": "説明" },
+    { "type": "textarea", "id": "size_rows", "label": "モデル規模表（1行目が見出し。列は | 区切り・4列以上）" },
+    { "type": "textarea", "id": "size_note", "label": "表の注記" },
+    { "type": "header", "content": "できること" },
+    { "type": "text", "id": "usecase_heading", "label": "見出し", "default": "ローカルLLMでできること" },
+    { "type": "textarea", "id": "usecase_text", "label": "説明" },
+    { "type": "header", "content": "検証事例" },
+    { "type": "text", "id": "case_heading", "label": "見出し", "default": "RTX PRO 6000 Blackwell の検証事例" },
+    { "type": "textarea", "id": "case_text", "label": "説明" },
+    { "type": "header", "content": "おすすめ機種・導入の流れ" },
+    { "type": "text", "id": "model_heading", "label": "見出し", "default": "やりたいことに合わせて選べます" },
+    { "type": "textarea", "id": "model_text", "label": "説明" },
+    { "type": "textarea", "id": "flow", "label": "導入の流れ（1行1ステップ：見出し|説明）" }
+  ],
+  "blocks": [
+    {
+      "type": "usecase",
+      "name": "できること",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "アイコン", "default": "brain",
+          "options": [
+            { "value": "brain", "label": "AI" }, { "value": "document", "label": "文書" }, { "value": "clock", "label": "時計" },
+            { "value": "film", "label": "映像" }, { "value": "shield", "label": "保護" }, { "value": "wrench", "label": "工具" },
+            { "value": "chart", "label": "グラフ" }, { "value": "lab", "label": "研究" }, { "value": "building", "label": "会社" }, { "value": "hospital", "label": "医療" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "タイトル", "default": "できること" },
+        { "type": "textarea", "id": "text", "label": "説明" },
+        { "type": "textarea", "id": "example", "label": "具体例" },
+        { "type": "text", "id": "models", "label": "使用するAIの例" }
+      ]
+    },
+    {
+      "type": "case",
+      "name": "検証事例",
+      "settings": [
+        { "type": "text", "id": "category", "label": "分類（例：LLM推論・動画生成）" },
+        { "type": "text", "id": "date", "label": "日付（例：2026年11月）" },
+        { "type": "text", "id": "title", "label": "タイトル（空欄の事例は表示しません）" },
+        { "type": "text", "id": "model", "label": "使用モデル・GPU" },
+        { "type": "textarea", "id": "result", "label": "結果の数値（1行1項目：説明|数値）" },
+        { "type": "richtext", "id": "text", "label": "内容" },
+        { "type": "text", "id": "source", "label": "出典名（例：gpurental.jp 公式X）", "default": "gpurental.jp 公式X" },
+        { "type": "url", "id": "url", "label": "出典URL（投稿のURL）" }
+      ]
+    },
+    {
+      "type": "model",
+      "name": "おすすめ機種",
+      "settings": [
+        { "type": "text", "id": "badge", "label": "バッジ" },
+        { "type": "text", "id": "name", "label": "機種名", "default": "機種名" },
+        { "type": "textarea", "id": "for_whom", "label": "こんな方に" },
+        { "type": "textarea", "id": "spec", "label": "主な仕様（1行1項目）" },
+        { "type": "text", "id": "price_label", "label": "価格表示" },
+        { "type": "url", "id": "url", "label": "リンク" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "ローカルLLM特設ページ" }]
+}
+{% endschema %}

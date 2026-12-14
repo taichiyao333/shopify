@@ -21,7 +21,7 @@
               <tbody>
                 {%- for item in cart.items -%}
                   {%- assign is_addon = false -%}
-                  {%- if item.properties['BTO構成'] != blank -%}{%- assign is_addon = true -%}{%- endif -%}
+                  {%- if item.properties['構成型番'] != blank -%}{%- assign is_addon = true -%}{%- endif -%}
                   <tr class="cart-line{% if is_addon %} cart-line--addon{% endif %}">
                     <td>
                       <div class="cart-line__product">
@@ -35,7 +35,7 @@
                           </a>
                         {%- endif -%}
                         <div>
-                          {%- if is_addon -%}<span class="tag tag--steel">BTOオプション</span>{%- endif -%}
+                          {%- if is_addon -%}<span class="tag tag--steel">追加オプション</span>{%- endif -%}
                           <a class="cart-line__title" href="{{ item.url }}">{{ item.product.title }}</a>
                           {%- unless item.product.has_only_default_variant -%}<p class="cart-line__variant">{{ item.variant.title }}</p>{%- endunless -%}
                           {%- if item.sku != blank and is_addon == false -%}<p class="cart-line__variant">SKU: {{ item.sku }}</p>{%- endif -%}
@@ -98,7 +98,7 @@
               {%- endif -%}
               <button type="submit" name="checkout" class="btn btn--primary btn--lg btn--block">{{ 'cart.checkout' | t }}</button>
               <button type="submit" name="update" class="btn btn--outline btn--block">数量を更新</button>
-              <p class="summary-card__hint">送料・お支払い方法はご注文手続き画面で選択できます。請求書払いをご希望の場合は、お支払い方法で「請求書払い（掛け払い）」をお選びください。</p>
+              <p class="summary-card__hint">送料・お支払い方法はご注文手続き画面で選択できます。請求書払いをご希望の場合は、お支払い方法で「請求書払い（銀行振込・前払い）」をお選びください。掛け払い（後払い）には対応しておりません。</p>
             </div>
             {% render 'b2b-payment-notice', variant: 'full' %}
           </aside>

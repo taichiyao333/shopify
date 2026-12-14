@@ -1,6 +1,6 @@
 /**
  * Quote Generator - ワンクリック見積書（社内稟議用）
- * - 現在のBTO構成・型番・金額・納期目安・有効期限から御見積書をブラウザ上で生成
+ * - 現在の構成・型番・金額・納期目安・有効期限から御見積書をブラウザ上で生成
  * - 宛名（御社名）入力をリアルタイム反映
  * - window.print() + 印刷専用CSSで 印刷 / PDF保存
  * 入力内容はサーバーへ送信しない（localStorage にのみ保存）
@@ -74,7 +74,7 @@
     this.section = section;
     this.modal = section.querySelector('[data-quote-modal]');
     this.preview = section.querySelector('[data-quote-preview]');
-    this.form = section.querySelector('form[data-bto]');
+    this.form = section.querySelector('form[data-cfg]');
     var cfgEl = section.querySelector('script[data-quote-config]');
     try {
       this.config = cfgEl ? JSON.parse(cfgEl.textContent) : {};
@@ -88,10 +88,10 @@
   }
 
   QuoteGenerator.prototype.configurator = function () {
-    if (this.form && !this.form.btoConfigurator && window.BTOConfigurator) {
-      this.form.btoConfigurator = new window.BTOConfigurator(this.form);
+    if (this.form && !this.form.serverConfigurator && window.ServerConfigurator) {
+      this.form.serverConfigurator = new window.ServerConfigurator(this.form);
     }
-    return this.form ? this.form.btoConfigurator : null;
+    return this.form ? this.form.serverConfigurator : null;
   };
 
   QuoteGenerator.prototype.bind = function () {
@@ -140,7 +140,7 @@
     });
 
     if (this.form) {
-      this.form.addEventListener('bto:change', function () {
+      this.form.addEventListener('cfg:change', function () {
         if (!self.modal.hidden) self.render();
       });
     }
