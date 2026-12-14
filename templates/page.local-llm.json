@@ -17,7 +17,9 @@
         "usecase_heading": "ローカルLLMでできること",
         "usecase_text": "「AIで何ができるの？」という方のために、業務でよく使われる例を紹介します。",
         "case_heading": "RTX PRO 6000 Blackwell の検証事例",
-        "case_text": "GPUレンタルサービス gpurental.jp が X（旧Twitter）で公開している、RTX PRO 6000 Blackwell の実際の検証結果を紹介します。",
+        "case_text": "GPUレンタルサービス gpurental.jp が X（旧Twitter）の公式アカウント @GPU_Rental で公開している、RTX PRO 6000 Blackwell の実際の検証結果を紹介します。",
+        "case_more_url": "https://x.com/GPU_Rental",
+        "case_more_label": "@GPU_Rental の X で最新の検証結果を見る",
         "model_heading": "やりたいことに合わせて選べます",
         "model_text": "すべて RTX PRO 6000 Blackwell を搭載。国内の自社ラボで組立・動作検証し、OS・ドライバ・CUDAを導入した状態でお届けします。",
         "flow": "メールでご相談|やりたいこと・使う人数・ご予算をお知らせください\n機種・構成のご提案|最適な機種と構成、お見積りをご案内\nご発注|請求書払い（銀行振込・前払い）またはクレジットカード\n国内ラボで組立・検証|OS・ドライバ・CUDAの導入と連続負荷テスト\n納品・保守|ご発注から3〜4週間が目安。3年センドバック保守付き"

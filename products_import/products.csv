@@ -140,25 +140,78 @@ mdl-pr-server,,,,,,,,AMD・ミドル,,GPU 4枚（384GB）,PR6910AG-MD1-G4,0,,con
 mdl-pr-server,,,,,,,,AMD・ミドル,,GPU 8枚（768GB）,PR6910AG-MD1-G8,0,,continue,manual,0,TRUE,TRUE,,,,,
 mdl-pr-server,,,,,,,,AMD・ハイエンド,,GPU 4枚（384GB）,PR6930AG-MD1-G4,0,,continue,manual,0,TRUE,TRUE,,,,,
 mdl-pr-server,,,,,,,,AMD・ハイエンド,,GPU 8枚（768GB）,PR6930AG-MD1-G8,0,,continue,manual,0,TRUE,TRUE,,,,,
-mdl-gb10,GB10搭載ワークステーション MDL-GB10 シリーズ（NVIDIA GB10 Grace Blackwell）,<p><strong>NVIDIA DGX Sparkプラットフォームと同じGB10 Grace Blackwellスーパーチップを搭載した小型AIワークステーション。</strong>CPUとGPUが最大128GBの統合メモリを共有し、大規模モデルの試作・ファインチューニング・推論を手元で行えます。主要5社のベース機から、統合メモリ128GB／64GBの計10型番をご用意しています。</p><p>外形・ストレージ容量・保証内容はベース機により異なります。価格は都度お見積りします。</p>,メタデータラボ,AIワークステーション（卓上）,"AIワークステーション, AI推論, tax-incentive-pending, quote-only, badge:机の上に置ける",TRUE,ベース機,ASUS Ascent GX10,統合メモリ,128GB,MDL-GB10-AS-128,0,,continue,manual,0,TRUE,TRUE,active,"プロセッサ|NVIDIA GB10 Grace Blackwell スーパーチップ（Arm 20コア：Cortex-X925 ×10＋Cortex-A725 ×10）
+mdl-gb10-asus,GB10搭載ワークステーション MDL-GB10-AS（ASUS Ascent GX10）,<p><strong>ASUS Ascent GX10 をベースにした、NVIDIA GB10 Grace Blackwell 搭載の小型AIワークステーション。</strong>NVIDIA DGX Sparkプラットフォームと同じGB10スーパーチップを搭載し、CPUとGPUが最大128GBの統合メモリを共有します。大規模モデルの試作・ファインチューニング・推論を机の上で行えます。</p><p>統合メモリは128GB／64GBの2種類からお選びいただけます。外形・ストレージ容量・保証内容はベース機の仕様に準じます。価格は都度お見積りします。</p><p>GB10搭載機は ASUS・GIGABYTE・MSI・HP・Dell の5社のベース機からお選びいただけます。</p>,メタデータラボ,AIワークステーション（卓上）,"AIワークステーション, AI推論, GB10, メーカー:ASUS, tax-incentive-pending, quote-only, badge:机の上に置ける",TRUE,統合メモリ,128GB,,,MDL-GB10-AS-128,0,,continue,manual,0,TRUE,TRUE,active,"ベース機|ASUS Ascent GX10
+プロセッサ|NVIDIA GB10 Grace Blackwell スーパーチップ（Arm 20コア：Cortex-X925 ×10＋Cortex-A725 ×10）
 GPU|NVIDIA Blackwell アーキテクチャ（第5世代Tensorコア）FP4で最大1 PFLOP（スパース時）
 統合メモリ|LPDDR5x 128GB または 64GB（CPU・GPU共有）
-ストレージ|NVMe M.2 SSD 1TB〜4TB（ベース機・構成により異なる）
+ストレージ|NVMe M.2 SSD（容量はベース機・構成により異なる）
 ネットワーク|10GbE RJ45、ConnectX-7 SmartNIC（200Gbps）、Wi-Fi 7、Bluetooth
 電源|外部ACアダプター 240W（GB10 TDP 140W）
 OS|NVIDIA DGX OS（Ubuntuベース）等、ベース機に準拠
 販売開始|2026年11月
-税制|中小企業経営強化税制 A類型 工業会証明書 取得予定","NVIDIA GB10 Grace Blackwell
+税制|中小企業経営強化税制 A類型 工業会証明書 取得予定","ベース機：ASUS Ascent GX10
+NVIDIA GB10 Grace Blackwell
 統合メモリ 128GB／64GB
 FP4 最大1 PFLOP
-ConnectX-7 200Gbps
-卓上型・240W",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,240
-mdl-gb10,,,,,,,,ASUS Ascent GX10,,64GB,MDL-GB10-AS-64,0,,continue,manual,0,TRUE,TRUE,,,,,
-mdl-gb10,,,,,,,,GIGABYTE AI TOP ATOM,,128GB,MDL-GB10-GB-128,0,,continue,manual,0,TRUE,TRUE,,,,,
-mdl-gb10,,,,,,,,GIGABYTE AI TOP ATOM,,64GB,MDL-GB10-GB-64,0,,continue,manual,0,TRUE,TRUE,,,,,
-mdl-gb10,,,,,,,,MSI EdgeXpert MS-C931,,128GB,MDL-GB10-MS-128,0,,continue,manual,0,TRUE,TRUE,,,,,
-mdl-gb10,,,,,,,,MSI EdgeXpert MS-C931,,64GB,MDL-GB10-MS-64,0,,continue,manual,0,TRUE,TRUE,,,,,
-mdl-gb10,,,,,,,,HP ZGX Nano G1n AI Station,,128GB,MDL-GB10-HP-128,0,,continue,manual,0,TRUE,TRUE,,,,,
-mdl-gb10,,,,,,,,HP ZGX Nano G1n AI Station,,64GB,MDL-GB10-HP-64,0,,continue,manual,0,TRUE,TRUE,,,,,
-mdl-gb10,,,,,,,,Dell Pro Max with GB10,,128GB,MDL-GB10-DL-128,0,,continue,manual,0,TRUE,TRUE,,,,,
-mdl-gb10,,,,,,,,Dell Pro Max with GB10,,64GB,MDL-GB10-DL-64,0,,continue,manual,0,TRUE,TRUE,,,,,
+ConnectX-7 200Gbps・卓上型 240W",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,240
+mdl-gb10-asus,,,,,,,,64GB,,,MDL-GB10-AS-64,0,,continue,manual,0,TRUE,TRUE,,,,,
+mdl-gb10-gigabyte,GB10搭載ワークステーション MDL-GB10-GB（GIGABYTE AI TOP ATOM）,<p><strong>GIGABYTE AI TOP ATOM をベースにした、NVIDIA GB10 Grace Blackwell 搭載の小型AIワークステーション。</strong>NVIDIA DGX Sparkプラットフォームと同じGB10スーパーチップを搭載し、CPUとGPUが最大128GBの統合メモリを共有します。大規模モデルの試作・ファインチューニング・推論を机の上で行えます。</p><p>統合メモリは128GB／64GBの2種類からお選びいただけます。外形・ストレージ容量・保証内容はベース機の仕様に準じます。価格は都度お見積りします。</p><p>GB10搭載機は ASUS・GIGABYTE・MSI・HP・Dell の5社のベース機からお選びいただけます。</p>,メタデータラボ,AIワークステーション（卓上）,"AIワークステーション, AI推論, GB10, メーカー:GIGABYTE, tax-incentive-pending, quote-only, badge:机の上に置ける",TRUE,統合メモリ,128GB,,,MDL-GB10-GB-128,0,,continue,manual,0,TRUE,TRUE,active,"ベース機|GIGABYTE AI TOP ATOM
+プロセッサ|NVIDIA GB10 Grace Blackwell スーパーチップ（Arm 20コア：Cortex-X925 ×10＋Cortex-A725 ×10）
+GPU|NVIDIA Blackwell アーキテクチャ（第5世代Tensorコア）FP4で最大1 PFLOP（スパース時）
+統合メモリ|LPDDR5x 128GB または 64GB（CPU・GPU共有）
+ストレージ|NVMe M.2 SSD（容量はベース機・構成により異なる）
+ネットワーク|10GbE RJ45、ConnectX-7 SmartNIC（200Gbps）、Wi-Fi 7、Bluetooth
+電源|外部ACアダプター 240W（GB10 TDP 140W）
+OS|NVIDIA DGX OS（Ubuntuベース）等、ベース機に準拠
+販売開始|2026年11月
+税制|中小企業経営強化税制 A類型 工業会証明書 取得予定","ベース機：GIGABYTE AI TOP ATOM
+NVIDIA GB10 Grace Blackwell
+統合メモリ 128GB／64GB
+FP4 最大1 PFLOP
+ConnectX-7 200Gbps・卓上型 240W",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,240
+mdl-gb10-gigabyte,,,,,,,,64GB,,,MDL-GB10-GB-64,0,,continue,manual,0,TRUE,TRUE,,,,,
+mdl-gb10-msi,GB10搭載ワークステーション MDL-GB10-MS（MSI EdgeXpert MS-C931）,<p><strong>MSI EdgeXpert MS-C931 をベースにした、NVIDIA GB10 Grace Blackwell 搭載の小型AIワークステーション。</strong>NVIDIA DGX Sparkプラットフォームと同じGB10スーパーチップを搭載し、CPUとGPUが最大128GBの統合メモリを共有します。大規模モデルの試作・ファインチューニング・推論を机の上で行えます。</p><p>統合メモリは128GB／64GBの2種類からお選びいただけます。外形・ストレージ容量・保証内容はベース機の仕様に準じます。価格は都度お見積りします。</p><p>GB10搭載機は ASUS・GIGABYTE・MSI・HP・Dell の5社のベース機からお選びいただけます。</p>,メタデータラボ,AIワークステーション（卓上）,"AIワークステーション, AI推論, GB10, メーカー:MSI, tax-incentive-pending, quote-only, badge:机の上に置ける",TRUE,統合メモリ,128GB,,,MDL-GB10-MS-128,0,,continue,manual,0,TRUE,TRUE,active,"ベース機|MSI EdgeXpert MS-C931
+プロセッサ|NVIDIA GB10 Grace Blackwell スーパーチップ（Arm 20コア：Cortex-X925 ×10＋Cortex-A725 ×10）
+GPU|NVIDIA Blackwell アーキテクチャ（第5世代Tensorコア）FP4で最大1 PFLOP（スパース時）
+統合メモリ|LPDDR5x 128GB または 64GB（CPU・GPU共有）
+ストレージ|NVMe M.2 SSD（容量はベース機・構成により異なる）
+ネットワーク|10GbE RJ45、ConnectX-7 SmartNIC（200Gbps）、Wi-Fi 7、Bluetooth
+電源|外部ACアダプター 240W（GB10 TDP 140W）
+OS|NVIDIA DGX OS（Ubuntuベース）等、ベース機に準拠
+販売開始|2026年11月
+税制|中小企業経営強化税制 A類型 工業会証明書 取得予定","ベース機：MSI EdgeXpert MS-C931
+NVIDIA GB10 Grace Blackwell
+統合メモリ 128GB／64GB
+FP4 最大1 PFLOP
+ConnectX-7 200Gbps・卓上型 240W",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,240
+mdl-gb10-msi,,,,,,,,64GB,,,MDL-GB10-MS-64,0,,continue,manual,0,TRUE,TRUE,,,,,
+mdl-gb10-hp,GB10搭載ワークステーション MDL-GB10-HP（HP ZGX Nano G1n AI Station）,<p><strong>HP ZGX Nano G1n AI Station をベースにした、NVIDIA GB10 Grace Blackwell 搭載の小型AIワークステーション。</strong>NVIDIA DGX Sparkプラットフォームと同じGB10スーパーチップを搭載し、CPUとGPUが最大128GBの統合メモリを共有します。大規模モデルの試作・ファインチューニング・推論を机の上で行えます。</p><p>統合メモリは128GB／64GBの2種類からお選びいただけます。外形・ストレージ容量・保証内容はベース機の仕様に準じます。価格は都度お見積りします。</p><p>GB10搭載機は ASUS・GIGABYTE・MSI・HP・Dell の5社のベース機からお選びいただけます。</p>,メタデータラボ,AIワークステーション（卓上）,"AIワークステーション, AI推論, GB10, メーカー:HP, tax-incentive-pending, quote-only, badge:机の上に置ける",TRUE,統合メモリ,128GB,,,MDL-GB10-HP-128,0,,continue,manual,0,TRUE,TRUE,active,"ベース機|HP ZGX Nano G1n AI Station
+プロセッサ|NVIDIA GB10 Grace Blackwell スーパーチップ（Arm 20コア：Cortex-X925 ×10＋Cortex-A725 ×10）
+GPU|NVIDIA Blackwell アーキテクチャ（第5世代Tensorコア）FP4で最大1 PFLOP（スパース時）
+統合メモリ|LPDDR5x 128GB または 64GB（CPU・GPU共有）
+ストレージ|NVMe M.2 SSD（容量はベース機・構成により異なる）
+ネットワーク|10GbE RJ45、ConnectX-7 SmartNIC（200Gbps）、Wi-Fi 7、Bluetooth
+電源|外部ACアダプター 240W（GB10 TDP 140W）
+OS|NVIDIA DGX OS（Ubuntuベース）等、ベース機に準拠
+販売開始|2026年11月
+税制|中小企業経営強化税制 A類型 工業会証明書 取得予定","ベース機：HP ZGX Nano G1n AI Station
+NVIDIA GB10 Grace Blackwell
+統合メモリ 128GB／64GB
+FP4 最大1 PFLOP
+ConnectX-7 200Gbps・卓上型 240W",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,240
+mdl-gb10-hp,,,,,,,,64GB,,,MDL-GB10-HP-64,0,,continue,manual,0,TRUE,TRUE,,,,,
+mdl-gb10-dell,GB10搭載ワークステーション MDL-GB10-DL（Dell Pro Max with GB10）,<p><strong>Dell Pro Max with GB10 をベースにした、NVIDIA GB10 Grace Blackwell 搭載の小型AIワークステーション。</strong>NVIDIA DGX Sparkプラットフォームと同じGB10スーパーチップを搭載し、CPUとGPUが最大128GBの統合メモリを共有します。大規模モデルの試作・ファインチューニング・推論を机の上で行えます。</p><p>統合メモリは128GB／64GBの2種類からお選びいただけます。外形・ストレージ容量・保証内容はベース機の仕様に準じます。価格は都度お見積りします。</p><p>GB10搭載機は ASUS・GIGABYTE・MSI・HP・Dell の5社のベース機からお選びいただけます。</p>,メタデータラボ,AIワークステーション（卓上）,"AIワークステーション, AI推論, GB10, メーカー:Dell, tax-incentive-pending, quote-only, badge:机の上に置ける",TRUE,統合メモリ,128GB,,,MDL-GB10-DL-128,0,,continue,manual,0,TRUE,TRUE,active,"ベース機|Dell Pro Max with GB10
+プロセッサ|NVIDIA GB10 Grace Blackwell スーパーチップ（Arm 20コア：Cortex-X925 ×10＋Cortex-A725 ×10）
+GPU|NVIDIA Blackwell アーキテクチャ（第5世代Tensorコア）FP4で最大1 PFLOP（スパース時）
+統合メモリ|LPDDR5x 128GB または 64GB（CPU・GPU共有）
+ストレージ|NVMe M.2 SSD（容量はベース機・構成により異なる）
+ネットワーク|10GbE RJ45、ConnectX-7 SmartNIC（200Gbps）、Wi-Fi 7、Bluetooth
+電源|外部ACアダプター 240W（GB10 TDP 140W）
+OS|NVIDIA DGX OS（Ubuntuベース）等、ベース機に準拠
+販売開始|2026年11月
+税制|中小企業経営強化税制 A類型 工業会証明書 取得予定","ベース機：Dell Pro Max with GB10
+NVIDIA GB10 Grace Blackwell
+統合メモリ 128GB／64GB
+FP4 最大1 PFLOP
+ConnectX-7 200Gbps・卓上型 240W",ご発注から3〜4週間が目安（パーツの入手状況により変動する場合があります）,240
+mdl-gb10-dell,,,,,,,,64GB,,,MDL-GB10-DL-64,0,,continue,manual,0,TRUE,TRUE,,,,,

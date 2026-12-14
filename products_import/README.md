@@ -1,6 +1,6 @@
 # 商品インポート手順（MDL 製品カタログ 2026–2027）
 
-`products.csv` は Shopify 管理画面の「商品 → インポート」で取り込めます（9商品・29バリエーション）。
+`products.csv` は Shopify 管理画面の「商品 → インポート」で取り込めます（13商品・29バリエーション）。
 
 ## 1. 先にメタフィールド定義を作成（必須）
 「設定 → カスタムデータ → 商品 → 定義を追加」で、以下の4つを作成してください。定義がないと CSV のメタフィールド列は取り込まれません。
@@ -13,6 +13,8 @@
 | 最大消費電力W | `custom.max_watts` | 整数 |
 
 ## 2. CSV をインポート
+※ GB10 は以前「MDL-GB10 シリーズ」（ハンドル `mdl-gb10`）の1商品でしたが、メーカー別の5商品（`mdl-gb10-asus` / `-gigabyte` / `-msi` / `-hp` / `-dell`）に分けました。以前のCSVを取り込み済みの場合は、古い「MDL-GB10 シリーズ」を管理画面で削除（またはアーカイブ）してください。上書きインポートでは古い商品は消えません。
+
 「商品 → インポート → products.csv を選択」。既存の同じハンドルの商品を上書きする場合はチェックを入れてください。
 
 ## 3. 商品画像を登録
@@ -25,7 +27,11 @@
 | `kr9288-e3-md1.jpg` | KR9288-E3-MD1 |
 | `sys-822gs-nb3rt-md1.jpg` | SYS-822GS-NB3RT-MD1 |
 | `mdl-pr-server.jpg` | PRサーバー シリーズ |
-| `mdl-gb10.jpg` | MDL-GB10 シリーズ |
+| `mdl-gb10-asus.jpg` | MDL-GB10-AS（ASUS Ascent GX10） |
+| `mdl-gb10-gigabyte.jpg` | MDL-GB10-GB（GIGABYTE AI TOP ATOM） |
+| `mdl-gb10-msi.jpg` | MDL-GB10-MS（MSI EdgeXpert MS-C931） |
+| `mdl-gb10-hp.jpg` | MDL-GB10-HP（HP ZGX Nano G1n AI Station） |
+| `mdl-gb10-dell.jpg` | MDL-GB10-DL（Dell Pro Max with GB10） |
 
 ## 4. コレクションを作成（ランキングのタブ用）
 自動コレクション（条件：商品タグが次と等しい）を作り、トップページの「用途別売れ筋ランキング」の各タブに割り当てます。並び順は「手動」にしてランキング順に並べてください。
@@ -35,6 +41,7 @@
 | ローカルLLM・AI推論サーバー | `AI推論` |
 | CAE・3DCG・映像レンダリングWS | `CG・映像` |
 | （GPUサーバー一覧ページ用） | `GPUサーバー` |
+| （GB10搭載機の一覧用） | `GB10` |
 
 ## 5. 節税シミュレーターのページを作成
 「オンラインストア → ページ → ページを追加」で、タイトル「節税シミュレーター」、ハンドル `tax-simulator`、テンプレート `page.tax-simulator` を選んで保存してください（URL：`/pages/tax-simulator`）。

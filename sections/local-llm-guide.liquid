@@ -16,7 +16,7 @@
       </ul>
     {%- endif -%}
     <nav class="llm-hero__toc" aria-label="ページ内リンク">
-      <a href="#llm-what">ローカルLLMとは</a><a href="#llm-gpu">96GBの意味</a><a href="#llm-usecase">できること</a>{%- assign case_count = 0 -%}{%- for block in section.blocks -%}{%- if block.type == 'case' and block.settings.title != blank -%}{%- assign case_count = case_count | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- if case_count > 0 -%}<a href="#llm-case">検証事例</a>{%- endif -%}<a href="#llm-model">おすすめ機種</a>
+      <a href="#llm-what">ローカルLLMとは</a><a href="#llm-gpu">96GBの意味</a><a href="#llm-usecase">できること</a>{%- assign case_count = 0 -%}{%- for block in section.blocks -%}{%- if block.type == 'case' and block.settings.title != blank -%}{%- assign case_count = case_count | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- if case_count > 0 or section.settings.case_more_url != blank -%}<a href="#llm-case">検証事例</a>{%- endif -%}<a href="#llm-model">おすすめ機種</a>
     </nav>
   </div>
 </section>
@@ -115,14 +115,19 @@
 </section>
 
 {%- comment -%} ===== 検証事例（1件以上あるときだけ表示） ===== {%- endcomment -%}
-{%- if case_count > 0 -%}
+{%- if case_count > 0 or section.settings.case_more_url != blank -%}
 <section class="section-padding llm-cases" id="llm-case">
   <div class="page-width">
     <div class="section-head">
       <p class="section-eyebrow">CASE STUDIES</p>
       <h2 class="section-title">{{ section.settings.case_heading }}</h2>
-      {%- if section.settings.case_text != blank -%}<p class="section-desc">{{ section.settings.case_text }}</p>{%- endif -%}
+      {%- if case_count > 0 -%}
+        {%- if section.settings.case_text != blank -%}<p class="section-desc">{{ section.settings.case_text }}</p>{%- endif -%}
+      {%- elsif section.settings.case_text_empty != blank -%}
+        <p class="section-desc">{{ section.settings.case_text_empty }}</p>
+      {%- endif -%}
     </div>
+    {%- if case_count > 0 -%}
     <div class="llm-case-list">
       {%- for block in section.blocks -%}
         {%- if block.type == 'case' and block.settings.title != blank -%}
@@ -149,6 +154,10 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
+    {%- endif -%}
+    {%- if section.settings.case_more_url != blank -%}
+      <p class="llm-case-more"><a class="btn btn--outline" href="{{ section.settings.case_more_url }}" target="_blank" rel="noopener">{{ section.settings.case_more_label | default: 'X で最新の検証結果を見る' }}{% render 'icon', name: 'arrow' %}</a></p>
+    {%- endif -%}
   </div>
 </section>
 {%- endif -%}
@@ -222,6 +231,9 @@
     { "type": "header", "content": "検証事例" },
     { "type": "text", "id": "case_heading", "label": "見出し", "default": "RTX PRO 6000 Blackwell の検証事例" },
     { "type": "textarea", "id": "case_text", "label": "説明" },
+    { "type": "textarea", "id": "case_text_empty", "label": "説明（事例ブロックが0件のとき）", "default": "GPUレンタルサービス gpurental.jp の公式X（@GPU_Rental）では、RTX PRO 6000 Blackwell で実際にAIを動かした検証結果を公開しています。" },
+    { "type": "url", "id": "case_more_url", "label": "もっと見るリンク（X のアカウントなど）" },
+    { "type": "text", "id": "case_more_label", "label": "もっと見るボタンの文言", "default": "X で最新の検証結果を見る" },
     { "type": "header", "content": "おすすめ機種・導入の流れ" },
     { "type": "text", "id": "model_heading", "label": "見出し", "default": "やりたいことに合わせて選べます" },
     { "type": "textarea", "id": "model_text", "label": "説明" },
@@ -256,7 +268,7 @@
         { "type": "text", "id": "model", "label": "使用モデル・GPU" },
         { "type": "textarea", "id": "result", "label": "結果の数値（1行1項目：説明|数値）" },
         { "type": "richtext", "id": "text", "label": "内容" },
-        { "type": "text", "id": "source", "label": "出典名（例：gpurental.jp 公式X）", "default": "gpurental.jp 公式X" },
+        { "type": "text", "id": "source", "label": "出典名（例：GPUレンタル公式X @GPU_Rental）", "default": "GPUレンタル公式X（@GPU_Rental）" },
         { "type": "url", "id": "url", "label": "出典URL（投稿のURL）" }
       ]
     },

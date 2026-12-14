@@ -846,3 +846,5 @@ fieldset.cfg-group > .cfg-group__legend + * { clear: both; }
   .llm-vram__row strong { white-space: nowrap; }
   .llm-scroll-hint { display: block; margin: 0 0 6px; font-size: 12px; color: var(--c-steel); text-align: right; }
 }
+.llm-case-more { margin-top: 28px; text-align: center; }
+.llm-case-more .btn svg { width: 16px; height: 16px; }
